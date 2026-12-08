@@ -23,7 +23,7 @@ export function StatusChip({ status }: { status: DietStatus | null }) {
 }
 
 const LEVEL_STYLE: Record<RuptureLevel, { text: string; filled: string }> = {
-  OK: { text: "text-ink-soft", filled: "bg-gold" },
+  OK: { text: "text-ink-soft", filled: "bg-mark" },
   AT_LIMIT: { text: "text-warn", filled: "bg-warn" },
   EXCEEDED: { text: "text-bad", filled: "bg-bad" },
 };

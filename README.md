@@ -14,7 +14,7 @@ Seguimiento rápido de **dieta, calorías aproximadas y ejercicio**, día a día
 - **Tu dieta, día por día:** sube el PDF de tu nutriólogo (Perfil) y la app lo lee: en Hoy ves lo que te toca ese día. Entiende tablas semanales, secciones por día y menús únicos; puedes corregir cualquier día a mano. La app calcula las kcal aproximadas de cada comida del plan (entiende cantidades caseras y equivalentes del SMAE) y la registras con un toque.
 - **Tus PDFs:** el de tu dieta y el de tu rutina (Gym) se ven dentro de la app. Son privados.
 - **Perfil:** ajusta tu límite diario de kcal y rupturas por semana, tus alimentos frecuentes, tu contraseña y el tema.
-- **Tema claro u oscuro:** grafito y dorado en ambos; elige claro, oscuro o el del sistema (botón en el encabezado o Perfil → Apariencia).
+- **Estilo y tema:** elige entre grafito y oro o rosa (frambuesa y ciruela con letras blancas), en modo claro, oscuro o el del sistema (Perfil → Apariencia; el botón del encabezado alterna claro y oscuro).
 
 ## Cómo funciona
 

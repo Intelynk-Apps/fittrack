@@ -101,9 +101,9 @@ export function ProgressChart({ exercise }: { exercise: ExerciseProgress }) {
             <text x={W - PAD.right} y={H - 6} textAnchor="end" fontSize={10} className="fill-muted">{formatShort(pts[pts.length - 1].date)}</text>
           )}
           {hover !== null && <line x1={x(hover)} x2={x(hover)} y1={PAD.top} y2={PAD.top + innerH} className="stroke-line-strong" strokeWidth={1} strokeDasharray="3 3" />}
-          <path d={path} fill="none" className="stroke-gold" strokeWidth={2} strokeLinejoin="round" strokeLinecap="round" />
+          <path d={path} fill="none" className="stroke-mark" strokeWidth={2} strokeLinejoin="round" strokeLinecap="round" />
           {pts.map((p, i) => (
-            <circle key={p.date} cx={x(i)} cy={y(metric(p))} r={hover === i ? 5.5 : 4} className="fill-gold stroke-surface" strokeWidth={2} />
+            <circle key={p.date} cx={x(i)} cy={y(metric(p))} r={hover === i ? 5.5 : 4} className="fill-mark stroke-surface" strokeWidth={2} />
           ))}
         </svg>
         {active && hover !== null && (

@@ -3,7 +3,14 @@ export type ThemePreference = "system" | "light" | "dark";
 
 export const THEME_KEY = "fittrack-theme";
 export const THEME_EVENT = "fittrack:theme";
-const CHROME = { light: "#1b1f26", dark: "#12151a" } as const;
+/** Paleta de acento: oro (la original) o rosa. */
+export type Accent = "oro" | "rosa";
+export const ACCENT_KEY = "fittrack-accent";
+export const ACCENT_EVENT = "fittrack:accent";
+const CHROME: Record<Accent, { light: string; dark: string }> = {
+  oro: { light: "#1b1f26", dark: "#12151a" },
+  rosa: { light: "#541b3d", dark: "#2a0b1d" },
+};
 
 export function readThemePreference(): ThemePreference {
   try {
@@ -22,7 +29,7 @@ export function resolveTheme(pref: ThemePreference): "light" | "dark" {
 export function applyTheme(pref: ThemePreference) {
   const theme = resolveTheme(pref);
   document.documentElement.classList.toggle("dark", theme === "dark");
-  document.querySelector('meta[name="theme-color"]')?.setAttribute("content", CHROME[theme]);
+  document.querySelector('meta[name="theme-color"]')?.setAttribute("content", CHROME[readAccent()][theme]);
 }
 
 export function setThemePreference(pref: ThemePreference) {
@@ -36,5 +43,30 @@ export function setThemePreference(pref: ThemePreference) {
   window.dispatchEvent(new CustomEvent(THEME_EVENT, { detail: pref }));
 }
 
+export function readAccent(): Accent {
+  try {
+    return localStorage.getItem(ACCENT_KEY) === "rosa" ? "rosa" : "oro";
+  } catch {
+    return "oro";
+  }
+}
+
+export function applyAccent(accent: Accent) {
+  if (accent === "oro") delete document.documentElement.dataset.accent;
+  else document.documentElement.dataset.accent = accent;
+  applyTheme(readThemePreference());
+}
+
+export function setAccent(accent: Accent) {
+  try {
+    if (accent === "oro") localStorage.removeItem(ACCENT_KEY);
+    else localStorage.setItem(ACCENT_KEY, accent);
+  } catch {
+    /* modo privado */
+  }
+  applyAccent(accent);
+  window.dispatchEvent(new CustomEvent(ACCENT_EVENT, { detail: accent }));
+}
+
 /** Se ejecuta antes de pintar la página para que no parpadee el tema equivocado. */
-export const THEME_BOOT_SCRIPT = `(function(){try{var p=localStorage.getItem("${THEME_KEY}");var d=p==="dark"||(p!=="light"&&matchMedia("(prefers-color-scheme: dark)").matches);if(d)document.documentElement.classList.add("dark")}catch(e){}})();`;
+export const THEME_BOOT_SCRIPT = `(function(){try{var p=localStorage.getItem("${THEME_KEY}");var d=p==="dark"||(p!=="light"&&matchMedia("(prefers-color-scheme: dark)").matches);var h=document.documentElement;if(d)h.classList.add("dark");if(localStorage.getItem("${ACCENT_KEY}")==="rosa")h.dataset.accent="rosa"}catch(e){}})();`;
