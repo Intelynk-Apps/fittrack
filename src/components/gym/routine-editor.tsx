@@ -1,0 +1,85 @@
+"use client";
+
+import { useState } from "react";
+import { deleteRoutine, saveRoutine, type Routine } from "@/lib/data/routines";
+import { toast } from "../toast";
+import { buttonClass, ghostButtonClass, inputClass } from "../ui";
+
+interface Row { id?: string; key: string; name: string; sets: string; reps: string; weightKg: string }
+
+let seq = 0;
+const newRow = (): Row => ({ key: `n${++seq}`, name: "", sets: "3", reps: "10", weightKg: "0" });
+
+/** Crear o editar una rutina con sus ejercicios (series × reps × kg iniciales). */
+export function RoutineEditor({ routine, onClose }: { routine?: Routine; onClose: () => void }) {
+  const [name, setName] = useState(routine?.name ?? "");
+  const [rows, setRows] = useState<Row[]>(
+    routine?.exercises.map((e) => ({
+      id: e.id, key: e.id, name: e.name, sets: String(e.sets), reps: String(e.reps), weightKg: String(e.weightKg),
+    })) ?? [newRow(), newRow(), newRow()],
+  );
+  const [pending, setPending] = useState(false);
+
+  const update = (key: string, patch: Partial<Row>) => setRows((rs) => rs.map((r) => (r.key === key ? { ...r, ...patch } : r)));
+  const move = (i: number, d: -1 | 1) =>
+    setRows((rs) => {
+      const j = i + d;
+      if (j < 0 || j >= rs.length) return rs;
+      const copy = [...rs];
+      [copy[i], copy[j]] = [copy[j], copy[i]];
+      return copy;
+    });
+
+  async function save() {
+    const exercises = rows
+      .filter((r) => r.name.trim())
+      .map((r) => ({ id: r.id, name: r.name, sets: r.sets, reps: r.reps, weightKg: r.weightKg }));
+    setPending(true);
+    const res = await saveRoutine({ id: routine?.id, name, exercises });
+    setPending(false);
+    toast(res.ok ? (res.message ?? "Guardada") : res.error, res.ok ? "ok" : "error");
+    if (res.ok) onClose();
+  }
+
+  async function remove() {
+    if (!routine || !window.confirm(`¿Borrar la rutina "${routine.name}"? Tu historial de sesiones se conserva.`)) return;
+    const res = await deleteRoutine(routine.id);
+    toast(res.ok ? (res.message ?? "Eliminada") : res.error, res.ok ? "ok" : "error");
+    if (res.ok) onClose();
+  }
+
+  return (
+    <div className="space-y-3">
+      <input value={name} onChange={(e) => setName(e.target.value)} placeholder="Nombre (ej. Push / Pecho y Tríceps)" className={inputClass} aria-label="Nombre de la rutina" />
+      <div className="grid grid-cols-[1fr_3rem_3rem_4rem_2rem] gap-1 px-1 text-[11px] font-medium text-slate-500">
+        <span>Ejercicio</span><span className="text-center">Series</span><span className="text-center">Reps</span><span className="text-center">Kg</span><span />
+      </div>
+      <ol className="space-y-2">
+        {rows.map((r, i) => (
+          <li key={r.key} className="grid grid-cols-[1fr_3rem_3rem_4rem_2rem] items-center gap-1">
+            <div className="flex min-w-0 items-center gap-1">
+              <div className="flex flex-col">
+                <button type="button" onClick={() => move(i, -1)} aria-label="Subir" className="h-4 text-[10px] leading-none text-slate-400 hover:text-slate-700">▲</button>
+                <button type="button" onClick={() => move(i, 1)} aria-label="Bajar" className="h-4 text-[10px] leading-none text-slate-400 hover:text-slate-700">▼</button>
+              </div>
+              <input value={r.name} onChange={(e) => update(r.key, { name: e.target.value })} placeholder={`Ejercicio ${i + 1}`} aria-label={`Ejercicio ${i + 1}`} className={`${inputClass} px-2 py-1.5 text-sm`} />
+            </div>
+            <input value={r.sets} onChange={(e) => update(r.key, { sets: e.target.value })} type="number" inputMode="numeric" min={1} aria-label={`Series ${i + 1}`} className={`${inputClass} px-1 py-1.5 text-center text-sm`} />
+            <input value={r.reps} onChange={(e) => update(r.key, { reps: e.target.value })} type="number" inputMode="numeric" min={1} aria-label={`Repeticiones ${i + 1}`} className={`${inputClass} px-1 py-1.5 text-center text-sm`} />
+            <input value={r.weightKg} onChange={(e) => update(r.key, { weightKg: e.target.value })} type="number" inputMode="decimal" min={0} step="any" aria-label={`Kg ${i + 1}`} className={`${inputClass} px-1 py-1.5 text-center text-sm`} />
+            <button type="button" onClick={() => setRows((rs) => rs.filter((x) => x.key !== r.key))} aria-label={`Quitar ejercicio ${i + 1}`} className="text-slate-400 hover:text-rose-600">✕</button>
+          </li>
+        ))}
+      </ol>
+      <button type="button" onClick={() => setRows((rs) => [...rs, newRow()])} className={`${ghostButtonClass} w-full`}>+ Agregar ejercicio</button>
+      <p className="text-xs text-slate-500">Kg = 0 para ejercicios con tu peso corporal (dominadas, fondos…).</p>
+      <div className="flex items-center justify-between gap-2">
+        {routine ? <button type="button" onClick={remove} className="text-sm text-rose-700 hover:underline">Borrar rutina</button> : <span />}
+        <div className="flex gap-2">
+          <button type="button" onClick={onClose} className={ghostButtonClass}>Cancelar</button>
+          <button type="button" onClick={save} disabled={pending} className={buttonClass}>{pending ? "Guardando…" : "Guardar rutina"}</button>
+        </div>
+      </div>
+    </div>
+  );
+}

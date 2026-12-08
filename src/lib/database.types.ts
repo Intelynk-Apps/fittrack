@@ -67,15 +67,15 @@ export type Database = {
       workout_entries: {
         Row: {
           calories_burned: number | null; created_at: string; daily_log_id: string; details: string | null;
-          duration_minutes: number; id: string; intensity: string; routine_name: string; user_id: string;
+          duration_minutes: number; id: string; intensity: string; routine_id: string | null; routine_name: string; user_id: string;
         };
         Insert: {
           calories_burned?: number | null; created_at?: string; daily_log_id: string; details?: string | null;
-          duration_minutes: number; id?: string; intensity?: string; routine_name: string; user_id?: string;
+          duration_minutes: number; id?: string; intensity?: string; routine_id?: string | null; routine_name: string; user_id?: string;
         };
         Update: {
           calories_burned?: number | null; created_at?: string; daily_log_id?: string; details?: string | null;
-          duration_minutes?: number; id?: string; intensity?: string; routine_name?: string; user_id?: string;
+          duration_minutes?: number; id?: string; intensity?: string; routine_id?: string | null; routine_name?: string; user_id?: string;
         };
         Relationships: [
           {
@@ -83,6 +83,72 @@ export type Database = {
             columns: ["daily_log_id"];
             isOneToOne: false;
             referencedRelation: "daily_logs";
+            referencedColumns: ["id"];
+          },
+          {
+            foreignKeyName: "workout_entries_routine_id_fkey";
+            columns: ["routine_id"];
+            isOneToOne: false;
+            referencedRelation: "routines";
+            referencedColumns: ["id"];
+          },
+        ];
+      };
+      routines: {
+        Row: { created_at: string; id: string; name: string; user_id: string };
+        Insert: { created_at?: string; id?: string; name: string; user_id?: string };
+        Update: { created_at?: string; id?: string; name?: string; user_id?: string };
+        Relationships: [];
+      };
+      routine_exercises: {
+        Row: {
+          created_at: string; id: string; name: string; position: number; reps: number;
+          routine_id: string; sets: number; user_id: string; weight_kg: number;
+        };
+        Insert: {
+          created_at?: string; id?: string; name: string; position?: number; reps?: number;
+          routine_id: string; sets?: number; user_id?: string; weight_kg?: number;
+        };
+        Update: {
+          created_at?: string; id?: string; name?: string; position?: number; reps?: number;
+          routine_id?: string; sets?: number; user_id?: string; weight_kg?: number;
+        };
+        Relationships: [
+          {
+            foreignKeyName: "routine_exercises_routine_id_fkey";
+            columns: ["routine_id"];
+            isOneToOne: false;
+            referencedRelation: "routines";
+            referencedColumns: ["id"];
+          },
+        ];
+      };
+      workout_exercise_logs: {
+        Row: {
+          created_at: string; exercise_name: string; id: string; position: number; reps: number;
+          routine_exercise_id: string | null; sets: number; user_id: string; weight_kg: number; workout_entry_id: string;
+        };
+        Insert: {
+          created_at?: string; exercise_name: string; id?: string; position?: number; reps: number;
+          routine_exercise_id?: string | null; sets: number; user_id?: string; weight_kg?: number; workout_entry_id: string;
+        };
+        Update: {
+          created_at?: string; exercise_name?: string; id?: string; position?: number; reps?: number;
+          routine_exercise_id?: string | null; sets?: number; user_id?: string; weight_kg?: number; workout_entry_id?: string;
+        };
+        Relationships: [
+          {
+            foreignKeyName: "workout_exercise_logs_routine_exercise_id_fkey";
+            columns: ["routine_exercise_id"];
+            isOneToOne: false;
+            referencedRelation: "routine_exercises";
+            referencedColumns: ["id"];
+          },
+          {
+            foreignKeyName: "workout_exercise_logs_workout_entry_id_fkey";
+            columns: ["workout_entry_id"];
+            isOneToOne: false;
+            referencedRelation: "workout_entries";
             referencedColumns: ["id"];
           },
         ];

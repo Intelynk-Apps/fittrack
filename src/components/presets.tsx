@@ -80,11 +80,13 @@ export function SettingsForm({ defaultTargetKcal, weeklyOffPlanLimit }: { defaul
       {(pending) => (
         <>
           <label className="block text-sm">
-            <span className="text-slate-600">Objetivo diario de calorías (para días nuevos)</span>
+            <span className="font-medium text-slate-700">Límite diario de calorías (kcal)</span>
+            <span className="block text-xs text-slate-500">Se aplica a hoy y a los días siguientes. Para cambiar solo un día, usa «Objetivo y notas del día» en Hoy.</span>
             <input name="defaultTargetKcal" type="number" min={500} defaultValue={defaultTargetKcal} className={inputClass} />
           </label>
           <label className="block text-sm">
-            <span className="text-slate-600">Rupturas recomendadas por semana (solo aviso, nunca bloquea)</span>
+            <span className="font-medium text-slate-700">Rupturas recomendadas por semana</span>
+            <span className="block text-xs text-slate-500">Solo es un aviso: nunca bloquea registrar más.</span>
             <input name="weeklyOffPlanLimit" type="number" min={0} max={14} defaultValue={weeklyOffPlanLimit} className={inputClass} />
           </label>
           <div className="flex justify-end">
