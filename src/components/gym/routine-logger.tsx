@@ -49,7 +49,7 @@ function LoggerForm({ routine, date, prefill, onDone }: { routine: Routine; date
   }
 
   return (
-    <div className="space-y-4 rounded-xl border border-gold/50 bg-gold-soft/50 p-4">
+    <div className="space-y-4 rounded-xl border border-line bg-surface p-4">
       <div className="flex items-baseline justify-between gap-2">
         <h3 className="font-display text-2xl leading-none font-bold text-ink">{routine.name}</h3>
         <span className="text-xs text-muted">{lastDate ? `Valores de tu última vez, el ${formatShort(lastDate)}` : "Primera vez con esta rutina"}</span>

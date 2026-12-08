@@ -59,7 +59,7 @@ src/app/                    rutas: / (día), /semana, /resumen (mes), /gym, /per
 - Son llamadas desde el navegador (CORS abierto), sin clave. Las kcal vienen por 100 g o 100 ml; si solo hay kJ se convierte (÷ 4.184).
 
 ## Diseño
-- Concepto: grafito y oro antiguo, sobrio. Colores solo con los tokens semánticos de `src/app/globals.css` (`canvas`, `surface`, `sunken`, `line`, `ink`, `ink-soft`, `muted`, `faint`, `gold`, `gold-ink`, `gold-soft`, `good`, `warn`, `bad`, `chrome*`). No uses paletas de Tailwind (`emerald-500`, `slate-200`, etc.): no tendrían modo oscuro.
+- Concepto: grafito y oro antiguo, limpio y minimalista. Secciones abiertas separadas por una línea fina (sin recuadros ni sombras); un solo botón dorado por pantalla (`buttonClass`), el resto `secondaryButtonClass` o `ghostButtonClass`; el dorado es acento, no relleno. Texto secundario solo si aporta. Colores solo con los tokens semánticos de `src/app/globals.css` (`canvas`, `surface`, `sunken`, `line`, `ink`, `ink-soft`, `muted`, `faint`, `gold`, `gold-ink`, `gold-soft`, `good`, `warn`, `bad`, `chrome*`). No uses paletas de Tailwind (`emerald-500`, `slate-200`, etc.): no tendrían modo oscuro.
 - Tema claro/oscuro con la clase `.dark` en `<html>` (`src/lib/theme.ts`). Preferencia en `localStorage` (`fittrack-theme`): claro, oscuro o sistema. Un script en `<head>` la aplica antes de pintar para evitar el parpadeo.
 - Tipografía: Manrope (texto) y Big Shoulders Display (`font-display` en títulos y la utilidad `numeral` en cifras), autoalojadas con fontsource.
 - Íconos de `lucide-react`; nada de emojis en la interfaz (los de los alimentos frecuentes son del usuario). Etiquetas en tipo oración, sin mayúsculas sostenidas ni separadores «·».

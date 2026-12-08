@@ -19,7 +19,7 @@ export function PeriodNav({ basePath, prev, next, label, sublabel, isCurrent }: 
         {sublabel && <p className="mt-1 text-sm text-muted first-letter:uppercase">{sublabel}</p>}
       </div>
       {!isCurrent && (
-        <Link href={basePath} className="rounded-full border border-gold px-3 py-1.5 text-sm font-semibold text-gold-ink transition-colors hover:bg-gold-soft">
+        <Link href={basePath} className="rounded-full px-3 py-1.5 text-sm font-medium text-gold-ink transition-colors hover:bg-sunken">
           Hoy
         </Link>
       )}

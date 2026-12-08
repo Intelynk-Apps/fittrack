@@ -8,7 +8,7 @@ import { deleteDietPlan, readDietPdf } from "@/lib/data/diet-plan";
 import { planSummary } from "@/lib/domain/diet-plan";
 import { useLiveQuery } from "@/lib/data/live";
 import { toast } from "../toast";
-import { buttonClass, chipLinkClass, ghostButtonClass } from "../ui";
+import { chipLinkClass, ghostButtonClass, secondaryButtonClass } from "../ui";
 
 const HINT: Record<DocumentKind, string> = {
   dieta: "Sube el PDF de tu plan de alimentación: la app lo lee y te muestra en Hoy lo que te toca cada día.",
@@ -73,7 +73,7 @@ export function DocumentCard({ kind }: { kind: DocumentKind }) {
         <p className="text-sm text-faint">Cargando…</p>
       ) : doc ? (
         <>
-          <div className="flex items-center gap-3 rounded-xl border border-line bg-sunken p-3">
+          <div className="flex items-center gap-3">
             <span className="flex h-11 w-9 shrink-0 items-center justify-center rounded-md border border-gold/60 bg-surface text-gold-ink" aria-hidden>
               <FileText size={18} strokeWidth={1.5} />
             </span>
@@ -88,7 +88,7 @@ export function DocumentCard({ kind }: { kind: DocumentKind }) {
                   .join(", ")}
               </div>
             </div>
-            <Link href={`/documento/?tipo=${kind}`} className={buttonClass}>Abrir</Link>
+            <Link href={`/documento/?tipo=${kind}`} className={secondaryButtonClass}>Abrir</Link>
           </div>
           <div className="flex justify-end gap-2">
             <button type="button" disabled={busy !== false} onClick={() => input.current?.click()} className={ghostButtonClass}>
@@ -100,7 +100,7 @@ export function DocumentCard({ kind }: { kind: DocumentKind }) {
       ) : (
         <>
           <p className="text-sm text-muted">{HINT[kind]}</p>
-          <button type="button" disabled={busy !== false} onClick={() => input.current?.click()} className={`${buttonClass} w-full`}>
+          <button type="button" disabled={busy !== false} onClick={() => input.current?.click()} className={`${secondaryButtonClass} w-full`}>
             <Upload size={17} strokeWidth={2} aria-hidden />
             {busy === "read" ? "Leyendo tu dieta…" : busy ? "Subiendo…" : "Subir PDF, hasta 10\u00a0MB"}
           </button>

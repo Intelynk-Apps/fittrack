@@ -1,15 +1,18 @@
 "use client";
 
 import Link from "next/link";
-import { useTransition } from "react";
+import { useState, useTransition } from "react";
 import { addMealFromPreset } from "@/lib/data/mutations";
 import { toast } from "../toast";
 
 interface Preset { id: string; name: string; calories: number; isOffPlan: boolean; icon: string }
 
-/** Un toque = una comida registrada. */
+const VISIBLE = 6;
+
+/** Un toque = una comida registrada. El punto ámbar marca lo que cuenta como ruptura. */
 export function PresetGrid({ date, presets }: { date: string; presets: Preset[] }) {
   const [pending, startTransition] = useTransition();
+  const [all, setAll] = useState(false);
   if (!presets.length) {
     return (
       <p className="text-sm text-muted">
@@ -17,9 +20,11 @@ export function PresetGrid({ date, presets }: { date: string; presets: Preset[] 
       </p>
     );
   }
+  const shown = all ? presets : presets.slice(0, VISIBLE);
   return (
-    <div className="grid grid-cols-2 gap-2 sm:grid-cols-3">
-      {presets.map((p) => (
+    <>
+    <div className="-mx-2 grid grid-cols-2 gap-x-2 gap-y-0.5 sm:grid-cols-3">
+      {shown.map((p) => (
         <button
           key={p.id}
           type="button"
@@ -33,24 +38,24 @@ export function PresetGrid({ date, presets }: { date: string; presets: Preset[] 
               toast(r.ok ? (r.message ?? "Registrado") : r.error, r.ok ? "ok" : "error");
             })
           }
-          className="group flex items-center gap-2.5 rounded-xl border border-line px-3 py-2.5 text-left text-sm transition-[transform,border-color,background-color] hover:border-gold/60 hover:bg-sunken active:scale-[0.97] disabled:opacity-60"
+          className="flex items-center gap-3 rounded-lg px-2 py-2 text-left text-sm transition-[transform,background-color] hover:bg-sunken active:scale-[0.98] disabled:opacity-60"
         >
-          <span className="text-xl" aria-hidden>{p.icon}</span>
+          <span className="w-6 shrink-0 text-center text-lg opacity-90" aria-hidden>{p.icon}</span>
           <span className="min-w-0 flex-1">
-            <span className="line-clamp-2 leading-snug font-medium text-ink">{p.name}</span>
-            <span className="flex flex-wrap items-center gap-x-1.5 text-xs text-muted">
-              <span className="whitespace-nowrap tabular-nums">{p.calories} kcal</span>
-              {p.isOffPlan && (
-                <>
-                  <span className="inline-flex items-center gap-1 whitespace-nowrap text-warn">
-                    <span className="h-1 w-1 rounded-full bg-warn" aria-hidden />fuera de plan
-                  </span>
-                </>
-              )}
+            <span className="block truncate leading-snug text-ink">{p.name}</span>
+            <span className="flex items-center gap-1.5 text-xs text-faint">
+              <span className="tabular-nums">{p.calories} kcal</span>
+              {p.isOffPlan && <span className="h-1.5 w-1.5 rounded-full bg-warn" title="Fuera del plan" aria-label="fuera del plan" role="img" />}
             </span>
           </span>
         </button>
       ))}
     </div>
+    {presets.length > VISIBLE && (
+      <button type="button" onClick={() => setAll(!all)} className="mt-2 text-xs font-medium text-muted transition-colors hover:text-ink">
+        {all ? "Ver menos" : `Ver los ${presets.length}`}
+      </button>
+    )}
+    </>
   );
 }

@@ -9,7 +9,7 @@ import { today } from "@/lib/clock";
 import { weekdayIndex } from "@/lib/domain/dates";
 import { dayToText, planSummary, textToDay, WEEKDAYS } from "@/lib/domain/diet-plan";
 import { toast } from "../toast";
-import { buttonClass, choiceClass, ghostButtonClass, inputClass } from "../ui";
+import { buttonClass, choiceClass, ghostButtonClass, inputClass, secondaryButtonClass } from "../ui";
 import { PlanMeals } from "./plan-meals";
 
 const LAYOUT_TEXT = {
@@ -93,7 +93,7 @@ export function DietPlanEditor() {
               aria-label={name}
               onClick={() => setDay(i)}
               className={`relative rounded-lg py-2 text-sm font-semibold transition-colors ${
-                i === day ? "bg-gold text-on-gold" : filled ? "bg-sunken text-ink hover:bg-gold-soft" : "text-faint hover:bg-sunken"
+                i === day ? "bg-ink text-canvas" : filled ? "text-ink hover:bg-sunken" : "text-faint hover:bg-sunken"
               }`}
             >
               {name.slice(0, 2)}
@@ -141,7 +141,7 @@ export function DietPlanEditor() {
         </div>
       ) : (
         <>
-          <div className="rounded-xl border border-line p-4">
+          <div className="py-1">
             {meals.length ? <PlanMeals meals={meals} /> : <p className="text-sm text-muted">Sin comidas para el {WEEKDAYS[day].toLowerCase()}.</p>}
           </div>
           <div className="flex flex-wrap justify-end gap-2">
@@ -151,7 +151,7 @@ export function DietPlanEditor() {
                 {busy ? "Leyendo…" : stored ? "Volver a leer el PDF" : "Leer mi PDF"}
               </button>
             )}
-            <button type="button" onClick={startEdit} className={buttonClass}>
+            <button type="button" onClick={startEdit} className={secondaryButtonClass}>
               <Pencil size={15} strokeWidth={2} aria-hidden />
               Editar el {WEEKDAYS[day].toLowerCase()}
             </button>
@@ -160,7 +160,7 @@ export function DietPlanEditor() {
       )}
 
       {stored && stored.plan.general.length > 0 && (
-        <details className="rounded-xl border border-line px-3 py-2.5 text-sm">
+        <details className="text-sm">
           <summary className="cursor-pointer font-medium text-ink-soft">Otras indicaciones del PDF</summary>
           <ul className="mt-2 space-y-1 text-muted">
             {stored.plan.general.map((g, i) => <li key={i}>{g}</li>)}

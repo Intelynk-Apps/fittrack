@@ -35,7 +35,7 @@ export function WeekView() {
         <>
           <Card tone="plaque">
           <RuptureMeter count={w.ruptures} limit={w.limit} level={w.level} />
-          <div className="mt-4 grid grid-cols-2 gap-2 sm:grid-cols-4">
+          <div className="mt-6 grid grid-cols-2 gap-x-4 gap-y-5 sm:grid-cols-4">
             <Stat label="Consumidas" value={formatKcal(w.calories.consumed)} hint={`${formatKcal(w.calories.avgConsumed)} al día en promedio`} />
             <Stat
               label="Contra tu objetivo"

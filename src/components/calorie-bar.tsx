@@ -15,12 +15,12 @@ export function CalorieBar({ consumed, target, burned }: { consumed: number; tar
           <span className="numeral text-[64px] leading-[0.85] font-bold text-ink">{nf.format(consumed)}</span>
           <span className="numeral ml-2 text-2xl font-medium text-muted">/ {nf.format(target)} kcal</span>
         </p>
-        <p className={`pb-1 text-right text-sm font-semibold ${over ? "text-bad" : "text-gold-ink"}`}>
+        <p className={`pb-1 text-right text-sm ${over ? "font-semibold text-bad" : "text-muted"}`}>
           {over ? `${formatKcal(-remaining)} de más` : `Quedan ${formatKcal(remaining)}`}
         </p>
       </div>
       <div
-        className="mt-4 h-1.5 overflow-hidden rounded-full bg-sunken"
+        className="mt-5 h-1 overflow-hidden rounded-full bg-sunken"
         role="progressbar"
         aria-label="Calorías del día"
         aria-valuenow={pct}
@@ -29,8 +29,8 @@ export function CalorieBar({ consumed, target, burned }: { consumed: number; tar
       >
         <div className={`h-full rounded-full transition-[width] duration-500 ${over ? "bg-bad" : "bg-gold"}`} style={{ width: `${Math.min(pct, 100)}%` }} />
       </div>
-      <div className="mt-2 flex justify-between gap-3 text-xs text-muted">
-        <span>{pct}% de tu objetivo, aproximado</span>
+      <div className="mt-2 flex justify-between gap-3 text-xs text-faint">
+        <span>{pct}%</span>
         {burned > 0 && (
           <span className="inline-flex items-center gap-1">
             <Flame size={13} strokeWidth={1.75} aria-hidden className="text-warn" />

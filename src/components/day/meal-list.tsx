@@ -17,7 +17,7 @@ export function MealList({ meals }: { meals: Meal[] }) {
         <li key={m.id} className="flex items-center gap-3 py-2.5">
           <div className="min-w-0 flex-1">
             <div className="leading-snug font-medium break-words text-ink">{m.name}</div>
-            <div className="text-xs text-muted">{isMealCategory(m.category) ? MEAL_CATEGORY_LABEL[m.category] : m.category}</div>
+            <div className="text-xs text-faint">{isMealCategory(m.category) ? MEAL_CATEGORY_LABEL[m.category] : m.category}</div>
           </div>
           <button
             type="button"
@@ -25,10 +25,11 @@ export function MealList({ meals }: { meals: Meal[] }) {
             title="Tocar para cambiar si cuenta como ruptura"
             aria-pressed={m.isOffPlan}
             onClick={() => startTransition(async () => void (await toggleMealOffPlan(m.id)))}
-            className={`rounded-full border px-2 py-0.5 text-xs font-medium transition-colors ${
-              m.isOffPlan ? "border-warn/50 bg-warn-soft text-warn" : "border-line text-muted hover:border-line-strong"
+            className={`inline-flex items-center gap-1.5 rounded-md px-1.5 py-0.5 text-xs transition-colors ${
+              m.isOffPlan ? "text-warn" : "text-faint hover:text-muted"
             }`}
           >
+            {m.isOffPlan && <span className="h-1.5 w-1.5 rounded-full bg-warn" aria-hidden />}
             {m.isOffPlan ? "Fuera de plan" : "En plan"}
           </button>
           <span className="numeral w-16 text-right text-lg font-semibold text-ink">
@@ -45,7 +46,7 @@ export function MealList({ meals }: { meals: Meal[] }) {
                 if (r.ok && r.message) toast(r.message);
               })
             }
-            className="-mr-1 flex h-8 w-8 items-center justify-center rounded-full text-faint transition-colors hover:bg-bad-soft hover:text-bad"
+            className="-mr-1 flex h-8 w-8 items-center justify-center rounded-full text-faint/70 transition-colors hover:bg-bad-soft hover:text-bad"
           >
             <X size={16} strokeWidth={1.75} aria-hidden />
           </button>

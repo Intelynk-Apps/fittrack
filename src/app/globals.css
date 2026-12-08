@@ -10,11 +10,11 @@
 
 :root {
   color-scheme: light;
-  --canvas: #ecedef;
+  --canvas: #f6f6f7;
   --surface: #ffffff;
-  --sunken: #f4f5f6;
-  --line: #d9dce1;
-  --line-strong: #c3c8cf;
+  --sunken: #eeeff1;
+  --line: #e3e5e8;
+  --line-strong: #c9cdd3;
   --ink: #1b1f26;
   --ink-soft: #353b45;
   --muted: #5c6370;
@@ -40,10 +40,10 @@
 
 .dark {
   color-scheme: dark;
-  --canvas: #171a1f;
-  --surface: #1f232a;
-  --sunken: #262b33;
-  --line: #323843;
+  --canvas: #16191d;
+  --surface: #1e2228;
+  --sunken: #22262d;
+  --line: #2a2f37;
   --line-strong: #434a56;
   --ink: #ece6d8;
   --ink-soft: #cfc8b8;

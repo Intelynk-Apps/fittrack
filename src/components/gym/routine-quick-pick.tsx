@@ -29,8 +29,8 @@ export function RoutineQuickPick({ date }: { date: string }) {
       <div className="flex flex-wrap gap-2">
         {list.map((r) => (
           <button key={r.id} type="button" onClick={() => setSelected(r.id)} aria-label={r.name}
-            className="inline-flex items-center gap-2 rounded-xl border border-line px-3.5 py-2 text-sm font-semibold text-ink transition-colors hover:border-gold hover:bg-gold-soft">
-            <Dumbbell size={16} strokeWidth={1.75} aria-hidden className="text-gold-ink" />
+            className="inline-flex items-center gap-2 rounded-xl border border-line px-3.5 py-2 text-sm font-medium text-ink transition-colors hover:border-line-strong hover:bg-sunken">
+            <Dumbbell size={16} strokeWidth={1.75} aria-hidden className="text-muted" />
             {r.name}
           </button>
         ))}
