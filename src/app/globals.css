@@ -67,6 +67,51 @@
   --chrome-gold: #c9a55a;
 }
 
+/* Estilo rosa: grafito ciruela con rosa antiguo. Se elige en Perfil → Apariencia. */
+[data-accent="rosa"] {
+  --canvas: #f8f5f6;
+  --surface: #ffffff;
+  --sunken: #f1ecee;
+  --line: #e9e1e5;
+  --line-strong: #d3c6cc;
+  --ink: #24191f;
+  --ink-soft: #3e2f37;
+  --muted: #6b5a63;
+  --faint: #8c7b86;
+  --gold: #b04a6e;
+  --gold-strong: #9c3d5f;
+  --gold-ink: #9c3a5e;
+  --gold-soft: #f9e7ee;
+  --on-gold: #ffffff;
+  --chrome: #2a1d25;
+  --chrome-line: #3a2a33;
+  --chrome-ink: #f3e6ec;
+  --chrome-muted: #b9a3ae;
+  --chrome-gold: #eba3bd;
+}
+
+.dark[data-accent="rosa"] {
+  --canvas: #1a1418;
+  --surface: #221a1f;
+  --sunken: #2a2027;
+  --line: #33272f;
+  --line-strong: #46363f;
+  --ink: #f2e6ec;
+  --ink-soft: #d8c7cf;
+  --muted: #b09ca6;
+  --faint: #857480;
+  --gold: #e38fae;
+  --gold-strong: #f0a9c2;
+  --gold-ink: #eca5bf;
+  --gold-soft: #3b2330;
+  --on-gold: #2a0f1c;
+  --chrome: #140e12;
+  --chrome-line: #2a1f26;
+  --chrome-ink: #f3e6ec;
+  --chrome-muted: #b9a3ae;
+  --chrome-gold: #eba3bd;
+}
+
 @theme inline {
   --color-canvas: var(--canvas);
   --color-surface: var(--surface);
