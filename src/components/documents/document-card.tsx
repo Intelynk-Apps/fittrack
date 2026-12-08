@@ -3,12 +3,14 @@
 import Link from "next/link";
 import { useRef, useState } from "react";
 import { deleteDocument, DOCUMENT_LABEL, getDocumentInfo, uploadDocument, type DocumentKind } from "@/lib/data/documents";
+import { deleteDietPlan, readDietPdf } from "@/lib/data/diet-plan";
+import { planSummary } from "@/lib/domain/diet-plan";
 import { useLiveQuery } from "@/lib/data/live";
 import { toast } from "../toast";
 import { buttonClass, ghostButtonClass } from "../ui";
 
 const HINT: Record<DocumentKind, string> = {
-  dieta: "Sube el PDF de tu plan de alimentación para tenerlo siempre a la mano.",
+  dieta: "Sube el PDF de tu plan de alimentación: la app lo lee y te muestra en Hoy lo que te toca cada día.",
   rutina: "Sube el PDF de tu rutina del gimnasio (además puedes crear rutinas abajo para medir tu progreso).",
 };
 
@@ -16,22 +18,37 @@ const HINT: Record<DocumentKind, string> = {
 export function DocumentCard({ kind }: { kind: DocumentKind }) {
   const info = useLiveQuery(`doc:${kind}`, () => getDocumentInfo(kind));
   const input = useRef<HTMLInputElement>(null);
-  const [busy, setBusy] = useState(false);
+  const [busy, setBusy] = useState<false | "upload" | "read" | "delete">(false);
 
   async function onFile(file: File | undefined) {
     if (!file) return;
-    setBusy(true);
+    setBusy("upload");
     const r = await uploadDocument(kind, file);
-    setBusy(false);
     if (input.current) input.current.value = "";
-    toast(r.ok ? `${DOCUMENT_LABEL[kind]} actualizada` : r.error, r.ok ? "ok" : "error");
+    if (!r.ok) {
+      setBusy(false);
+      toast(r.error, "error");
+      return;
+    }
+    if (kind !== "dieta") {
+      setBusy(false);
+      toast(`${DOCUMENT_LABEL[kind]} actualizada`);
+      return;
+    }
+    // La dieta se lee para mostrar lo que toca cada día.
+    setBusy("read");
+    const read = await readDietPdf(file);
+    setBusy(false);
+    toast(read.ok ? planSummary(read.plan) : read.error, read.ok ? "ok" : "error");
   }
 
   async function onDelete() {
-    if (!window.confirm(`¿Borrar el PDF de ${DOCUMENT_LABEL[kind].toLowerCase()}?`)) return;
-    setBusy(true);
+    const extra = kind === "dieta" ? " También se borra tu plan por día." : "";
+    if (!window.confirm(`¿Borrar el PDF de ${DOCUMENT_LABEL[kind].toLowerCase()}?${extra}`)) return;
+    setBusy("delete");
     try {
       await deleteDocument(kind);
+      if (kind === "dieta") await deleteDietPlan();
       toast("PDF eliminado");
     } catch {
       toast("No se pudo borrar", "error");
@@ -61,23 +78,23 @@ export function DocumentCard({ kind }: { kind: DocumentKind }) {
               <div className="font-medium">{kind}.pdf</div>
               <div className="text-xs text-slate-500">
                 {doc.updatedAt ? `Actualizado ${new Date(doc.updatedAt).toLocaleDateString("es-MX", { day: "numeric", month: "short", year: "numeric" })}` : ""}
-                {doc.sizeBytes ? ` · ${(doc.sizeBytes / 1024 / 1024).toFixed(1)} MB` : ""}
+                {doc.sizeBytes ? ` · ${doc.sizeBytes < 1024 * 1024 ? `${Math.max(1, Math.round(doc.sizeBytes / 1024))} KB` : `${(doc.sizeBytes / 1024 / 1024).toFixed(1)} MB`}` : ""}
               </div>
             </div>
             <Link href={`/documento/?tipo=${kind}`} className={buttonClass}>Ver</Link>
           </div>
           <div className="flex justify-end gap-2">
-            <button type="button" disabled={busy} onClick={() => input.current?.click()} className={ghostButtonClass}>
-              {busy ? "Subiendo…" : "Reemplazar"}
+            <button type="button" disabled={busy !== false} onClick={() => input.current?.click()} className={ghostButtonClass}>
+              {busy === "read" ? "Leyendo tu dieta…" : busy === "upload" ? "Subiendo…" : "Reemplazar"}
             </button>
-            <button type="button" disabled={busy} onClick={onDelete} className={`${ghostButtonClass} text-rose-700`}>Borrar</button>
+            <button type="button" disabled={busy !== false} onClick={onDelete} className={`${ghostButtonClass} text-rose-700`}>Borrar</button>
           </div>
         </>
       ) : (
         <>
           <p className="text-sm text-slate-500">{HINT[kind]}</p>
-          <button type="button" disabled={busy} onClick={() => input.current?.click()} className={`${buttonClass} w-full`}>
-            {busy ? "Subiendo…" : "📤 Subir PDF (máx. 10 MB)"}
+          <button type="button" disabled={busy !== false} onClick={() => input.current?.click()} className={`${buttonClass} w-full`}>
+            {busy === "read" ? "Leyendo tu dieta…" : busy ? "Subiendo…" : "📤 Subir PDF (máx. 10 MB)"}
           </button>
         </>
       )}

@@ -5,6 +5,7 @@ import { CalorieBar } from "@/components/calorie-bar";
 import { DayDetails } from "@/components/day/day-details";
 import { DietStatusPicker } from "@/components/day/diet-status-picker";
 import { MealEntryTabs } from "@/components/day/meal-entry-tabs";
+import { TodayPlan } from "@/components/diet/today-plan";
 import { DocumentLink } from "@/components/documents/document-card";
 import { RoutineQuickPick } from "@/components/gym/routine-quick-pick";
 import { MealList } from "@/components/day/meal-list";
@@ -62,6 +63,8 @@ function DayContent({ date, data: [day, week, presets, routines] }: { date: stri
           <RuptureMeter count={week.ruptures} limit={week.limit} level={week.level} />
         </div>
       </Card>
+
+      <TodayPlan date={date} />
 
       <Card title="Calorías">
         <CalorieBar consumed={day.consumed} target={day.targetKcal} burned={day.burned} />

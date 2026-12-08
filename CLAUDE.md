@@ -24,24 +24,29 @@ No hay servidor propio: el navegador habla directo con Supabase. El proyecto Sup
 4. Agregar una entrada fuera de plan marca el día como `BROKEN`; si se borra la última y el día estaba `BROKEN`, vuelve a `ON_TRACK` (`statusAfterOffPlanChange`).
 5. El límite diario de kcal se edita en **Perfil → Ajustes**; al guardarlo se aplica desde hoy en adelante (los días pasados conservan su límite).
 6. Rutinas de gimnasio: al registrar una sesión se precargan series, reps y kg de **la última vez** (`prefillFromLast`); el usuario solo sube reps o peso. Cada sesión guarda una copia por ejercicio en `workout_exercise_logs`, así el historial sobrevive aunque la rutina se edite o se borre.
-7. Las fechas son `YYYY-MM-DD` en la zona horaria del dispositivo. Nunca uses `new Date()` para decidir el día: usa `today()` de `src/lib/clock.ts`.
+7. Plan de dieta por día: al subir el PDF de dieta se extrae su texto con posiciones (`extractPdfText`) y `parseDietPlan` lo convierte en 7 días con comidas. Reconoce tablas (días en columnas o en filas), secciones por día ("Lunes", "Día 1", "Lunes a viernes") y menú único (se repite toda la semana). Es heurístico: el usuario corrige cada día en Perfil → Mi plan por día (`source = 'manual'`). Un PDF escaneado no tiene texto y se avisa.
+8. Las fechas son `YYYY-MM-DD` en la zona horaria del dispositivo. Nunca uses `new Date()` para decidir el día: usa `today()` de `src/lib/clock.ts`.
 
 ## Estructura
 ```
 supabase/migrations/        esquema SQL, RLS y trigger que crea ajustes + catálogo al registrarse
 src/lib/domain/             lógica pura y testeada: fechas, rupturas, calorías, resúmenes,
-                            food-facts (parseo de Open Food Facts), progress (progreso y precarga)
+                            food-facts (parseo de Open Food Facts), progress (progreso y precarga),
+                            diet-plan (lectura del PDF de dieta por día)
 src/lib/validation.ts       esquemas zod para toda entrada de formularios
 src/lib/supabase.ts         cliente tipado (database.types.ts)
 src/lib/data/queries.ts     lecturas (día, semana, mes, catálogo)
 src/lib/data/mutations.ts   escrituras: validan con zod y devuelven ActionResult
 src/lib/data/openfoodfacts.ts  búsqueda por nombre y código de barras
 src/lib/data/routines.ts    rutinas de gimnasio, sesiones y progreso
+src/lib/data/diet-plan.ts   leer, guardar y corregir el plan por día (tabla diet_plans)
+src/lib/pdf-text.ts         carga de pdf.js y extracción de texto con posiciones
 src/lib/data/documents.ts   PDFs de dieta y rutina en Storage (bucket privado `documents/<uid>/`)
 src/lib/data/live.ts        useLiveQuery: recarga las vistas tras cada mutación
 src/lib/username.ts         nombre de usuario ↔ correo interno (Supabase Auth exige correo)
 src/components/auth/        AuthGate, login/registro por nombre, cambio de contraseña
 src/components/food/        buscador de Open Food Facts
+src/components/diet/        "Hoy te toca" y editor del plan por día
 src/components/gym/         editor de rutinas, registro rápido con steppers, gráfica de progreso
 src/components/documents/   subida y visor de PDF (pdf.js, sin abrir otra app)
 src/components/views/       pantallas (client components que leen ?fecha=)
