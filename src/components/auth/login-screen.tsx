@@ -66,9 +66,9 @@ export function LoginScreen() {
     <div className="mx-auto max-w-sm pt-6 sm:pt-12">
       <div className="mb-8">
         <p className="font-display text-5xl font-bold leading-none tracking-tight text-ink">
-          Fit<span className="text-gold">Track</span>
+          Fit<span className="text-mark">Track</span>
         </p>
-        <div className="mt-3 h-[3px] w-12 rounded-full bg-gold" aria-hidden />
+        <div className="mt-3 h-[3px] w-12 rounded-full bg-mark" aria-hidden />
         <p className="mt-3 text-[15px] text-muted">Tu dieta, tus calorías y tu entrenamiento, día a día.</p>
       </div>
       <form key={mode} onSubmit={onSubmit} className="space-y-4 rounded-2xl border border-line bg-surface p-6 shadow-[0_1px_2px_rgb(0_0_0/0.04)]">

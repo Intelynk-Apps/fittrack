@@ -23,6 +23,7 @@
   --gold-strong: #a57828;
   --gold-ink: #80591a;
   --gold-soft: #f5eedf;
+  --mark: #b98a35;
   --on-gold: #1b1f26;
   --good: #3e6b45;
   --good-soft: #e6efe7;
@@ -53,6 +54,7 @@
   --gold-strong: #e0c27e;
   --gold-ink: #d9b76e;
   --gold-soft: #2d2818;
+  --mark: #c9a55a;
   --on-gold: #1a1608;
   --good: #8db892;
   --good-soft: #22302a;
@@ -67,49 +69,69 @@
   --chrome-gold: #c9a55a;
 }
 
-/* Estilo rosa: grafito ciruela con rosa antiguo. Se elige en Perfil → Apariencia. */
+/*
+ * Estilo rosa: paleta #541B3D · #962558 · #EA3788 · #F2629C · #F391BD.
+ * Fondo de la paleta y letras blancas en los dos modos: «claro» usa el frambuesa
+ * (#962558) y «oscuro» un ciruela más profundo. Los botones usan #D42A78, un
+ * tono apenas más hondo de #EA3788, para que el texto blanco pase AA.
+ */
 [data-accent="rosa"] {
-  --canvas: #f8f5f6;
-  --surface: #ffffff;
-  --sunken: #f1ecee;
-  --line: #e9e1e5;
-  --line-strong: #d3c6cc;
-  --ink: #24191f;
-  --ink-soft: #3e2f37;
-  --muted: #6b5a63;
-  --faint: #8c7b86;
-  --gold: #b04a6e;
-  --gold-strong: #9c3d5f;
-  --gold-ink: #9c3a5e;
-  --gold-soft: #f9e7ee;
+  color-scheme: dark;
+  --canvas: #962558;
+  --surface: #a32e64;
+  --sunken: #8a2051;
+  --line: #ad4178;
+  --line-strong: #c25a8d;
+  --ink: #ffffff;
+  --ink-soft: #fdeef5;
+  --muted: #f8d6e6;
+  --faint: #e7aac8;
+  --gold: #d42a78;
+  --gold-strong: #c0226b;
+  --gold-ink: #ffd3e6;
+  --gold-soft: #7f1d4b;
+  --mark: #f391bd;
   --on-gold: #ffffff;
-  --chrome: #2a1d25;
-  --chrome-line: #3a2a33;
-  --chrome-ink: #f3e6ec;
-  --chrome-muted: #b9a3ae;
-  --chrome-gold: #eba3bd;
+  --good: #c4f2cf;
+  --good-soft: #6f2a52;
+  --warn: #ffd9a8;
+  --warn-soft: #7d2448;
+  --bad: #ffd0d0;
+  --bad-soft: #7a1c42;
+  --chrome: #541b3d;
+  --chrome-line: #6a2450;
+  --chrome-ink: #ffffff;
+  --chrome-muted: #f0bcd4;
+  --chrome-gold: #f391bd;
 }
 
 .dark[data-accent="rosa"] {
-  --canvas: #1a1418;
-  --surface: #221a1f;
-  --sunken: #2a2027;
-  --line: #33272f;
-  --line-strong: #46363f;
-  --ink: #f2e6ec;
-  --ink-soft: #d8c7cf;
-  --muted: #b09ca6;
-  --faint: #857480;
-  --gold: #e38fae;
-  --gold-strong: #f0a9c2;
-  --gold-ink: #eca5bf;
-  --gold-soft: #3b2330;
-  --on-gold: #2a0f1c;
-  --chrome: #140e12;
-  --chrome-line: #2a1f26;
-  --chrome-ink: #f3e6ec;
-  --chrome-muted: #b9a3ae;
-  --chrome-gold: #eba3bd;
+  --canvas: #3a1029;
+  --surface: #541b3d;
+  --sunken: #461534;
+  --line: #5e2448;
+  --line-strong: #7a3360;
+  --ink: #ffffff;
+  --ink-soft: #f7e4ee;
+  --muted: #e9bcd2;
+  --faint: #b98aa3;
+  --gold: #d42a78;
+  --gold-strong: #ea3788;
+  --gold-ink: #f391bd;
+  --gold-soft: #5e1f45;
+  --mark: #f2629c;
+  --on-gold: #ffffff;
+  --good: #a8e6b8;
+  --good-soft: #2f2a33;
+  --warn: #ffc88a;
+  --warn-soft: #4a1b2c;
+  --bad: #ffb3b3;
+  --bad-soft: #4d1430;
+  --chrome: #2a0b1d;
+  --chrome-line: #45122f;
+  --chrome-ink: #ffffff;
+  --chrome-muted: #d9a3bd;
+  --chrome-gold: #f391bd;
 }
 
 @theme inline {
@@ -127,6 +149,7 @@
   --color-gold-ink: var(--gold-ink);
   --color-gold-soft: var(--gold-soft);
   --color-on-gold: var(--on-gold);
+  --color-mark: var(--mark);
   --color-good: var(--good);
   --color-good-soft: var(--good-soft);
   --color-warn: var(--warn);
@@ -152,7 +175,7 @@
     font-feature-settings: "ss01", "cv11";
   }
   :focus-visible {
-    outline: 2px solid var(--gold);
+    outline: 2px solid var(--mark);
     outline-offset: 2px;
   }
   ::selection {

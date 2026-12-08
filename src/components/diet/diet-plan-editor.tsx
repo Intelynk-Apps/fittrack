@@ -97,7 +97,7 @@ export function DietPlanEditor() {
               }`}
             >
               {name.slice(0, 2)}
-              {filled && i !== day && <span className="absolute bottom-1 left-1/2 h-1 w-1 -translate-x-1/2 rounded-full bg-gold" aria-hidden />}
+              {filled && i !== day && <span className="absolute bottom-1 left-1/2 h-1 w-1 -translate-x-1/2 rounded-full bg-mark" aria-hidden />}
             </button>
           );
         })}

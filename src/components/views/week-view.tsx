@@ -70,7 +70,7 @@ export function WeekView() {
                       <span className="flex-1">
                         <span className="block h-1.5 overflow-hidden rounded-full bg-sunken">
                           <span
-                            className={`block h-full rounded-full ${d.consumed > d.target ? "bg-bad" : "bg-gold"}`}
+                            className={`block h-full rounded-full ${d.consumed > d.target ? "bg-bad" : "bg-mark"}`}
                             style={{ width: `${Math.min(pct, 100)}%` }}
                           />
                         </span>

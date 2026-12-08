@@ -9,7 +9,7 @@ export const ACCENT_KEY = "fittrack-accent";
 export const ACCENT_EVENT = "fittrack:accent";
 const CHROME: Record<Accent, { light: string; dark: string }> = {
   oro: { light: "#1b1f26", dark: "#12151a" },
-  rosa: { light: "#2a1d25", dark: "#140e12" },
+  rosa: { light: "#541b3d", dark: "#2a0b1d" },
 };
 
 export function readThemePreference(): ThemePreference {

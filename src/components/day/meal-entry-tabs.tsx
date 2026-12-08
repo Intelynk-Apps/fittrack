@@ -26,7 +26,7 @@ export function MealEntryTabs({ date, defaultCategory }: { date: string; default
             aria-controls="panel-comida"
             onClick={() => setTab(id)}
             className={`-mb-px flex items-center gap-1.5 border-b-2 pb-2 text-sm font-medium transition-colors ${
-              tab === id ? "border-gold text-ink" : "border-transparent text-muted hover:text-ink"
+              tab === id ? "border-mark text-ink" : "border-transparent text-muted hover:text-ink"
             }`}
           >
             <Icon size={15} strokeWidth={1.75} aria-hidden />

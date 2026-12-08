@@ -27,7 +27,7 @@ export function CalorieBar({ consumed, target, burned }: { consumed: number; tar
         aria-valuemin={0}
         aria-valuemax={100}
       >
-        <div className={`h-full rounded-full transition-[width] duration-500 ${over ? "bg-bad" : "bg-gold"}`} style={{ width: `${Math.min(pct, 100)}%` }} />
+        <div className={`h-full rounded-full transition-[width] duration-500 ${over ? "bg-bad" : "bg-mark"}`} style={{ width: `${Math.min(pct, 100)}%` }} />
       </div>
       <div className="mt-2 flex justify-between gap-3 text-xs text-faint">
         <span>{pct}%</span>

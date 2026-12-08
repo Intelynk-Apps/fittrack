@@ -66,7 +66,7 @@ const OPTIONS: { value: ThemePreference; label: string; icon: typeof Sun }[] = [
 
 const ACCENTS: { value: Accent; label: string; chrome: string; accent: string }[] = [
   { value: "oro", label: "Grafito y oro", chrome: "#1b1f26", accent: "#c9a55a" },
-  { value: "rosa", label: "Ciruela y rosa", chrome: "#2a1d25", accent: "#e38fae" },
+  { value: "rosa", label: "Rosa", chrome: "#962558", accent: "#f391bd" },
 ];
 
 const optionClass = (active: boolean) =>
@@ -102,7 +102,7 @@ export function ThemeSetting() {
             return (
               <label key={value} className={`${optionClass(active)} flex-col justify-center gap-1.5 text-center`}>
                 <input type="radio" name="theme" value={value} checked={active} onChange={() => setThemePreference(value)} className="sr-only" />
-                <Icon size={20} strokeWidth={1.5} aria-hidden className={active ? "text-gold" : ""} />
+                <Icon size={20} strokeWidth={1.5} aria-hidden className={active ? "text-mark" : ""} />
                 {label}
               </label>
             );
