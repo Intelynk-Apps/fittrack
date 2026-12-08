@@ -53,6 +53,11 @@ src/components/views/       pantallas (client components que leen ?fecha=)
 src/app/                    rutas: / (día), /semana, /resumen (mes), /gym, /perfil, /documento
 ```
 
+## Kcal del plan de dieta
+- `src/lib/domain/kcal-estimate.ts` estima las kcal de cada renglón del plan con la tabla local `food-table.ts` (valores aproximados de USDA FoodData Central y porciones caseras) y con los equivalentes del SMAE ("2 cereales", "1 AOA bajo en grasa").
+- Lee cantidades entre paréntesis o en el texto (fracciones, palabras, g/ml/taza/cda/pieza…). Sin cantidad usa la porción típica y lo marca como aproximado (≈). Un platillo (`dish`) no suma además sus ingredientes.
+- Para ampliar la tabla, agrega alimentos a `FOODS` con alias sin acentos y una prueba en `kcal-estimate.test.ts`.
+
 ## Open Food Facts
 - Búsqueda por nombre: `search.openfoodfacts.org` (Search-a-licious), filtrando primero por México (`countries:"en:mexico"`) y completando con resultados globales. El buscador clásico `mx.openfoodfacts.org/cgi-bin/search.pl` ya no responde a apps, y `/api/v2/search` ignora el texto.
 - Código de barras (8–14 dígitos): `mx.openfoodfacts.org/api/v2/product/{code}.json`.
