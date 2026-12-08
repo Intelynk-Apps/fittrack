@@ -1,5 +1,6 @@
 "use client";
 
+import { ChevronDown } from "lucide-react";
 import { useSearchParams } from "next/navigation";
 import { CalorieBar } from "@/components/calorie-bar";
 import { DayDetails } from "@/components/day/day-details";
@@ -54,23 +55,23 @@ type Data = [
 
 function DayContent({ date, data: [day, week, presets, routines] }: { date: string; data: Data }) {
   // Los datos pueden ser del día anterior mientras carga el nuevo.
-  if (day.date !== date) return <div role="status" className="py-16 text-center text-sm text-slate-400">Cargando…</div>;
+  if (day.date !== date) return <div role="status" className="py-16 text-center text-sm text-muted">Cargando…</div>;
   return (
     <>
-      <Card title="¿Cómo fue la dieta?" action={<DocumentLink kind="dieta" />}>
-        <DietStatusPicker key={`${date}-${day.dietStatus}`} date={date} status={day.dietStatus} />
-        <div className="mt-3">
+      <Card tone="plaque">
+        <CalorieBar consumed={day.consumed} target={day.targetKcal} burned={day.burned} />
+        <div className="mt-5 border-t border-line pt-4">
           <RuptureMeter count={week.ruptures} limit={week.limit} level={week.level} />
         </div>
       </Card>
 
-      <TodayPlan date={date} />
-
-      <Card title="Calorías">
-        <CalorieBar consumed={day.consumed} target={day.targetKcal} burned={day.burned} />
+      <Card title="¿Cómo fue la dieta?" action={<DocumentLink kind="dieta" />}>
+        <DietStatusPicker key={`${date}-${day.dietStatus}`} date={date} status={day.dietStatus} />
       </Card>
 
-      <Card title="Registro rápido · un toque">
+      <TodayPlan date={date} />
+
+      <Card title="Registro rápido">
         <PresetGrid date={date} presets={presets} />
       </Card>
 
@@ -78,16 +79,21 @@ function DayContent({ date, data: [day, week, presets, routines] }: { date: stri
         <MealEntryTabs date={date} defaultCategory={categoryForHour(currentHour())} />
       </Card>
 
-      <Card title={`Comidas del día (${day.meals.length})`}>
+      <Card
+        title={day.meals.length ? `Comidas del día (${day.meals.length})` : "Comidas del día"}
+      >
         <MealList meals={day.meals} />
       </Card>
 
-      <Card title={`Ejercicio${day.workoutMinutes ? ` · ${day.workoutMinutes} min` : ""}`} action={<DocumentLink kind="rutina" />}>
+      <Card title={day.workoutMinutes ? `Ejercicio, ${day.workoutMinutes} min` : "Ejercicio"} action={<DocumentLink kind="rutina" />}>
         <WorkoutList workouts={day.workouts} />
-        <div className="mt-4 space-y-4 border-t border-slate-100 pt-4">
+        <div className="mt-4 space-y-4 border-t border-line pt-4">
           <RoutineQuickPick date={date} />
-          <details className="group rounded-xl border border-slate-200 p-3">
-            <summary className="cursor-pointer text-sm font-medium text-slate-700">Otra actividad (cardio, deporte, clase…)</summary>
+          <details className="group rounded-xl border border-line px-3 py-2.5 open:pb-3">
+            <summary className="flex cursor-pointer list-none items-center justify-between text-sm font-medium text-ink-soft marker:hidden">
+              Otra actividad: cardio, deporte, clase
+              <ChevronDown size={16} strokeWidth={1.75} aria-hidden className="transition-transform group-open:rotate-180" />
+            </summary>
             <div className="mt-3">
               <WorkoutForm date={date} recent={routines} />
             </div>
@@ -95,7 +101,7 @@ function DayContent({ date, data: [day, week, presets, routines] }: { date: stri
         </div>
       </Card>
 
-      <Card title="Objetivo y notas del día">
+      <Card title="Notas del día">
         <DayDetails key={`${date}-${day.targetKcal}-${day.notes}`} date={date} notes={day.notes} targetKcal={day.targetKcal} />
       </Card>
     </>

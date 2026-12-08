@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { displayFoodName, isBarcode, kcalFor, parseFoodFact, sanitizeQuery, suggestedQuantities } from "./food-facts";
+import { displayFoodName, isBarcode, kcalFor, parseFoodFact, safeImageUrl, sanitizeQuery, suggestedQuantities } from "./food-facts";
 
 describe("Open Food Facts", () => {
   it("convierte un producto con kcal por 100 ml", () => {
@@ -47,5 +47,15 @@ describe("Open Food Facts", () => {
   it("nombre con marca", () => {
     expect(displayFoodName({ name: "Avena", brand: "Quaker" })).toBe("Avena (Quaker)");
     expect(displayFoodName({ name: "Coca-Cola", brand: "Coca-Cola" })).toBe("Coca-Cola");
+  });
+});
+
+describe("safeImageUrl", () => {
+  it("acepta solo https de openfoodfacts.org", () => {
+    expect(safeImageUrl("https://images.openfoodfacts.org/images/products/1.jpg")).toBe("https://images.openfoodfacts.org/images/products/1.jpg");
+    expect(safeImageUrl("http://images.openfoodfacts.org/x.jpg")).toBeNull();
+    expect(safeImageUrl("https://openfoodfacts.org.evil.com/x.jpg")).toBeNull();
+    expect(safeImageUrl("javascript:alert(1)")).toBeNull();
+    expect(safeImageUrl(null)).toBeNull();
   });
 });

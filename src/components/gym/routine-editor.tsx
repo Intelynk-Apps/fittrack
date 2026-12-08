@@ -1,5 +1,6 @@
 "use client";
 
+import { ChevronDown, ChevronUp, Plus, X } from "lucide-react";
 import { useState } from "react";
 import { deleteRoutine, saveRoutine, type Routine } from "@/lib/data/routines";
 import { toast } from "../toast";
@@ -50,8 +51,9 @@ export function RoutineEditor({ routine, onClose }: { routine?: Routine; onClose
 
   return (
     <div className="space-y-3">
-      <input value={name} onChange={(e) => setName(e.target.value)} placeholder="Nombre (ej. Push / Pecho y Tríceps)" className={inputClass} aria-label="Nombre de la rutina" />
-      <div className="grid grid-cols-[1fr_3rem_3rem_4rem_2rem] gap-1 px-1 text-[11px] font-medium text-slate-500">
+      <input value={name} onChange={(e) => setName(e.target.value)} placeholder="Nombre, por ejemplo: Pecho y tríceps…"
+        autoComplete="off" className={inputClass} aria-label="Nombre de la rutina" />
+      <div className="grid grid-cols-[1fr_3rem_3rem_4rem_2rem] gap-1 px-1 text-[11px] font-medium text-muted">
         <span>Ejercicio</span><span className="text-center">Series</span><span className="text-center">Reps</span><span className="text-center">Kg</span><span />
       </div>
       <ol className="space-y-2">
@@ -59,22 +61,22 @@ export function RoutineEditor({ routine, onClose }: { routine?: Routine; onClose
           <li key={r.key} className="grid grid-cols-[1fr_3rem_3rem_4rem_2rem] items-center gap-1">
             <div className="flex min-w-0 items-center gap-1">
               <div className="flex flex-col">
-                <button type="button" onClick={() => move(i, -1)} aria-label="Subir" className="h-4 text-[10px] leading-none text-slate-400 hover:text-slate-700">▲</button>
-                <button type="button" onClick={() => move(i, 1)} aria-label="Bajar" className="h-4 text-[10px] leading-none text-slate-400 hover:text-slate-700">▼</button>
+                <button type="button" onClick={() => move(i, -1)} aria-label="Subir" className="flex h-4 items-center text-faint hover:text-gold-ink"><ChevronUp size={14} aria-hidden /></button>
+                <button type="button" onClick={() => move(i, 1)} aria-label="Bajar" className="flex h-4 items-center text-faint hover:text-gold-ink"><ChevronDown size={14} aria-hidden /></button>
               </div>
               <input value={r.name} onChange={(e) => update(r.key, { name: e.target.value })} placeholder={`Ejercicio ${i + 1}`} aria-label={`Ejercicio ${i + 1}`} className={`${inputClass} px-2 py-1.5 text-sm`} />
             </div>
             <input value={r.sets} onChange={(e) => update(r.key, { sets: e.target.value })} type="number" inputMode="numeric" min={1} aria-label={`Series ${i + 1}`} className={`${inputClass} px-1 py-1.5 text-center text-sm`} />
             <input value={r.reps} onChange={(e) => update(r.key, { reps: e.target.value })} type="number" inputMode="numeric" min={1} aria-label={`Repeticiones ${i + 1}`} className={`${inputClass} px-1 py-1.5 text-center text-sm`} />
             <input value={r.weightKg} onChange={(e) => update(r.key, { weightKg: e.target.value })} type="number" inputMode="decimal" min={0} step="any" aria-label={`Kg ${i + 1}`} className={`${inputClass} px-1 py-1.5 text-center text-sm`} />
-            <button type="button" onClick={() => setRows((rs) => rs.filter((x) => x.key !== r.key))} aria-label={`Quitar ejercicio ${i + 1}`} className="text-slate-400 hover:text-rose-600">✕</button>
+            <button type="button" onClick={() => setRows((rs) => rs.filter((x) => x.key !== r.key))} aria-label={`Quitar ejercicio ${i + 1}`} className="flex h-8 w-8 items-center justify-center rounded-full text-faint hover:bg-bad-soft hover:text-bad"><X size={15} aria-hidden /></button>
           </li>
         ))}
       </ol>
-      <button type="button" onClick={() => setRows((rs) => [...rs, newRow()])} className={`${ghostButtonClass} w-full`}>+ Agregar ejercicio</button>
-      <p className="text-xs text-slate-500">Kg = 0 para ejercicios con tu peso corporal (dominadas, fondos…).</p>
+      <button type="button" onClick={() => setRows((rs) => [...rs, newRow()])} className={`${ghostButtonClass} w-full border-dashed`}><Plus size={15} aria-hidden />Agregar ejercicio</button>
+      <p className="text-xs text-muted">Usa 0 kg en ejercicios con tu peso corporal, como dominadas o fondos.</p>
       <div className="flex items-center justify-between gap-2">
-        {routine ? <button type="button" onClick={remove} className="text-sm text-rose-700 hover:underline">Borrar rutina</button> : <span />}
+        {routine ? <button type="button" onClick={remove} className="text-sm font-medium text-bad hover:underline">Borrar rutina</button> : <span />}
         <div className="flex gap-2">
           <button type="button" onClick={onClose} className={ghostButtonClass}>Cancelar</button>
           <button type="button" onClick={save} disabled={pending} className={buttonClass}>{pending ? "Guardando…" : "Guardar rutina"}</button>

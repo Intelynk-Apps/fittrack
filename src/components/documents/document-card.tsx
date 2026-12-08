@@ -1,5 +1,6 @@
 "use client";
 
+import { FileText, Upload } from "lucide-react";
 import Link from "next/link";
 import { useRef, useState } from "react";
 import { deleteDocument, DOCUMENT_LABEL, getDocumentInfo, uploadDocument, type DocumentKind } from "@/lib/data/documents";
@@ -7,7 +8,7 @@ import { deleteDietPlan, readDietPdf } from "@/lib/data/diet-plan";
 import { planSummary } from "@/lib/domain/diet-plan";
 import { useLiveQuery } from "@/lib/data/live";
 import { toast } from "../toast";
-import { buttonClass, ghostButtonClass } from "../ui";
+import { buttonClass, chipLinkClass, ghostButtonClass } from "../ui";
 
 const HINT: Record<DocumentKind, string> = {
   dieta: "Sube el PDF de tu plan de alimentación: la app lo lee y te muestra en Hoy lo que te toca cada día.",
@@ -69,32 +70,39 @@ export function DocumentCard({ kind }: { kind: DocumentKind }) {
         onChange={(e) => onFile(e.target.files?.[0])}
       />
       {info.loading && info.data === undefined ? (
-        <p className="text-sm text-slate-400">Cargando…</p>
+        <p className="text-sm text-faint">Cargando…</p>
       ) : doc ? (
         <>
-          <div className="flex items-center gap-3 rounded-xl bg-slate-50 p-3">
-            <span className="text-2xl" aria-hidden>📄</span>
+          <div className="flex items-center gap-3 rounded-xl border border-line bg-sunken p-3">
+            <span className="flex h-11 w-9 shrink-0 items-center justify-center rounded-md border border-gold/60 bg-surface text-gold-ink" aria-hidden>
+              <FileText size={18} strokeWidth={1.5} />
+            </span>
             <div className="min-w-0 flex-1 text-sm">
-              <div className="font-medium">{kind}.pdf</div>
-              <div className="text-xs text-slate-500">
-                {doc.updatedAt ? `Actualizado ${new Date(doc.updatedAt).toLocaleDateString("es-MX", { day: "numeric", month: "short", year: "numeric" })}` : ""}
-                {doc.sizeBytes ? ` · ${doc.sizeBytes < 1024 * 1024 ? `${Math.max(1, Math.round(doc.sizeBytes / 1024))} KB` : `${(doc.sizeBytes / 1024 / 1024).toFixed(1)} MB`}` : ""}
+              <div className="font-medium text-ink">{DOCUMENT_LABEL[kind]}</div>
+              <div className="text-xs text-muted">
+                {[
+                  doc.updatedAt && `Actualizado el ${new Intl.DateTimeFormat("es-MX", { day: "numeric", month: "short", year: "numeric" }).format(new Date(doc.updatedAt))}`,
+                  doc.sizeBytes && (doc.sizeBytes < 1024 * 1024 ? `${Math.max(1, Math.round(doc.sizeBytes / 1024))} KB` : `${(doc.sizeBytes / 1024 / 1024).toFixed(1)} MB`),
+                ]
+                  .filter(Boolean)
+                  .join(", ")}
               </div>
             </div>
-            <Link href={`/documento/?tipo=${kind}`} className={buttonClass}>Ver</Link>
+            <Link href={`/documento/?tipo=${kind}`} className={buttonClass}>Abrir</Link>
           </div>
           <div className="flex justify-end gap-2">
             <button type="button" disabled={busy !== false} onClick={() => input.current?.click()} className={ghostButtonClass}>
               {busy === "read" ? "Leyendo tu dieta…" : busy === "upload" ? "Subiendo…" : "Reemplazar"}
             </button>
-            <button type="button" disabled={busy !== false} onClick={onDelete} className={`${ghostButtonClass} text-rose-700`}>Borrar</button>
+            <button type="button" disabled={busy !== false} onClick={onDelete} className={`${ghostButtonClass} text-bad hover:border-bad hover:text-bad`}>Borrar</button>
           </div>
         </>
       ) : (
         <>
-          <p className="text-sm text-slate-500">{HINT[kind]}</p>
+          <p className="text-sm text-muted">{HINT[kind]}</p>
           <button type="button" disabled={busy !== false} onClick={() => input.current?.click()} className={`${buttonClass} w-full`}>
-            {busy === "read" ? "Leyendo tu dieta…" : busy ? "Subiendo…" : "📤 Subir PDF (máx. 10 MB)"}
+            <Upload size={17} strokeWidth={2} aria-hidden />
+            {busy === "read" ? "Leyendo tu dieta…" : busy ? "Subiendo…" : "Subir PDF, hasta 10\u00a0MB"}
           </button>
         </>
       )}
@@ -107,8 +115,9 @@ export function DocumentLink({ kind }: { kind: DocumentKind }) {
   const info = useLiveQuery(`doc:${kind}`, () => getDocumentInfo(kind));
   if (!info.data) return null;
   return (
-    <Link href={`/documento/?tipo=${kind}`} className="rounded-full border border-slate-200 px-3 py-1 text-xs font-medium text-slate-700 hover:bg-slate-100">
-      📄 {DOCUMENT_LABEL[kind]}
+    <Link href={`/documento/?tipo=${kind}`} className={chipLinkClass}>
+      <FileText size={13} strokeWidth={1.75} aria-hidden />
+      {DOCUMENT_LABEL[kind]}
     </Link>
   );
 }

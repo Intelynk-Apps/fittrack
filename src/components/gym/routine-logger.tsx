@@ -7,7 +7,7 @@ import { INTENSITIES, INTENSITY_LABEL, type Intensity } from "@/lib/domain/const
 import { formatShort } from "@/lib/domain/dates";
 import { weightStep } from "@/lib/domain/progress";
 import { toast } from "../toast";
-import { buttonClass, ghostButtonClass, inputClass } from "../ui";
+import { buttonClass, choiceClass, ghostButtonClass, inputClass } from "../ui";
 import { Stepper } from "./stepper";
 
 type Prefill = Awaited<ReturnType<typeof routineForLogging>>[number];
@@ -19,7 +19,7 @@ type Prefill = Awaited<ReturnType<typeof routineForLogging>>[number];
 export function RoutineLogger({ routine, date, onDone }: { routine: Routine; date: string; onDone: () => void }) {
   const query = useLiveQuery(`prefill:${routine.id}`, () => routineForLogging(routine));
   if (!query.data) {
-    return <p role="status" className="py-4 text-center text-sm text-slate-400">{query.error ? "No se pudo cargar la rutina" : "Cargando rutina…"}</p>;
+    return <p role="status" className="py-4 text-center text-sm text-faint">{query.error ? "No se pudo cargar la rutina" : "Cargando rutina…"}</p>;
   }
   return <LoggerForm key={routine.id} routine={routine} date={date} prefill={query.data} onDone={onDone} />;
 }
@@ -49,18 +49,18 @@ function LoggerForm({ routine, date, prefill, onDone }: { routine: Routine; date
   }
 
   return (
-    <div className="space-y-3 rounded-xl border border-sky-200 bg-sky-50/40 p-3">
+    <div className="space-y-4 rounded-xl border border-gold/50 bg-gold-soft/50 p-4">
       <div className="flex items-baseline justify-between gap-2">
-        <h3 className="font-semibold">{routine.name}</h3>
-        <span className="text-xs text-slate-500">{lastDate ? `Valores de tu última vez (${formatShort(lastDate)})` : "Primera vez con esta rutina"}</span>
+        <h3 className="font-display text-2xl leading-none font-bold text-ink">{routine.name}</h3>
+        <span className="text-xs text-muted">{lastDate ? `Valores de tu última vez, el ${formatShort(lastDate)}` : "Primera vez con esta rutina"}</span>
       </div>
       <ul className="space-y-3">
         {rows.map((r) => {
           const base = prefill.find((p) => p.id === r.id)!;
           return (
-            <li key={r.id} className={`rounded-lg bg-white p-2 ${r.done ? "" : "opacity-50"}`}>
-              <label className="mb-1 flex items-center gap-2 text-sm font-medium">
-                <input type="checkbox" checked={r.done} onChange={(e) => set(r.id, { done: e.target.checked })} className="h-4 w-4 accent-sky-600" />
+            <li key={r.id} className={`rounded-xl border border-line bg-surface p-3 transition-opacity ${r.done ? "" : "opacity-50"}`}>
+              <label className="mb-2 flex items-center gap-2 text-sm font-semibold text-ink">
+                <input type="checkbox" checked={r.done} onChange={(e) => set(r.id, { done: e.target.checked })} className="h-4 w-4 accent-gold" />
                 {r.name}
               </label>
               <div className="grid grid-cols-3 gap-2">
@@ -74,7 +74,7 @@ function LoggerForm({ routine, date, prefill, onDone }: { routine: Routine; date
       </ul>
       <div className="flex flex-wrap gap-2">
         {[30, 45, 60, 75, 90].map((d) => (
-          <button key={d} type="button" onClick={() => setDuration(d)} className={`rounded-full border px-3 py-1 text-xs font-medium ${duration === d ? "border-sky-500 bg-white text-sky-800" : "border-slate-300 text-slate-600"}`}>
+          <button key={d} type="button" onClick={() => setDuration(d)} className={choiceClass(duration === d)}>
             {d} min
           </button>
         ))}
@@ -84,11 +84,11 @@ function LoggerForm({ routine, date, prefill, onDone }: { routine: Routine; date
         <select value={intensity} onChange={(e) => setIntensity(e.target.value as Intensity)} aria-label="Intensidad" className={inputClass}>
           {INTENSITIES.map((i) => <option key={i} value={i}>{INTENSITY_LABEL[i]}</option>)}
         </select>
-        <input type="number" inputMode="numeric" min={0} value={kcal} onChange={(e) => setKcal(e.target.value)} placeholder="kcal (opc.)" aria-label="Calorías quemadas (opcional)" className={inputClass} />
+        <input type="number" inputMode="numeric" min={0} value={kcal} onChange={(e) => setKcal(e.target.value)} placeholder="kcal…" aria-label="Calorías quemadas (opcional)" className={inputClass} />
       </div>
       <div className="flex justify-end gap-2">
         <button type="button" onClick={onDone} className={ghostButtonClass}>Cancelar</button>
-        <button type="button" onClick={save} disabled={pending} className={`${buttonClass} bg-sky-600 hover:bg-sky-700`}>{pending ? "Guardando…" : "Guardar sesión"}</button>
+        <button type="button" onClick={save} disabled={pending} className={buttonClass}>{pending ? "Guardando…" : "Guardar sesión"}</button>
       </div>
     </div>
   );

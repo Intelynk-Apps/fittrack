@@ -4,7 +4,7 @@ import { useState } from "react";
 import { addWorkout } from "@/lib/data/mutations";
 import { INTENSITIES, INTENSITY_LABEL, type Intensity } from "@/lib/domain/constants";
 import { ActionForm } from "../action-form";
-import { buttonClass, inputClass } from "../ui";
+import { buttonClass, choiceClass, inputClass } from "../ui";
 
 interface Routine {
   routineName: string;
@@ -28,7 +28,7 @@ export function WorkoutForm({ date, recent }: { date: string; recent: Routine[] 
           <input type="hidden" name="date" value={date} />
           {recent.length > 0 && (
             <div>
-              <div className="mb-1 text-xs text-slate-500">Repetir una rutina reciente:</div>
+              <div className="mb-1.5 text-xs text-muted">Repetir una reciente</div>
               <div className="flex flex-wrap gap-2">
                 {recent.map((r) => (
                   <button
@@ -43,9 +43,9 @@ export function WorkoutForm({ date, recent }: { date: string; recent: Routine[] 
                         details: r.details ?? "",
                       })
                     }
-                    className="rounded-full border border-sky-200 bg-sky-50 px-3 py-1 text-xs font-medium text-sky-800 hover:bg-sky-100"
+                    className={choiceClass(v.routineName === r.routineName)}
                   >
-                    {r.routineName} · {r.durationMinutes} min
+                    {r.routineName}, {r.durationMinutes} min
                   </button>
                 ))}
               </div>
@@ -54,7 +54,8 @@ export function WorkoutForm({ date, recent }: { date: string; recent: Routine[] 
           <input
             name="routineName"
             required
-            placeholder="Rutina (ej. Pierna, Cardio Zona 2)"
+            placeholder="Actividad, por ejemplo: Correr 5 km…"
+            aria-label="Actividad"
             value={v.routineName}
             onChange={(e) => set({ routineName: e.target.value })}
             className={inputClass}
@@ -66,9 +67,7 @@ export function WorkoutForm({ date, recent }: { date: string; recent: Routine[] 
                 key={d}
                 type="button"
                 onClick={() => set({ durationMinutes: String(d) })}
-                className={`rounded-full border px-3 py-1 text-xs font-medium ${
-                  v.durationMinutes === String(d) ? "border-sky-500 bg-sky-50 text-sky-800" : "border-slate-300 text-slate-600"
-                }`}
+                className={choiceClass(v.durationMinutes === String(d))}
               >
                 {d} min
               </button>
@@ -81,7 +80,7 @@ export function WorkoutForm({ date, recent }: { date: string; recent: Routine[] 
               inputMode="numeric"
               min={1}
               required
-              placeholder="Minutos"
+              placeholder="Minutos…"
               value={v.durationMinutes}
               onChange={(e) => set({ durationMinutes: e.target.value })}
               className={inputClass}
@@ -103,7 +102,7 @@ export function WorkoutForm({ date, recent }: { date: string; recent: Routine[] 
               type="number"
               inputMode="numeric"
               min={0}
-              placeholder="kcal (opc.)"
+              placeholder="kcal…"
               value={v.caloriesBurned}
               onChange={(e) => set({ caloriesBurned: e.target.value })}
               className={inputClass}
@@ -113,13 +112,14 @@ export function WorkoutForm({ date, recent }: { date: string; recent: Routine[] 
           <textarea
             name="details"
             rows={2}
-            placeholder="Detalles (opcional): ejercicios, series, peso, distancia…"
+            placeholder="Detalles opcionales: distancia, ritmo, ejercicios…"
+            aria-label="Detalles"
             value={v.details}
             onChange={(e) => set({ details: e.target.value })}
             className={inputClass}
           />
           <div className="flex justify-end">
-            <button type="submit" disabled={pending} className={`${buttonClass} bg-sky-600 hover:bg-sky-700`}>
+            <button type="submit" disabled={pending} className={buttonClass}>
               {pending ? "Guardando…" : "Registrar ejercicio"}
             </button>
           </div>

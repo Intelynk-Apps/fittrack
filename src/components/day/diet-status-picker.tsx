@@ -8,7 +8,7 @@ import { toast } from "../toast";
 
 const HINT: Record<DietStatus, string> = {
   ON_TRACK: "Seguí el plan",
-  PARTIAL: "Me salté o cambié comidas",
+  PARTIAL: "Cambié o salté algo",
   BROKEN: "Comí fuera del plan",
 };
 
@@ -17,9 +17,10 @@ export function DietStatusPicker({ date, status }: { date: string; status: DietS
   const [, startTransition] = useTransition();
 
   return (
-    <div className="grid grid-cols-3 gap-2" role="radiogroup" aria-label="Estado de la dieta hoy">
+    <div className="grid grid-cols-3 gap-2" role="radiogroup" aria-label="Cómo fue la dieta">
       {DIET_STATUSES.map((s) => {
         const active = optimistic === s;
+        const Icon = STATUS_STYLE[s].icon;
         return (
           <button
             key={s}
@@ -36,13 +37,13 @@ export function DietStatusPicker({ date, status }: { date: string; status: DietS
                 if (!r.ok) toast(r.error, "error");
               })
             }
-            className={`rounded-xl border-2 p-3 text-left transition ${
-              active ? `${STATUS_STYLE[s].chip} border-current` : "border-slate-200 bg-white hover:bg-slate-50"
+            className={`flex flex-col gap-1.5 rounded-xl border p-3 text-left transition-colors ${
+              active ? STATUS_STYLE[s].active : "border-line text-ink-soft hover:border-line-strong hover:bg-sunken"
             }`}
           >
-            <div className="text-lg">{STATUS_STYLE[s].emoji}</div>
-            <div className="text-sm font-semibold">{DIET_STATUS_LABEL[s]}</div>
-            <div className="hidden text-xs opacity-70 sm:block">{HINT[s]}</div>
+            <Icon size={22} strokeWidth={active ? 2 : 1.5} aria-hidden />
+            <span className="text-sm leading-tight font-semibold">{DIET_STATUS_LABEL[s]}</span>
+            <span className={`hidden text-xs sm:block ${active ? "opacity-80" : "text-muted"}`}>{HINT[s]}</span>
           </button>
         );
       })}

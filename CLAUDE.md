@@ -58,6 +58,19 @@ src/app/                    rutas: / (día), /semana, /resumen (mes), /gym, /per
 - Código de barras (8–14 dígitos): `mx.openfoodfacts.org/api/v2/product/{code}.json`.
 - Son llamadas desde el navegador (CORS abierto), sin clave. Las kcal vienen por 100 g o 100 ml; si solo hay kJ se convierte (÷ 4.184).
 
+## Diseño
+- Concepto: grafito y oro antiguo, sobrio. Colores solo con los tokens semánticos de `src/app/globals.css` (`canvas`, `surface`, `sunken`, `line`, `ink`, `ink-soft`, `muted`, `faint`, `gold`, `gold-ink`, `gold-soft`, `good`, `warn`, `bad`, `chrome*`). No uses paletas de Tailwind (`emerald-500`, `slate-200`, etc.): no tendrían modo oscuro.
+- Tema claro/oscuro con la clase `.dark` en `<html>` (`src/lib/theme.ts`). Preferencia en `localStorage` (`fittrack-theme`): claro, oscuro o sistema. Un script en `<head>` la aplica antes de pintar para evitar el parpadeo.
+- Tipografía: Manrope (texto) y Big Shoulders Display (`font-display` en títulos y la utilidad `numeral` en cifras), autoalojadas con fontsource.
+- Íconos de `lucide-react`; nada de emojis en la interfaz (los de los alimentos frecuentes son del usuario). Etiquetas en tipo oración, sin mayúsculas sostenidas ni separadores «·».
+- Piezas compartidas en `src/components/ui.tsx` (`Card` con `tone="plaque"`, `Stat`, `buttonClass`, `choiceClass`…). Los textos `muted` pasan AA; `faint` solo para placeholders y decoración.
+
+## Seguridad
+- CSP por `<meta>` en producción (`src/app/layout.tsx`): si agregas un servicio externo, añade su origen a `connect-src`/`img-src`.
+- Imágenes de terceros solo por `safeImageUrl` (https de `openfoodfacts.org`).
+- Cambiar la contraseña exige la actual (se verifica con `signInWithPassword`).
+- Las acciones de GitHub van fijadas por SHA y el deploy corre `npm audit --omit=dev --audit-level=high`.
+
 ## Convenciones
 - La lógica de negocio va en `src/lib/domain` como funciones puras con prueba en `*.test.ts`. Las páginas y acciones solo orquestan.
 - Toda escritura pasa por `src/lib/data/mutations.ts`: valida con zod y devuelve `{ ok, message | error }`; no lances errores para fallas de validación.

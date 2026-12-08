@@ -42,6 +42,17 @@ export function kcalPer100(nutriments: Raw | undefined): number | null {
 }
 
 /** Convierte un producto crudo; devuelve null si no trae nombre o kcal. */
+/** Solo imágenes https del propio Open Food Facts (los datos vienen de una base abierta). */
+export function safeImageUrl(url: string | null): string | null {
+  if (!url) return null;
+  try {
+    const u = new URL(url);
+    return u.protocol === "https:" && /(^|\.)openfoodfacts\.org$/.test(u.hostname) ? u.toString() : null;
+  } catch {
+    return null;
+  }
+}
+
 export function parseFoodFact(raw: Raw): FoodFact | null {
   const code = text(raw.code);
   const name = text(raw.product_name_es) ?? text(raw.product_name);
@@ -58,7 +69,7 @@ export function parseFoodFact(raw: Raw): FoodFact | null {
     unit,
     servingQuantity: servingQuantity && servingQuantity > 0 ? servingQuantity : null,
     servingLabel,
-    imageUrl: text(raw.image_front_small_url),
+    imageUrl: safeImageUrl(text(raw.image_front_small_url)),
     url: `https://mx.openfoodfacts.org/producto/${code}`,
   };
 }
