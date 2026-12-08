@@ -1,5 +1,5 @@
 -- FitTrack: datos por usuario, protegidos con Row Level Security.
--- Aplicada al proyecto Supabase "fittrack" (swoslbythmyneebmjqem).
+-- Aplicada al proyecto Supabase "fittrack" (gcnfzztoepgzlpjzgdzp) de la organización Intelynk-Apps.
 
 create table public.settings (
   user_id uuid primary key default auth.uid() references auth.users (id) on delete cascade,
