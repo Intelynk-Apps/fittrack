@@ -1,7 +1,6 @@
 "use client";
 
 import type { Session } from "@supabase/supabase-js";
-import { LogOut } from "lucide-react";
 import Link from "next/link";
 import { createContext, useContext, useEffect, useState, type ReactNode } from "react";
 import { supabase } from "@/lib/supabase";
@@ -53,26 +52,15 @@ export function UserMenu() {
   if (!session) return null;
   const name = displayName(session.user);
   return (
-    <div className="flex items-center gap-1">
-      <Link
-        href="/perfil/"
-        title="Tu perfil"
-        className="flex h-9 max-w-40 items-center gap-2 rounded-full pr-3 pl-1 text-sm text-chrome-ink transition-colors hover:bg-chrome-line"
-      >
-        <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full border border-chrome-gold/60 font-display text-[15px] font-bold text-chrome-gold" aria-hidden>
-          {name.slice(0, 1).toUpperCase()}
-        </span>
-        <span className="truncate" translate="no">{name}</span>
-      </Link>
-      <button
-        type="button"
-        onClick={() => void supabase.auth.signOut()}
-        aria-label="Cerrar sesión"
-        title="Cerrar sesión"
-        className="flex h-9 w-9 items-center justify-center rounded-full text-chrome-muted transition-colors hover:bg-chrome-line hover:text-chrome-ink"
-      >
-        <LogOut size={17} strokeWidth={1.75} aria-hidden />
-      </button>
-    </div>
+    <Link
+      href="/perfil/"
+      title="Tu perfil"
+      aria-label={`Tu perfil, ${name}`}
+      className="flex h-9 w-9 items-center justify-center rounded-full transition-colors hover:bg-chrome-line"
+    >
+      <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full border border-chrome-gold/60 font-display text-[15px] font-bold text-chrome-gold" aria-hidden>
+        {name.slice(0, 1).toUpperCase()}
+      </span>
+    </Link>
   );
 }

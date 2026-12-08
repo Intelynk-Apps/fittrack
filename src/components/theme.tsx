@@ -61,11 +61,11 @@ export function ThemeSetting() {
             <label
               key={value}
               className={`flex cursor-pointer flex-col items-center gap-1.5 rounded-xl border px-2 py-3 text-center text-sm transition-colors has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-gold ${
-                active ? "border-gold bg-gold-soft text-ink" : "border-line text-muted hover:border-line-strong hover:text-ink"
+                active ? "border-ink text-ink" : "border-line text-muted hover:border-line-strong hover:text-ink"
               }`}
             >
               <input type="radio" name="theme" value={value} checked={active} onChange={() => setThemePreference(value)} className="sr-only" />
-              <Icon size={20} strokeWidth={1.5} aria-hidden className={active ? "text-gold-ink" : ""} />
+              <Icon size={20} strokeWidth={1.5} aria-hidden className={active ? "text-gold" : ""} />
               {label}
             </label>
           );

@@ -35,7 +35,7 @@ export function SummaryView() {
       {m && (
         <>
           <Card tone="plaque">
-          <div className="grid grid-cols-2 gap-2 sm:grid-cols-4">
+          <div className="grid grid-cols-2 gap-x-4 gap-y-5 sm:grid-cols-4">
             <Stat label="Consumidas en el mes" value={formatKcal(m.calories.consumed)} hint={`${formatKcal(m.calories.avgConsumed)} al día en promedio`} />
             <Stat
               label="Contra tu objetivo"

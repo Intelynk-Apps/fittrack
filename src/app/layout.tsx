@@ -52,7 +52,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
           Saltar al contenido
         </a>
         <AuthProvider>
-        <header className="sticky top-0 z-40 border-b border-chrome-line bg-chrome pt-[env(safe-area-inset-top)]">
+        <header className="sticky top-0 z-40 bg-chrome pt-[env(safe-area-inset-top)]">
           <div className="mx-auto flex h-14 max-w-3xl items-center justify-between gap-3 px-4">
             {/* En la pantalla de entrada la marca grande ya está en la página. */}
             <SignedIn>
@@ -68,7 +68,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
           </div>
         </header>
         <AuthGate>
-          <main id="contenido" className="mx-auto max-w-3xl space-y-4 px-4 pt-5 pb-28 sm:pb-12">{children}</main>
+          <main id="contenido" className="mx-auto max-w-2xl space-y-6 px-5 pt-6 pb-28 sm:pb-12">{children}</main>
           <div className="sm:hidden"><Nav /></div>
         </AuthGate>
         </AuthProvider>

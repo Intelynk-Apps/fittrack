@@ -60,7 +60,7 @@ function DayContent({ date, data: [day, week, presets, routines] }: { date: stri
     <>
       <Card tone="plaque">
         <CalorieBar consumed={day.consumed} target={day.targetKcal} burned={day.burned} />
-        <div className="mt-5 border-t border-line pt-4">
+        <div className="mt-5">
           <RuptureMeter count={week.ruptures} limit={week.limit} level={week.level} />
         </div>
       </Card>
@@ -87,11 +87,11 @@ function DayContent({ date, data: [day, week, presets, routines] }: { date: stri
 
       <Card title={day.workoutMinutes ? `Ejercicio, ${day.workoutMinutes} min` : "Ejercicio"} action={<DocumentLink kind="rutina" />}>
         <WorkoutList workouts={day.workouts} />
-        <div className="mt-4 space-y-4 border-t border-line pt-4">
+        <div className="mt-4 space-y-4">
           <RoutineQuickPick date={date} />
-          <details className="group rounded-xl border border-line px-3 py-2.5 open:pb-3">
-            <summary className="flex cursor-pointer list-none items-center justify-between text-sm font-medium text-ink-soft marker:hidden">
-              Otra actividad: cardio, deporte, clase
+          <details className="group">
+            <summary className="flex cursor-pointer list-none items-center gap-1.5 text-sm text-muted marker:hidden hover:text-ink">
+              Registrar otra actividad
               <ChevronDown size={16} strokeWidth={1.75} aria-hidden className="transition-transform group-open:rotate-180" />
             </summary>
             <div className="mt-3">
@@ -101,9 +101,15 @@ function DayContent({ date, data: [day, week, presets, routines] }: { date: stri
         </div>
       </Card>
 
-      <Card title="Notas del día">
-        <DayDetails key={`${date}-${day.targetKcal}-${day.notes}`} date={date} notes={day.notes} targetKcal={day.targetKcal} />
-      </Card>
+      <details className="group border-t border-line pt-6">
+        <summary className="flex cursor-pointer list-none items-center justify-between text-[15px] font-semibold tracking-tight text-ink marker:hidden">
+          Notas y objetivo del día
+          <ChevronDown size={16} strokeWidth={1.75} aria-hidden className="text-muted transition-transform group-open:rotate-180" />
+        </summary>
+        <div className="mt-4">
+          <DayDetails key={`${date}-${day.targetKcal}-${day.notes}`} date={date} notes={day.notes} targetKcal={day.targetKcal} />
+        </div>
+      </details>
     </>
   );
 }

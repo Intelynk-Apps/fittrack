@@ -6,12 +6,6 @@ import { DIET_STATUSES, DIET_STATUS_LABEL, type DietStatus } from "@/lib/domain/
 import { STATUS_STYLE } from "../status";
 import { toast } from "../toast";
 
-const HINT: Record<DietStatus, string> = {
-  ON_TRACK: "Seguí el plan",
-  PARTIAL: "Cambié o salté algo",
-  BROKEN: "Comí fuera del plan",
-};
-
 export function DietStatusPicker({ date, status }: { date: string; status: DietStatus }) {
   const [optimistic, setOptimistic] = useOptimistic(status);
   const [, startTransition] = useTransition();
@@ -37,13 +31,12 @@ export function DietStatusPicker({ date, status }: { date: string; status: DietS
                 if (!r.ok) toast(r.error, "error");
               })
             }
-            className={`flex flex-col gap-1.5 rounded-xl border p-3 text-left transition-colors ${
-              active ? STATUS_STYLE[s].active : "border-line text-ink-soft hover:border-line-strong hover:bg-sunken"
+            className={`flex items-center justify-center gap-2 rounded-xl border px-2 py-2.5 text-sm transition-colors ${
+              active ? STATUS_STYLE[s].active : "border-line text-muted hover:text-ink"
             }`}
           >
-            <Icon size={22} strokeWidth={active ? 2 : 1.5} aria-hidden />
-            <span className="text-sm leading-tight font-semibold">{DIET_STATUS_LABEL[s]}</span>
-            <span className={`hidden text-xs sm:block ${active ? "opacity-80" : "text-muted"}`}>{HINT[s]}</span>
+            <Icon size={16} strokeWidth={active ? 2 : 1.5} aria-hidden />
+            <span className={`leading-tight ${active ? "font-semibold" : "font-medium"}`}>{s === "ON_TRACK" ? "Cumplida" : DIET_STATUS_LABEL[s]}</span>
           </button>
         );
       })}

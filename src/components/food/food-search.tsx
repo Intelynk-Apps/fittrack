@@ -133,7 +133,7 @@ function SelectedFood({ food, date, defaultCategory, onDone }: {
   }
 
   return (
-    <div className="space-y-4 rounded-xl border border-gold/50 bg-gold-soft/60 p-4">
+    <div className="space-y-4 rounded-xl border border-line bg-surface p-4">
       <div className="flex items-start justify-between gap-2">
         <div>
           <div className="leading-snug font-semibold text-ink">{displayFoodName(food)}</div>
