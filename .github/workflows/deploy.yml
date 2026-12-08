@@ -16,8 +16,8 @@ concurrency:
 # Valores públicos: la clave publicable de Supabase está pensada para el navegador;
 # la seguridad de los datos la da Row Level Security.
 env:
-  NEXT_PUBLIC_SUPABASE_URL: https://swoslbythmyneebmjqem.supabase.co
-  NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY: sb_publishable_-mj1NdNskjXUbahDTeopaQ_3dQ3_rTY
+  NEXT_PUBLIC_SUPABASE_URL: https://gcnfzztoepgzlpjzgdzp.supabase.co
+  NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY: sb_publishable_SmmrlMdK0NlK7CDAE1iPtw_pA1qZpDD
   NEXT_PUBLIC_BASE_PATH: /fittrack
 
 jobs:

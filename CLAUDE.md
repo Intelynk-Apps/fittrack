@@ -6,7 +6,7 @@ App personal para registrar dieta, calorías aproximadas y ejercicio, día a dí
 Next.js 15 exportado como sitio estático (`output: "export"`) · TypeScript estricto · Tailwind CSS 4 · Supabase (Auth + Postgres con Row Level Security) · zod · vitest.
 Se publica en GitHub Pages en `https://intelynk-apps.github.io/fittrack/` con `.github/workflows/deploy.yml` al integrar en `main`.
 
-No hay servidor propio: el navegador habla directo con Supabase. **La seguridad depende de RLS**: toda tabla nueva lleva `user_id default auth.uid()`, RLS activado y políticas `user_id = (select auth.uid())`. La clave publicable de Supabase es pública por diseño; nunca uses ni subas la `service_role`.
+No hay servidor propio: el navegador habla directo con Supabase. El proyecto Supabase es `fittrack` (`gcnfzztoepgzlpjzgdzp`) en la organización **Intelynk-Apps**. **La seguridad depende de RLS**: toda tabla nueva lleva `user_id default auth.uid()`, RLS activado y políticas `user_id = (select auth.uid())`. La clave publicable de Supabase es pública por diseño; nunca uses ni subas la `service_role`.
 
 ## Filosofía de producto
 - **Zero-Friction Logging:** ningún registro diario debe tomar más de 10 segundos. Prefiere un toque (alimentos frecuentes, rutinas recientes, atajos de porción) a formularios largos.
