@@ -1,5 +1,7 @@
 "use client";
 
+import { useAuth } from "@/components/auth/auth-provider";
+import { ChangePasswordForm } from "@/components/auth/change-password-form";
 import { PresetForm, PresetList, SettingsForm } from "@/components/presets";
 import { Card } from "@/components/ui";
 import { useLiveQuery } from "@/lib/data/live";
@@ -7,6 +9,7 @@ import { getSettings, listPresets } from "@/lib/data/queries";
 import { QueryState } from "./query-state";
 
 export function FoodsView() {
+  const { username } = useAuth();
   const query = useLiveQuery("foods", () => Promise.all([listPresets(), getSettings()]));
   return (
     <>
@@ -26,6 +29,9 @@ export function FoodsView() {
               defaultTargetKcal={query.data[1].defaultTargetKcal}
               weeklyOffPlanLimit={query.data[1].weeklyOffPlanLimit}
             />
+          </Card>
+          <Card title={`Cuenta · ${username}`}>
+            <ChangePasswordForm />
           </Card>
         </>
       )}

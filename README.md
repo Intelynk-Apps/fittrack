@@ -4,7 +4,7 @@ Seguimiento rápido de **dieta, calorías aproximadas y ejercicio**, día a día
 
 **App:** https://intelynk-apps.github.io/fittrack/
 
-- **Cuenta propia:** entras con tu correo y contraseña; tus datos se guardan en la nube y los ves en cualquier dispositivo. Nadie más puede verlos.
+- **Cuenta propia:** entras con tu nombre de usuario y contraseña; tus datos se guardan en la nube y los ves en cualquier dispositivo. Nadie más puede verlos.
 - **Dieta del día:** marca con un toque si la cumpliste, fue parcial o la rompiste.
 - **Rupturas:** indicador semanal (lunes a domingo) con límite recomendado de 1. Puedes registrar una 2.ª o 3.ª ruptura: nunca se bloquea, solo cambia el aviso a *excedido*.
 - **Calorías:** alimentos frecuentes con calorías aproximadas (p. ej. *Famous Star con Queso de Carl's Jr. ~670 kcal*), atajos de porción y totales por día, semana y mes.

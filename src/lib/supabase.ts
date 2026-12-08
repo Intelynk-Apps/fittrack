@@ -13,10 +13,6 @@ if (!url || !key) {
  * Row Level Security en la base garantiza que cada usuario solo vea sus datos.
  */
 export const supabase = createClient<Database>(url, key, {
-  auth: { persistSession: true, autoRefreshToken: true, detectSessionInUrl: true },
+  auth: { persistSession: true, autoRefreshToken: true, detectSessionInUrl: false },
 });
 
-/** URL pública de la app (incluye /fittrack en GitHub Pages). */
-export function appUrl(): string {
-  return `${window.location.origin}${process.env.NEXT_PUBLIC_BASE_PATH ?? ""}/`;
-}
