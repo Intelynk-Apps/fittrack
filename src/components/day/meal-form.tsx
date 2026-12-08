@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { addMeal } from "@/server/actions/meals";
+import { addMeal } from "@/lib/data/mutations";
 import { MEAL_CATEGORIES, MEAL_CATEGORY_LABEL, PORTION_ESTIMATES, type MealCategory } from "@/lib/domain/constants";
 import { ActionForm } from "../action-form";
 import { buttonClass, inputClass } from "../ui";

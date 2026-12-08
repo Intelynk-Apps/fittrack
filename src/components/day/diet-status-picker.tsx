@@ -1,7 +1,7 @@
 "use client";
 
 import { useOptimistic, useTransition } from "react";
-import { setDietStatus } from "@/server/actions/days";
+import { setDietStatus } from "@/lib/data/mutations";
 import { DIET_STATUSES, DIET_STATUS_LABEL, type DietStatus } from "@/lib/domain/constants";
 import { STATUS_STYLE } from "../status";
 import { toast } from "../toast";

@@ -1,7 +1,7 @@
 "use client";
 
 import { useTransition } from "react";
-import { deleteWorkout } from "@/server/actions/workouts";
+import { deleteWorkout } from "@/lib/data/mutations";
 import { isIntensity, INTENSITY_LABEL } from "@/lib/domain/constants";
 import { toast } from "../toast";
 

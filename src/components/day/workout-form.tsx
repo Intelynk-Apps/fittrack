@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { addWorkout } from "@/server/actions/workouts";
+import { addWorkout } from "@/lib/data/mutations";
 import { INTENSITIES, INTENSITY_LABEL, type Intensity } from "@/lib/domain/constants";
 import { ActionForm } from "../action-form";
 import { buttonClass, inputClass } from "../ui";

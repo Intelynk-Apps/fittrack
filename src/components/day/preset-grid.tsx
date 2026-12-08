@@ -1,7 +1,7 @@
 "use client";
 
 import { useTransition } from "react";
-import { addMealFromPreset } from "@/server/actions/meals";
+import { addMealFromPreset } from "@/lib/data/mutations";
 import { toast } from "../toast";
 
 interface Preset { id: string; name: string; calories: number; isOffPlan: boolean; icon: string }

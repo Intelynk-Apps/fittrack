@@ -1,11 +1,10 @@
 import Link from "next/link";
 
 /** Navegación anterior / siguiente para día, semana o mes. */
-export function PeriodNav({ basePath, prev, next, current, label, sublabel, isCurrent }: {
+export function PeriodNav({ basePath, prev, next, label, sublabel, isCurrent }: {
   basePath: string;
   prev: string;
   next: string;
-  current: string;
   label: string;
   sublabel?: string;
   isCurrent: boolean;
@@ -28,7 +27,6 @@ export function PeriodNav({ basePath, prev, next, current, label, sublabel, isCu
           Hoy
         </Link>
       )}
-      <span className="sr-only">{current}</span>
     </div>
   );
 }

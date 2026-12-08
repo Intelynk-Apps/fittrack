@@ -1,7 +1,7 @@
 "use client";
 
 import { useTransition } from "react";
-import { createPreset, deletePreset, updateSettings } from "@/server/actions/presets";
+import { createPreset, deletePreset, updateSettings } from "@/lib/data/mutations";
 import { isMealCategory, MEAL_CATEGORIES, MEAL_CATEGORY_LABEL } from "@/lib/domain/constants";
 import { ActionForm } from "./action-form";
 import { toast } from "./toast";

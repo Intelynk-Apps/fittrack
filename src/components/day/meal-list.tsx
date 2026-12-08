@@ -1,7 +1,7 @@
 "use client";
 
 import { useTransition } from "react";
-import { deleteMeal, toggleMealOffPlan } from "@/server/actions/meals";
+import { deleteMeal, toggleMealOffPlan } from "@/lib/data/mutations";
 import { isMealCategory, MEAL_CATEGORY_LABEL } from "@/lib/domain/constants";
 import { toast } from "../toast";
 

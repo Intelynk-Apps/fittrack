@@ -1,6 +1,6 @@
 "use client";
 
-import { updateDayDetails } from "@/server/actions/days";
+import { updateDayDetails } from "@/lib/data/mutations";
 import { ActionForm } from "../action-form";
 import { ghostButtonClass, inputClass } from "../ui";
 
