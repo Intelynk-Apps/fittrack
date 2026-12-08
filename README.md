@@ -13,7 +13,8 @@ Seguimiento rápido de **dieta, calorías aproximadas y ejercicio**, día a día
 - **Otro ejercicio:** cardio, deporte o clases con duración, intensidad, detalles y calorías quemadas opcionales.
 - **Tu dieta, día por día:** sube el PDF de tu nutriólogo (Perfil) y la app lo lee: en Hoy ves lo que te toca ese día. Entiende tablas semanales, secciones por día y menús únicos; puedes corregir cualquier día a mano.
 - **Tus PDFs:** el de tu dieta y el de tu rutina (Gym) se ven dentro de la app. Son privados.
-- **Perfil:** ajusta tu límite diario de kcal y rupturas por semana, tus alimentos frecuentes y tu contraseña.
+- **Perfil:** ajusta tu límite diario de kcal y rupturas por semana, tus alimentos frecuentes, tu contraseña y el tema.
+- **Tema claro u oscuro:** grafito y dorado en ambos; elige claro, oscuro o el del sistema (botón en el encabezado o Perfil → Apariencia).
 
 ## Cómo funciona
 

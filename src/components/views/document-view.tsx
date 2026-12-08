@@ -1,5 +1,6 @@
 "use client";
 
+import { ChevronLeft, ExternalLink } from "lucide-react";
 import dynamic from "next/dynamic";
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
@@ -10,7 +11,7 @@ import { QueryState } from "./query-state";
 
 const PdfViewer = dynamic(() => import("@/components/documents/pdf-viewer").then((m) => m.PdfViewer), {
   ssr: false,
-  loading: () => <p role="status" className="py-10 text-center text-sm text-slate-400">Abriendo PDF…</p>,
+  loading: () => <p role="status" className="py-10 text-center text-sm text-faint">Abriendo PDF…</p>,
 });
 
 export function DocumentView() {
@@ -27,17 +28,25 @@ export function DocumentView() {
 
   return (
     <>
-      <div className="flex items-center justify-between gap-2">
-        <Link href={kind === "rutina" ? "/gym/" : "/perfil/"} className="text-sm text-emerald-700 hover:underline">‹ Volver</Link>
-        <h1 className="text-lg font-bold">{DOCUMENT_LABEL[kind]}</h1>
-        {url ? (
-          <a href={url} target="_blank" rel="noreferrer" className="text-sm text-emerald-700 hover:underline">Abrir en otra pestaña</a>
-        ) : <span />}
+      <div className="flex items-end justify-between gap-3">
+        <div>
+          <Link href={kind === "rutina" ? "/gym/" : "/perfil/"} className="-ml-1 inline-flex items-center gap-0.5 text-sm text-muted hover:text-gold-ink">
+            <ChevronLeft size={16} aria-hidden />
+            {kind === "rutina" ? "Gym" : "Perfil"}
+          </Link>
+          <h1 className="font-display text-[34px] leading-none font-bold text-ink">{DOCUMENT_LABEL[kind]}</h1>
+        </div>
+        {url && (
+          <a href={url} target="_blank" rel="noreferrer" className="inline-flex items-center gap-1 pb-1 text-sm font-medium text-gold-ink hover:underline">
+            Abrir aparte
+            <ExternalLink size={14} aria-hidden />
+          </a>
+        )}
       </div>
       {query.error ? (
-        <div className="rounded-xl border border-slate-200 bg-white p-4 text-sm text-slate-600">
+        <div className="rounded-xl border border-line bg-surface p-4 text-sm text-muted">
           Aún no has subido tu PDF de {DOCUMENT_LABEL[kind].toLowerCase()}.{" "}
-          <Link href={kind === "rutina" ? "/gym/" : "/perfil/"} className="text-emerald-700 underline">Subirlo</Link>
+          <Link href={kind === "rutina" ? "/gym/" : "/perfil/"} className="font-medium text-gold-ink underline">Súbelo aquí</Link>
         </div>
       ) : (
         <>

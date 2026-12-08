@@ -1,5 +1,6 @@
 "use client";
 
+import { Dumbbell } from "lucide-react";
 import Link from "next/link";
 import { useState } from "react";
 import { useLiveQuery } from "@/lib/data/live";
@@ -17,18 +18,20 @@ export function RoutineQuickPick({ date }: { date: string }) {
   if (!routines.data) return null;
   if (!list.length) {
     return (
-      <p className="text-sm text-slate-500">
-        Crea tus rutinas en <Link href="/gym/" className="text-sky-700 underline">Gym</Link> para registrarlas con un toque y ver tu progreso.
+      <p className="text-sm text-muted">
+        Crea tus rutinas en <Link href="/gym/" className="font-medium text-gold-ink underline-offset-2 hover:underline">Gym</Link> para registrarlas con un toque y ver tu progreso.
       </p>
     );
   }
   return (
     <div>
-      <div className="mb-1 text-xs text-slate-500">¿Qué rutina hiciste?</div>
+      <div className="mb-2 text-sm font-medium text-ink">¿Qué rutina hiciste?</div>
       <div className="flex flex-wrap gap-2">
         {list.map((r) => (
-          <button key={r.id} type="button" onClick={() => setSelected(r.id)} className="rounded-full border border-sky-300 bg-sky-50 px-3 py-1.5 text-sm font-medium text-sky-800 hover:bg-sky-100">
-            🏋️ {r.name}
+          <button key={r.id} type="button" onClick={() => setSelected(r.id)} aria-label={r.name}
+            className="inline-flex items-center gap-2 rounded-xl border border-line px-3.5 py-2 text-sm font-semibold text-ink transition-colors hover:border-gold hover:bg-gold-soft">
+            <Dumbbell size={16} strokeWidth={1.75} aria-hidden className="text-gold-ink" />
+            {r.name}
           </button>
         ))}
       </div>

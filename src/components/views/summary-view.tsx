@@ -11,7 +11,7 @@ import { formatKcal } from "@/lib/domain/calories";
 import { addMonths, formatMonth, formatShort, monthRange } from "@/lib/domain/dates";
 import { QueryState } from "./query-state";
 
-const LEVEL_TEXT = { OK: "text-emerald-700", AT_LIMIT: "text-amber-700", EXCEEDED: "text-rose-700" } as const;
+const LEVEL_TEXT = { OK: "text-ink", AT_LIMIT: "text-warn", EXCEEDED: "text-bad" } as const;
 
 export function SummaryView() {
   const date = resolveDate(useSearchParams().get("fecha"));
@@ -28,61 +28,72 @@ export function SummaryView() {
         prev={addMonths(start, -1)}
         next={addMonths(start, 1)}
         label={formatMonth(start)}
-        sublabel="Resumen mensual"
+        sublabel="Resumen del mes"
         isCurrent={isCurrent}
       />
       <QueryState query={{ ...query, data: m }} />
       {m && (
         <>
+          <Card tone="plaque">
           <div className="grid grid-cols-2 gap-2 sm:grid-cols-4">
-            <Stat label="Consumidas en el mes" value={formatKcal(m.calories.consumed)} hint={`Prom. ${formatKcal(m.calories.avgConsumed)}/día`} />
+            <Stat label="Consumidas en el mes" value={formatKcal(m.calories.consumed)} hint={`${formatKcal(m.calories.avgConsumed)} al día en promedio`} />
             <Stat
-              label="Balance vs objetivo"
+              label="Contra tu objetivo"
               value={`${m.calories.balance > 0 ? "+" : ""}${formatKcal(m.calories.balance)}`}
-              hint={`${m.calories.daysLogged} días con registro`}
+              hint={m.calories.daysLogged === 1 ? "1 día con registro" : `${m.calories.daysLogged} días con registro`}
               tone={m.calories.daysLogged === 0 ? "default" : m.calories.balance > 0 ? "bad" : "good"}
             />
-            <Stat label="Ejercicio" value={`${Math.round((m.workoutMinutes / 60) * 10) / 10} h`} hint={`${m.workoutCount} sesiones · 🔥 ${formatKcal(m.calories.burned)}`} />
+            <Stat label="Ejercicio" value={`${Math.round((m.workoutMinutes / 60) * 10) / 10} h`} hint={`${m.workoutCount} ${m.workoutCount === 1 ? "sesión" : "sesiones"}, ${formatKcal(m.calories.burned)} quemadas`} />
             <Stat
               label="Rupturas"
               value={m.ruptures}
-              hint={`${weeksOverLimit} semana(s) sobre el límite de ${m.limit}`}
+              hint={weeksOverLimit === 1 ? `1 semana pasó de ${m.limit} por semana` : `${weeksOverLimit} semanas pasaron de ${m.limit} por semana`}
               tone={weeksOverLimit ? "bad" : m.ruptures ? "warn" : "good"}
             />
           </div>
-
-          <Card title="Adherencia a la dieta">
-            <div className="flex h-4 overflow-hidden rounded-full bg-slate-100">
-              {([
-                [m.daysOnTrack, "bg-emerald-500"],
-                [m.daysPartial, "bg-amber-400"],
-                [m.daysBroken, "bg-rose-500"],
-              ] as const).map(([n, cls]) => (n > 0 ? <div key={cls} className={cls} style={{ flex: n }} /> : null))}
-            </div>
-            <p className="mt-2 text-sm text-slate-600">
-              ✅ {m.daysOnTrack} cumplidos · 🟡 {m.daysPartial} parciales · ❌ {m.daysBroken} rotos ·{" "}
-              {m.days.length - m.daysOnTrack - m.daysPartial - m.daysBroken} sin registro
-            </p>
           </Card>
 
-          <Card title="Por semana (lunes a domingo)">
+          <Card title="Adherencia a la dieta">
+            <div className="flex h-2.5 gap-[2px] overflow-hidden rounded-full bg-sunken">
+              {([
+                [m.daysOnTrack, "bg-good"],
+                [m.daysPartial, "bg-warn"],
+                [m.daysBroken, "bg-bad"],
+              ] as const).map(([n, cls]) => (n > 0 ? <div key={cls} className={cls} style={{ flex: n }} /> : null))}
+            </div>
+            <ul className="mt-3 flex flex-wrap gap-x-5 gap-y-1 text-sm text-ink-soft">
+              {([
+                [m.daysOnTrack, m.daysOnTrack === 1 ? "cumplido" : "cumplidos", "bg-good"],
+                [m.daysPartial, m.daysPartial === 1 ? "parcial" : "parciales", "bg-warn"],
+                [m.daysBroken, m.daysBroken === 1 ? "roto" : "rotos", "bg-bad"],
+                [m.days.length - m.daysOnTrack - m.daysPartial - m.daysBroken, "sin registro", "border border-line-strong"],
+              ] as const).map(([n, label, dot]) => (
+                <li key={dot} className="flex items-center gap-2">
+                  <span className={`h-2.5 w-2.5 rounded-full ${dot}`} aria-hidden />
+                  <span className="numeral text-lg font-semibold text-ink">{n}</span> {label}
+                </li>
+              ))}
+            </ul>
+          </Card>
+
+          <Card title="Por semana">
             <div className="overflow-x-auto">
               <table className="w-full text-sm">
-                <thead className="text-left text-xs text-slate-500">
+                <thead className="text-left text-xs text-muted">
                   <tr>
                     <th className="py-1 font-medium">Semana</th>
                     <th className="py-1 text-right font-medium">kcal</th>
-                    <th className="py-1 text-right font-medium">Prom./día</th>
+                    <th className="py-1 text-right font-medium">Al día</th>
                     <th className="py-1 text-right font-medium">Ejercicio</th>
                     <th className="py-1 text-right font-medium">Rupturas</th>
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-slate-100">
+                <tbody className="divide-y divide-line">
                   {m.weeks.map((w) => (
                     <tr key={w.range.start}>
                       <td className="py-2">
-                        <Link href={`/semana/?fecha=${w.range.start}`} className="font-medium text-emerald-700 hover:underline">
-                          {formatShort(w.range.start)} – {formatShort(w.range.end)}
+                        <Link href={`/semana/?fecha=${w.range.start}`} className="font-medium text-gold-ink underline-offset-2 hover:underline">
+                          {formatShort(w.range.start)} al {formatShort(w.range.end)}
                         </Link>
                       </td>
                       <td className="py-2 text-right tabular-nums">{w.calories.consumed.toLocaleString("es-MX")}</td>

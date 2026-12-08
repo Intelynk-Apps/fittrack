@@ -4,7 +4,7 @@ import { useState } from "react";
 import { addMeal } from "@/lib/data/mutations";
 import { MEAL_CATEGORIES, MEAL_CATEGORY_LABEL, PORTION_ESTIMATES, type MealCategory } from "@/lib/domain/constants";
 import { ActionForm } from "../action-form";
-import { buttonClass, inputClass } from "../ui";
+import { buttonClass, choiceClass, inputClass } from "../ui";
 
 /** Registro libre: nombre + calorías (con atajos de porción) + ¿fuera de plan? */
 export function MealForm({ date, defaultCategory }: { date: string; defaultCategory: MealCategory }) {
@@ -14,18 +14,17 @@ export function MealForm({ date, defaultCategory }: { date: string; defaultCateg
       {(pending) => (
         <>
           <input type="hidden" name="date" value={date} />
-          <input name="name" required placeholder="¿Qué comiste o bebiste?" className={inputClass} autoComplete="off" />
+          <input name="name" required placeholder="¿Qué comiste o bebiste?…"
+            aria-label="Qué comiste o bebiste" className={inputClass} autoComplete="off" />
           <div className="flex flex-wrap gap-2">
             {PORTION_ESTIMATES.map((p) => (
               <button
                 key={p.label}
                 type="button"
                 onClick={() => setCalories(String(p.calories))}
-                className={`rounded-full border px-3 py-1 text-xs font-medium ${
-                  calories === String(p.calories) ? "border-emerald-500 bg-emerald-50 text-emerald-800" : "border-slate-300 text-slate-600"
-                }`}
+                className={choiceClass(calories === String(p.calories))}
               >
-                {p.label} ~{p.calories}
+                {p.label}, {p.calories}
               </button>
             ))}
           </div>
@@ -38,7 +37,7 @@ export function MealForm({ date, defaultCategory }: { date: string; defaultCateg
                 inputMode="numeric"
                 min={0}
                 required
-                placeholder="kcal aprox."
+                placeholder="kcal aproximadas…"
                 value={calories}
                 onChange={(e) => setCalories(e.target.value)}
                 className={inputClass}
@@ -54,9 +53,9 @@ export function MealForm({ date, defaultCategory }: { date: string; defaultCateg
             </label>
           </div>
           <div className="flex items-center justify-between gap-3">
-            <label className="flex items-center gap-2 text-sm">
-              <input type="checkbox" name="isOffPlan" className="h-5 w-5 accent-orange-500" />
-              Fuera del plan (cuenta como ruptura)
+            <label className="flex items-center gap-2 text-sm text-ink-soft">
+              <input type="checkbox" name="isOffPlan" className="h-5 w-5 accent-warn" />
+              Fuera de plan, cuenta como ruptura
             </label>
             <button type="submit" disabled={pending} className={buttonClass}>
               {pending ? "Guardando…" : "Agregar"}

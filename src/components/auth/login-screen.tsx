@@ -63,16 +63,18 @@ export function LoginScreen() {
   };
 
   return (
-    <div className="mx-auto max-w-sm pt-8">
-      <div className="mb-6 text-center">
-        <div className="text-4xl" aria-hidden>🥗💪</div>
-        <h1 className="mt-2 text-2xl font-extrabold tracking-tight text-emerald-700">FitTrack</h1>
-        <p className="text-sm text-slate-500">Dieta, calorías y ejercicio en segundos</p>
+    <div className="mx-auto max-w-sm pt-6 sm:pt-12">
+      <div className="mb-8">
+        <p className="font-display text-5xl font-bold leading-none tracking-tight text-ink">
+          Fit<span className="text-gold">Track</span>
+        </p>
+        <div className="mt-3 h-[3px] w-12 rounded-full bg-gold" aria-hidden />
+        <p className="mt-3 text-[15px] text-muted">Tu dieta, tus calorías y tu entrenamiento, día a día.</p>
       </div>
-      <form key={mode} onSubmit={onSubmit} className="space-y-3 rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
-        <h2 className="text-lg font-bold">{TITLES[mode]}</h2>
+      <form key={mode} onSubmit={onSubmit} className="space-y-4 rounded-2xl border border-line bg-surface p-6 shadow-[0_1px_2px_rgb(0_0_0/0.04)]">
+        <h1 className="text-lg font-semibold text-ink">{TITLES[mode]}</h1>
         <label className="block text-sm">
-          <span className="text-slate-600">Nombre de usuario</span>
+          <span className="font-medium text-ink-soft">Nombre de usuario</span>
           <input
             name="username"
             required
@@ -83,10 +85,10 @@ export function LoginScreen() {
             maxLength={24}
             className={inputClass}
           />
-          {mode === "signup" && <span className="mt-1 block text-xs text-slate-500">{USERNAME_HINT}</span>}
+          {mode === "signup" && <span className="mt-1 block text-xs text-muted">{USERNAME_HINT}</span>}
         </label>
         <label className="block text-sm">
-          <span className="text-slate-600">Contraseña</span>
+          <span className="font-medium text-ink-soft">Contraseña</span>
           <input
             name="password"
             type="password"
@@ -98,21 +100,21 @@ export function LoginScreen() {
         </label>
         {mode === "signup" && (
           <label className="block text-sm">
-            <span className="text-slate-600">Repite la contraseña</span>
+            <span className="font-medium text-ink-soft">Repite la contraseña</span>
             <input name="confirm" type="password" required minLength={8} autoComplete="new-password" className={inputClass} />
           </label>
         )}
-        {error && <p role="alert" className="rounded-lg bg-rose-50 px-3 py-2 text-sm text-rose-700">{error}</p>}
+        {error && <p role="alert" className="rounded-lg bg-bad-soft px-3 py-2 text-sm text-bad">{error}</p>}
         <button type="submit" disabled={pending} className={`${buttonClass} w-full`}>
           {pending ? "Un momento…" : TITLES[mode]}
         </button>
-        <div className="text-center text-sm">
+        <div className="border-t border-line pt-4 text-center text-sm">
           {mode === "login" ? (
-            <button type="button" onClick={() => switchTo("signup")} className="text-emerald-700 hover:underline">
+            <button type="button" onClick={() => switchTo("signup")} className="font-medium text-gold-ink underline-offset-2 hover:underline">
               ¿No tienes cuenta? Crear una
             </button>
           ) : (
-            <button type="button" onClick={() => switchTo("login")} className="text-emerald-700 hover:underline">
+            <button type="button" onClick={() => switchTo("login")} className="font-medium text-gold-ink underline-offset-2 hover:underline">
               Ya tengo cuenta: entrar
             </button>
           )}

@@ -1,11 +1,11 @@
 "use client";
 
+import { Dumbbell, Plus } from "lucide-react";
 import { useState } from "react";
 import { DocumentCard } from "@/components/documents/document-card";
 import { ProgressChart } from "@/components/gym/progress-chart";
 import { RoutineEditor } from "@/components/gym/routine-editor";
-import { Card } from "@/components/ui";
-import { buttonClass, ghostButtonClass } from "@/components/ui";
+import { buttonClass, Card, choiceClass, ghostButtonClass } from "@/components/ui";
 import { useLiveQuery } from "@/lib/data/live";
 import { getProgress, listRoutines } from "@/lib/data/routines";
 import { QueryState } from "./query-state";
@@ -20,29 +20,32 @@ export function GymView() {
 
   return (
     <>
-      <h1 className="text-lg font-bold">Gimnasio</h1>
+      <h1 className="font-display text-[34px] leading-none font-bold text-ink">Gimnasio</h1>
 
       <Card
         title="Mis rutinas"
-        action={editing === null && <button type="button" onClick={() => setEditing("new")} className={ghostButtonClass}>+ Nueva</button>}
+        action={editing === null && <button type="button" onClick={() => setEditing("new")} className={`${ghostButtonClass} py-1.5`}><Plus size={15} aria-hidden />Nueva</button>}
       >
         <QueryState query={routines} />
         {editing !== null ? (
           <RoutineEditor key={editing} routine={editingRoutine} onClose={() => setEditing(null)} />
         ) : list.length === 0 && routines.data ? (
-          <div className="space-y-3 text-sm text-slate-500">
+          <div className="space-y-3 text-sm text-muted">
             <p>Crea una rutina con sus ejercicios. Luego, en Hoy, la eliges con un toque y solo ajustas si subiste repeticiones o peso.</p>
             <button type="button" onClick={() => setEditing("new")} className={`${buttonClass} w-full`}>Crear mi primera rutina</button>
           </div>
         ) : (
-          <ul className="divide-y divide-slate-100">
+          <ul className="-my-1 divide-y divide-line">
             {list.map((r) => (
-              <li key={r.id} className="flex items-center gap-3 py-2">
+              <li key={r.id} className="flex items-center gap-3 py-2.5">
                 <div className="min-w-0 flex-1">
-                  <div className="font-medium">🏋️ {r.name}</div>
-                  <div className="truncate text-xs text-slate-500">{r.exercises.map((e) => e.name).join(" · ")}</div>
+                  <div className="flex items-center gap-2 font-semibold text-ink">
+                    <Dumbbell size={16} strokeWidth={1.75} aria-hidden className="text-gold-ink" />
+                    {r.name}
+                  </div>
+                  <div className="truncate text-xs text-muted">{r.exercises.map((e) => e.name).join(", ")}</div>
                 </div>
-                <button type="button" onClick={() => setEditing(r.id)} className={ghostButtonClass}>Editar</button>
+                <button type="button" onClick={() => setEditing(r.id)} className={`${ghostButtonClass} py-1.5`}>Editar</button>
               </li>
             ))}
           </ul>
@@ -58,7 +61,7 @@ export function GymView() {
                 type="button"
                 aria-pressed={filter === r.id}
                 onClick={() => setFilter(r.id)}
-                className={`rounded-full border px-3 py-1 text-xs font-medium ${filter === r.id ? "border-sky-500 bg-sky-50 text-sky-800" : "border-slate-300 text-slate-600"}`}
+                className={choiceClass(filter === r.id)}
               >
                 {r.name}
               </button>
@@ -67,7 +70,7 @@ export function GymView() {
         )}
         <QueryState query={progress} />
         {progress.data && (progress.data.length === 0 ? (
-          <p className="text-sm text-slate-500">Registra sesiones de tus rutinas en Hoy y aquí verás cómo suben tus pesos y repeticiones.</p>
+          <p className="text-sm text-muted">Registra sesiones de tus rutinas en Hoy y aquí verás cómo suben tus pesos y repeticiones.</p>
         ) : (
           <div className="grid gap-3 sm:grid-cols-2">
             {progress.data.map((ex) => <ProgressChart key={ex.key} exercise={ex} />)}

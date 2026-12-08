@@ -1,5 +1,6 @@
 "use client";
 
+import { BookOpen, Pencil } from "lucide-react";
 import { useEffect, useState } from "react";
 import { getDocumentInfo } from "@/lib/data/documents";
 import { deleteDietPlan, getDietPlan, rereadDietPdf, saveDietDays } from "@/lib/data/diet-plan";
@@ -8,7 +9,7 @@ import { today } from "@/lib/clock";
 import { weekdayIndex } from "@/lib/domain/dates";
 import { dayToText, planSummary, textToDay, WEEKDAYS } from "@/lib/domain/diet-plan";
 import { toast } from "../toast";
-import { buttonClass, ghostButtonClass, inputClass } from "../ui";
+import { buttonClass, choiceClass, ghostButtonClass, inputClass } from "../ui";
 import { PlanMeals } from "./plan-meals";
 
 const LAYOUT_TEXT = {
@@ -65,19 +66,19 @@ export function DietPlanEditor() {
     toast("Plan borrado");
   }
 
-  if (query.loading && query.data === undefined) return <p className="text-sm text-slate-400">Cargando…</p>;
+  if (query.loading && query.data === undefined) return <p className="text-sm text-faint">Cargando…</p>;
 
   return (
     <div className="space-y-3">
       {!stored && (
-        <p className="text-sm text-slate-500">
+        <p className="text-sm text-muted">
           {pdf.data
             ? "Aún no leemos tu PDF de dieta. Tócalo abajo para ver aquí lo que te toca cada día."
             : "Sube tu dieta en PDF arriba y la app la leerá para mostrarte lo que te toca cada día. También puedes escribirla a mano."}
         </p>
       )}
       {stored && LAYOUT_TEXT[stored.plan.layout] && stored.source === "pdf" && (
-        <p className="text-xs text-slate-500">{LAYOUT_TEXT[stored.plan.layout]} Revisa cada día y corrígelo si algo no quedó bien.</p>
+        <p className="text-xs text-muted">{LAYOUT_TEXT[stored.plan.layout]} Revisa cada día y corrígelo si algo no quedó bien.</p>
       )}
 
       <div role="tablist" aria-label="Día de la semana" className="grid grid-cols-7 gap-1">
@@ -91,11 +92,12 @@ export function DietPlanEditor() {
               aria-selected={i === day}
               aria-label={name}
               onClick={() => setDay(i)}
-              className={`rounded-lg py-2 text-xs font-semibold ${
-                i === day ? "bg-emerald-600 text-white" : filled ? "bg-emerald-50 text-emerald-800" : "bg-slate-100 text-slate-400"
+              className={`relative rounded-lg py-2 text-sm font-semibold transition-colors ${
+                i === day ? "bg-gold text-on-gold" : filled ? "bg-sunken text-ink hover:bg-gold-soft" : "text-faint hover:bg-sunken"
               }`}
             >
               {name.slice(0, 2)}
+              {filled && i !== day && <span className="absolute bottom-1 left-1/2 h-1 w-1 -translate-x-1/2 rounded-full bg-gold" aria-hidden />}
             </button>
           );
         })}
@@ -104,22 +106,22 @@ export function DietPlanEditor() {
       {editing ? (
         <div className="space-y-3">
           <label className="block text-sm">
-            <span className="mb-1 block font-medium">Plan del {WEEKDAYS[day].toLowerCase()}</span>
+            <span className="mb-1 block font-medium text-ink">Plan del {WEEKDAYS[day].toLowerCase()}</span>
             <textarea
               value={text}
               onChange={(e) => setText(e.target.value)}
               rows={10}
               className={`${inputClass} font-mono text-sm`}
-              placeholder={"Desayuno:\n- 2 huevos\n- 1 tortilla\n\nComida:\n- 120 g de pollo"}
+              placeholder={"Desayuno:\n- 2 huevos\n- 1 tortilla\n\nComida:\n- 120 g de pollo…"}
             />
-            <span className="mt-1 block text-xs text-slate-500">Escribe cada comida con dos puntos («Cena:») y abajo un alimento por línea.</span>
+            <span className="mt-1 block text-xs text-muted">Escribe cada comida con dos puntos («Cena:») y abajo un alimento por línea.</span>
           </label>
           <fieldset>
-            <legend className="mb-1 text-xs text-slate-500">Usar lo mismo también el…</legend>
+            <legend className="mb-1 text-xs text-muted">Usar lo mismo también el…</legend>
             <div className="flex flex-wrap gap-1">
               {WEEKDAYS.map((name, i) =>
                 i === day ? null : (
-                  <label key={name} className={`cursor-pointer rounded-full border px-3 py-1 text-xs ${alsoDays.includes(i) ? "border-emerald-500 bg-emerald-50 text-emerald-800" : "border-slate-200"}`}>
+                  <label key={name} className={`cursor-pointer has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-gold ${choiceClass(alsoDays.includes(i))}`}>
                     <input
                       type="checkbox"
                       className="sr-only"
@@ -139,30 +141,34 @@ export function DietPlanEditor() {
         </div>
       ) : (
         <>
-          <div className="rounded-xl bg-slate-50 p-3">
-            {meals.length ? <PlanMeals meals={meals} /> : <p className="text-sm text-slate-500">Sin comidas para el {WEEKDAYS[day].toLowerCase()}.</p>}
+          <div className="rounded-xl border border-line p-4">
+            {meals.length ? <PlanMeals meals={meals} /> : <p className="text-sm text-muted">Sin comidas para el {WEEKDAYS[day].toLowerCase()}.</p>}
           </div>
           <div className="flex flex-wrap justify-end gap-2">
             {pdf.data && (
               <button type="button" disabled={busy} onClick={onReread} className={ghostButtonClass}>
-                {busy ? "Leyendo…" : stored ? "Volver a leer el PDF" : "📖 Leer mi PDF"}
+                <BookOpen size={15} strokeWidth={1.75} aria-hidden />
+                {busy ? "Leyendo…" : stored ? "Volver a leer el PDF" : "Leer mi PDF"}
               </button>
             )}
-            <button type="button" onClick={startEdit} className={buttonClass}>✏️ Editar {WEEKDAYS[day].toLowerCase()}</button>
+            <button type="button" onClick={startEdit} className={buttonClass}>
+              <Pencil size={15} strokeWidth={2} aria-hidden />
+              Editar el {WEEKDAYS[day].toLowerCase()}
+            </button>
           </div>
         </>
       )}
 
       {stored && stored.plan.general.length > 0 && (
-        <details className="rounded-xl border border-slate-200 p-3 text-sm">
-          <summary className="cursor-pointer font-medium text-slate-700">Otras indicaciones del PDF</summary>
-          <ul className="mt-2 space-y-1 text-slate-600">
+        <details className="rounded-xl border border-line px-3 py-2.5 text-sm">
+          <summary className="cursor-pointer font-medium text-ink-soft">Otras indicaciones del PDF</summary>
+          <ul className="mt-2 space-y-1 text-muted">
             {stored.plan.general.map((g, i) => <li key={i}>{g}</li>)}
           </ul>
         </details>
       )}
       {stored && (
-        <button type="button" onClick={onClear} className="text-xs text-slate-400 underline hover:text-rose-700">Borrar plan por día</button>
+        <button type="button" onClick={onClear} className="text-xs text-muted underline underline-offset-2 hover:text-bad">Borrar el plan por día</button>
       )}
     </div>
   );

@@ -1,6 +1,140 @@
 @import "tailwindcss";
 
+/*
+ * FitTrack: grafito y oro, como una placa de trofeo.
+ * Los colores son tokens semánticos; cada tema (claro / oscuro) da sus valores.
+ * El encabezado y la barra de navegación son grafito y oro en los dos temas.
+ */
+
+@custom-variant dark (&:where(.dark, .dark *));
+
 :root {
   color-scheme: light;
-  font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --canvas: #ecedef;
+  --surface: #ffffff;
+  --sunken: #f4f5f6;
+  --line: #d9dce1;
+  --line-strong: #c3c8cf;
+  --ink: #1b1f26;
+  --ink-soft: #353b45;
+  --muted: #5c6370;
+  --faint: #848a95;
+  --gold: #b98a35;
+  --gold-strong: #a57828;
+  --gold-ink: #80591a;
+  --gold-soft: #f5eedf;
+  --on-gold: #1b1f26;
+  --good: #3e6b45;
+  --good-soft: #e6efe7;
+  --warn: #9a4f1a;
+  --warn-soft: #f6e9df;
+  --bad: #a23a3a;
+  --bad-soft: #f6e3e2;
+  /* cromo: encabezado y navegación */
+  --chrome: #1b1f26;
+  --chrome-line: #2c323b;
+  --chrome-ink: #ece6d8;
+  --chrome-muted: #a39d90;
+  --chrome-gold: #c9a55a;
+}
+
+.dark {
+  color-scheme: dark;
+  --canvas: #171a1f;
+  --surface: #1f232a;
+  --sunken: #262b33;
+  --line: #323843;
+  --line-strong: #434a56;
+  --ink: #ece6d8;
+  --ink-soft: #cfc8b8;
+  --muted: #a39d90;
+  --faint: #7d786e;
+  --gold: #c9a55a;
+  --gold-strong: #e0c27e;
+  --gold-ink: #d9b76e;
+  --gold-soft: #2d2818;
+  --on-gold: #1a1608;
+  --good: #8db892;
+  --good-soft: #22302a;
+  --warn: #e09a5f;
+  --warn-soft: #3a2a1f;
+  --bad: #e58a84;
+  --bad-soft: #3a2224;
+  --chrome: #12151a;
+  --chrome-line: #2a2f37;
+  --chrome-ink: #ece6d8;
+  --chrome-muted: #a39d90;
+  --chrome-gold: #c9a55a;
+}
+
+@theme inline {
+  --color-canvas: var(--canvas);
+  --color-surface: var(--surface);
+  --color-sunken: var(--sunken);
+  --color-line: var(--line);
+  --color-line-strong: var(--line-strong);
+  --color-ink: var(--ink);
+  --color-ink-soft: var(--ink-soft);
+  --color-muted: var(--muted);
+  --color-faint: var(--faint);
+  --color-gold: var(--gold);
+  --color-gold-strong: var(--gold-strong);
+  --color-gold-ink: var(--gold-ink);
+  --color-gold-soft: var(--gold-soft);
+  --color-on-gold: var(--on-gold);
+  --color-good: var(--good);
+  --color-good-soft: var(--good-soft);
+  --color-warn: var(--warn);
+  --color-warn-soft: var(--warn-soft);
+  --color-bad: var(--bad);
+  --color-bad-soft: var(--bad-soft);
+  --color-chrome: var(--chrome);
+  --color-chrome-line: var(--chrome-line);
+  --color-chrome-ink: var(--chrome-ink);
+  --color-chrome-muted: var(--chrome-muted);
+  --color-chrome-gold: var(--chrome-gold);
+  --font-sans: "Manrope Variable", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Big Shoulders Display Variable", "Arial Narrow", ui-sans-serif, sans-serif;
+}
+
+@layer base {
+  html {
+    background: var(--canvas);
+    -webkit-tap-highlight-color: transparent;
+    touch-action: manipulation;
+  }
+  body {
+    font-feature-settings: "ss01", "cv11";
+  }
+  :focus-visible {
+    outline: 2px solid var(--gold);
+    outline-offset: 2px;
+  }
+  ::selection {
+    background: color-mix(in srgb, var(--gold) 35%, transparent);
+  }
+  input[type="number"] {
+    font-variant-numeric: tabular-nums;
+  }
+  h1,
+  h2,
+  h3 {
+    text-wrap: balance;
+  }
+}
+
+/* Números de marcador: condensados, como placa grabada */
+@utility numeral {
+  font-family: var(--font-display);
+  font-variant-numeric: tabular-nums lining-nums;
+  letter-spacing: 0.01em;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
 }

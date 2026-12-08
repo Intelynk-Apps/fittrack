@@ -7,7 +7,7 @@ import type { ExerciseProgress } from "@/lib/domain/progress";
 const W = 320;
 const H = 140;
 const PAD = { top: 12, right: 12, bottom: 22, left: 34 };
-const LINE = "#0284c7"; // sky-600: una sola serie, sin leyenda
+// Una sola serie en oro, sin leyenda; los colores salen de los tokens del tema.
 
 function niceTicks(min: number, max: number, integer: boolean, count = 4): number[] {
   if (min === max) return [min];
@@ -60,16 +60,21 @@ export function ProgressChart({ exercise }: { exercise: ExerciseProgress }) {
   const change = usesWeight ? exercise.weightChangeKg : exercise.repsChange;
 
   return (
-    <figure className="rounded-xl border border-slate-200 bg-white p-3">
-      <figcaption className="mb-1 flex items-baseline justify-between gap-2">
-        <span className="font-semibold">{exercise.name}</span>
-        <span className="text-xs text-slate-500">
-          Última: {exercise.last.sets}×{exercise.last.reps}{usesWeight ? ` · ${exercise.last.weightKg} kg` : ""}
-          {pts.length > 1 && change !== 0 && (
-            <span className={change > 0 ? " font-semibold text-emerald-700" : " font-semibold text-amber-700"}>
-              {" "}{change > 0 ? "▲" : "▼"} {Math.abs(change)} {unit}
-            </span>
-          )}
+    <figure className="rounded-xl border border-line p-4">
+      <figcaption className="mb-2 flex items-start justify-between gap-3">
+        <span className="font-semibold text-ink">{exercise.name}</span>
+        <span className="text-right">
+          <span className="numeral block text-2xl leading-none font-semibold text-ink">
+            {usesWeight ? `${exercise.last.weightKg} kg` : `${exercise.last.reps} reps`}
+          </span>
+          <span className="text-xs text-muted">
+            {exercise.last.sets}×{exercise.last.reps}
+            {pts.length > 1 && change !== 0 && (
+              <span className={`ml-1.5 font-semibold ${change > 0 ? "text-good" : "text-warn"}`}>
+                {change > 0 ? "+" : "−"}{Math.abs(change)} {unit}
+              </span>
+            )}
+          </span>
         </span>
       </figcaption>
       <div className="relative">
@@ -87,33 +92,33 @@ export function ProgressChart({ exercise }: { exercise: ExerciseProgress }) {
           </desc>
           {ticks.map((t) => (
             <g key={t}>
-              <line x1={PAD.left} x2={W - PAD.right} y1={y(t)} y2={y(t)} stroke="#e2e8f0" strokeWidth={1} />
-              <text x={PAD.left - 6} y={y(t)} textAnchor="end" dominantBaseline="middle" fontSize={10} fill="#64748b">{t}</text>
+              <line x1={PAD.left} x2={W - PAD.right} y1={y(t)} y2={y(t)} className="stroke-line" strokeWidth={1} />
+              <text x={PAD.left - 6} y={y(t)} textAnchor="end" dominantBaseline="middle" fontSize={10} className="fill-muted">{t}</text>
             </g>
           ))}
-          <text x={PAD.left} y={H - 6} fontSize={10} fill="#64748b">{formatShort(pts[0].date)}</text>
+          <text x={PAD.left} y={H - 6} fontSize={10} className="fill-muted">{formatShort(pts[0].date)}</text>
           {pts.length > 1 && (
-            <text x={W - PAD.right} y={H - 6} textAnchor="end" fontSize={10} fill="#64748b">{formatShort(pts[pts.length - 1].date)}</text>
+            <text x={W - PAD.right} y={H - 6} textAnchor="end" fontSize={10} className="fill-muted">{formatShort(pts[pts.length - 1].date)}</text>
           )}
-          {hover !== null && <line x1={x(hover)} x2={x(hover)} y1={PAD.top} y2={PAD.top + innerH} stroke="#94a3b8" strokeWidth={1} strokeDasharray="3 3" />}
-          <path d={path} fill="none" stroke={LINE} strokeWidth={2} strokeLinejoin="round" strokeLinecap="round" />
+          {hover !== null && <line x1={x(hover)} x2={x(hover)} y1={PAD.top} y2={PAD.top + innerH} className="stroke-line-strong" strokeWidth={1} strokeDasharray="3 3" />}
+          <path d={path} fill="none" className="stroke-gold" strokeWidth={2} strokeLinejoin="round" strokeLinecap="round" />
           {pts.map((p, i) => (
-            <circle key={p.date} cx={x(i)} cy={y(metric(p))} r={hover === i ? 5.5 : 4} fill={LINE} stroke="#fff" strokeWidth={2} />
+            <circle key={p.date} cx={x(i)} cy={y(metric(p))} r={hover === i ? 5.5 : 4} className="fill-gold stroke-surface" strokeWidth={2} />
           ))}
         </svg>
         {active && hover !== null && (
           <div
-            className={`pointer-events-none absolute top-0 rounded-lg ${hover === 0 && pts.length > 1 ? "" : hover === pts.length - 1 && pts.length > 1 ? "-translate-x-full" : "-translate-x-1/2"} bg-slate-900 px-2 py-1 text-xs whitespace-nowrap text-white shadow`}
+            className={`pointer-events-none absolute top-0 rounded-lg ${hover === 0 && pts.length > 1 ? "" : hover === pts.length - 1 && pts.length > 1 ? "-translate-x-full" : "-translate-x-1/2"} border border-chrome-line bg-chrome px-2 py-1 text-xs whitespace-nowrap text-chrome-ink`}
             style={{ left: `${(x(hover) / W) * 100}%` }}
           >
-            {formatShort(active.date)} · {active.sets}×{active.reps}{usesWeight ? ` · ${active.weightKg} kg` : ""}
+            {formatShort(active.date)}: {active.sets}×{active.reps}{usesWeight ? `, ${active.weightKg} kg` : ""}
           </div>
         )}
       </div>
-      <details className="mt-1 text-xs text-slate-600">
-        <summary className="cursor-pointer text-slate-500">Ver sesiones ({pts.length})</summary>
+      <details className="mt-1 text-xs text-muted">
+        <summary className="cursor-pointer text-muted hover:text-ink">Ver las {pts.length} sesiones</summary>
         <table className="mt-1 w-full">
-          <thead className="text-left text-slate-500"><tr><th className="font-medium">Fecha</th><th className="text-right font-medium">Series×Reps</th><th className="text-right font-medium">Kg</th><th className="text-right font-medium">Volumen</th></tr></thead>
+          <thead className="text-left text-muted"><tr><th className="font-medium">Fecha</th><th className="text-right font-medium">Series×Reps</th><th className="text-right font-medium">Kg</th><th className="text-right font-medium">Volumen</th></tr></thead>
           <tbody>
             {[...pts].reverse().map((p) => (
               <tr key={p.date}><td>{formatShort(p.date)}</td><td className="text-right tabular-nums">{p.sets}×{p.reps}</td><td className="text-right tabular-nums">{p.weightKg}</td><td className="text-right tabular-nums">{p.volume}</td></tr>

@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useTransition } from "react";
 import { addMealFromPreset } from "@/lib/data/mutations";
 import { toast } from "../toast";
@@ -10,7 +11,11 @@ interface Preset { id: string; name: string; calories: number; isOffPlan: boolea
 export function PresetGrid({ date, presets }: { date: string; presets: Preset[] }) {
   const [pending, startTransition] = useTransition();
   if (!presets.length) {
-    return <p className="text-sm text-slate-500">Agrega alimentos frecuentes en la sección Alimentos.</p>;
+    return (
+      <p className="text-sm text-muted">
+        Aún no tienes alimentos frecuentes. <Link href="/perfil/#frecuentes" className="font-medium text-gold-ink underline-offset-2 hover:underline">Agrégalos en Perfil</Link> para registrarlos con un toque.
+      </p>
+    );
   }
   return (
     <div className="grid grid-cols-2 gap-2 sm:grid-cols-3">
@@ -28,15 +33,20 @@ export function PresetGrid({ date, presets }: { date: string; presets: Preset[] 
               toast(r.ok ? (r.message ?? "Registrado") : r.error, r.ok ? "ok" : "error");
             })
           }
-          className={`flex items-center gap-2 rounded-xl border px-3 py-2 text-left text-sm transition active:scale-95 disabled:opacity-60 ${
-            p.isOffPlan ? "border-orange-200 bg-orange-50 hover:bg-orange-100" : "border-slate-200 bg-white hover:bg-slate-50"
-          }`}
+          className="group flex items-center gap-2.5 rounded-xl border border-line px-3 py-2.5 text-left text-sm transition-[transform,border-color,background-color] hover:border-gold/60 hover:bg-sunken active:scale-[0.97] disabled:opacity-60"
         >
           <span className="text-xl" aria-hidden>{p.icon}</span>
           <span className="min-w-0 flex-1">
-            <span className="line-clamp-2 font-medium leading-snug">{p.name}</span>
-            <span className="text-xs text-slate-500">
-              ~{p.calories} kcal{p.isOffPlan && <span className="text-orange-700"> · fuera de plan</span>}
+            <span className="line-clamp-2 leading-snug font-medium text-ink">{p.name}</span>
+            <span className="flex flex-wrap items-center gap-x-1.5 text-xs text-muted">
+              <span className="whitespace-nowrap tabular-nums">{p.calories} kcal</span>
+              {p.isOffPlan && (
+                <>
+                  <span className="inline-flex items-center gap-1 whitespace-nowrap text-warn">
+                    <span className="h-1 w-1 rounded-full bg-warn" aria-hidden />fuera de plan
+                  </span>
+                </>
+              )}
             </span>
           </span>
         </button>

@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { Card } from "@/components/ui";
+import { Card, chipLinkClass } from "@/components/ui";
 import { today } from "@/lib/clock";
 import { getDietPlan } from "@/lib/data/diet-plan";
 import { useLiveQuery } from "@/lib/data/live";
@@ -16,12 +16,12 @@ export function TodayPlan({ date }: { date: string }) {
   if (!stored || planIsEmpty(stored.plan)) return null;
   const day = weekdayIndex(date);
   const meals = stored.plan.days[day];
-  const title = date === today() ? `Hoy te toca · ${WEEKDAYS[day]}` : `El ${WEEKDAYS[day].toLowerCase()} te toca`;
+  const title = date === today() ? `Hoy, ${WEEKDAYS[day].toLowerCase()}, te toca` : `El ${WEEKDAYS[day].toLowerCase()} te toca`;
   return (
     <Card
       title={title}
       action={
-        <Link href="/perfil/#plan" className="rounded-full border border-slate-200 px-3 py-1 text-xs whitespace-nowrap font-medium text-slate-700 hover:bg-slate-100">
+        <Link href="/perfil/#plan" className={chipLinkClass}>
           Ver semana
         </Link>
       }
@@ -29,7 +29,7 @@ export function TodayPlan({ date }: { date: string }) {
       {meals.length ? (
         <PlanMeals meals={meals} />
       ) : (
-        <p className="text-sm text-slate-500">Tu plan no tiene nada para este día. Puedes agregarlo en Perfil → Mi plan por día.</p>
+        <p className="text-sm text-muted">Tu plan no tiene nada para este día. Agrégalo en Perfil, en «Mi plan por día».</p>
       )}
     </Card>
   );
