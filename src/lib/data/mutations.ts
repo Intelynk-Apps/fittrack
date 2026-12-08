@@ -1,5 +1,5 @@
 import { supabase } from "../supabase";
-import { currentHour } from "../clock";
+import { currentHour, today } from "../clock";
 import { categoryForHour } from "../domain/calories";
 import { isDietStatus, isMealCategory } from "../domain/constants";
 import type { ISODate } from "../domain/dates";
@@ -38,7 +38,7 @@ function check(error: { message: string; code?: string } | null) {
 }
 
 /** Obtiene o crea el registro del día con el objetivo calórico por defecto. */
-async function ensureDailyLog(date: ISODate): Promise<{ id: string; diet_status: string }> {
+export async function ensureDailyLog(date: ISODate): Promise<{ id: string; diet_status: string }> {
   const found = await supabase.from("daily_logs").select("id, diet_status").eq("date", date).maybeSingle();
   check(found.error);
   if (found.data) return found.data;
@@ -205,5 +205,7 @@ export const updateSettings = (fd: FormData) =>
         .update({ default_target_kcal: parsed.data.defaultTargetKcal, weekly_off_plan_limit: parsed.data.weeklyOffPlanLimit })
         .not("user_id", "is", null)).error,
     );
+    // El nuevo límite aplica desde hoy: también a los días de hoy en adelante ya creados.
+    check((await supabase.from("daily_logs").update({ target_kcal: parsed.data.defaultTargetKcal }).gte("date", today())).error);
     return { ok: true, message: "Ajustes guardados" };
   });

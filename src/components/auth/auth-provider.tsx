@@ -1,6 +1,7 @@
 "use client";
 
 import type { Session } from "@supabase/supabase-js";
+import Link from "next/link";
 import { createContext, useContext, useEffect, useState, type ReactNode } from "react";
 import { supabase } from "@/lib/supabase";
 import { displayName } from "@/lib/username";
@@ -49,7 +50,7 @@ export function UserMenu() {
   if (!ctx) return null;
   return (
     <div className="flex items-center gap-2 text-xs text-slate-500">
-      <span className="max-w-32 truncate font-medium text-slate-700">👤 {ctx.username}</span>
+      <Link href="/perfil/" className="max-w-32 truncate font-medium text-slate-700 hover:underline">👤 {ctx.username}</Link>
       <button type="button" onClick={ctx.signOut} className="rounded-lg border border-slate-200 px-2 py-1 hover:bg-slate-100">
         Salir
       </button>

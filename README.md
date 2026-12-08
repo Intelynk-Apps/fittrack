@@ -7,12 +7,16 @@ Seguimiento rápido de **dieta, calorías aproximadas y ejercicio**, día a día
 - **Cuenta propia:** entras con tu nombre de usuario y contraseña; tus datos se guardan en la nube y los ves en cualquier dispositivo. Nadie más puede verlos.
 - **Dieta del día:** marca con un toque si la cumpliste, fue parcial o la rompiste.
 - **Rupturas:** indicador semanal (lunes a domingo) con límite recomendado de 1. Puedes registrar una 2.ª o 3.ª ruptura: nunca se bloquea, solo cambia el aviso a *excedido*.
+- **Calorías reales de productos:** busca por nombre o código de barras en [Open Food Facts](https://mx.openfoodfacts.org) (prioriza productos de México) y la app calcula las kcal de tu porción.
 - **Calorías:** alimentos frecuentes con calorías aproximadas (p. ej. *Famous Star con Queso de Carl's Jr. ~670 kcal*), atajos de porción y totales por día, semana y mes.
-- **Ejercicio:** rutina, duración, intensidad, detalles y calorías quemadas opcionales; repite una rutina reciente con un toque.
+- **Gimnasio:** crea tus rutinas (ejercicios, series, reps y kg). Al registrar una sesión eliges la rutina con un toque y se llenan los valores de la última vez; solo subes reps o peso con − / +. La pestaña Gym muestra tu progreso por ejercicio.
+- **Otro ejercicio:** cardio, deporte o clases con duración, intensidad, detalles y calorías quemadas opcionales.
+- **Tus PDFs:** sube el PDF de tu dieta (Perfil) y de tu rutina (Gym) y velos dentro de la app. Son privados.
+- **Perfil:** ajusta tu límite diario de kcal y rupturas por semana, tus alimentos frecuentes y tu contraseña.
 
 ## Cómo funciona
 
-Sitio estático (Next.js exportado) publicado en GitHub Pages. El login y los datos están en **Supabase**: Postgres con *Row Level Security*, así cada usuario solo puede leer y modificar sus propias filas. El esquema está en [`supabase/migrations`](./supabase/migrations).
+Sitio estático (Next.js exportado) publicado en GitHub Pages. El login, los datos y los PDFs están en **Supabase**: Postgres y Storage con *Row Level Security*, así cada usuario solo puede leer y modificar lo suyo. Datos de alimentos: Open Food Facts (licencia ODbL). El esquema está en [`supabase/migrations`](./supabase/migrations).
 
 Cada integración en `main` ejecuta lint, tipos, pruebas y build, y publica en Pages ([`deploy.yml`](./.github/workflows/deploy.yml)).
 

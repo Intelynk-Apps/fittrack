@@ -4,7 +4,9 @@ import { useSearchParams } from "next/navigation";
 import { CalorieBar } from "@/components/calorie-bar";
 import { DayDetails } from "@/components/day/day-details";
 import { DietStatusPicker } from "@/components/day/diet-status-picker";
-import { MealForm } from "@/components/day/meal-form";
+import { MealEntryTabs } from "@/components/day/meal-entry-tabs";
+import { DocumentLink } from "@/components/documents/document-card";
+import { RoutineQuickPick } from "@/components/gym/routine-quick-pick";
 import { MealList } from "@/components/day/meal-list";
 import { PresetGrid } from "@/components/day/preset-grid";
 import { WorkoutForm } from "@/components/day/workout-form";
@@ -54,7 +56,7 @@ function DayContent({ date, data: [day, week, presets, routines] }: { date: stri
   if (day.date !== date) return <div role="status" className="py-16 text-center text-sm text-slate-400">Cargando…</div>;
   return (
     <>
-      <Card title="¿Cómo fue la dieta?">
+      <Card title="¿Cómo fue la dieta?" action={<DocumentLink kind="dieta" />}>
         <DietStatusPicker key={`${date}-${day.dietStatus}`} date={date} status={day.dietStatus} />
         <div className="mt-3">
           <RuptureMeter count={week.ruptures} limit={week.limit} level={week.level} />
@@ -70,17 +72,23 @@ function DayContent({ date, data: [day, week, presets, routines] }: { date: stri
       </Card>
 
       <Card title="Otra comida o bebida">
-        <MealForm date={date} defaultCategory={categoryForHour(currentHour())} />
+        <MealEntryTabs date={date} defaultCategory={categoryForHour(currentHour())} />
       </Card>
 
       <Card title={`Comidas del día (${day.meals.length})`}>
         <MealList meals={day.meals} />
       </Card>
 
-      <Card title={`Ejercicio${day.workoutMinutes ? ` · ${day.workoutMinutes} min` : ""}`}>
+      <Card title={`Ejercicio${day.workoutMinutes ? ` · ${day.workoutMinutes} min` : ""}`} action={<DocumentLink kind="rutina" />}>
         <WorkoutList workouts={day.workouts} />
-        <div className="mt-4 border-t border-slate-100 pt-4">
-          <WorkoutForm date={date} recent={routines} />
+        <div className="mt-4 space-y-4 border-t border-slate-100 pt-4">
+          <RoutineQuickPick date={date} />
+          <details className="group rounded-xl border border-slate-200 p-3">
+            <summary className="cursor-pointer text-sm font-medium text-slate-700">Otra actividad (cardio, deporte, clase…)</summary>
+            <div className="mt-3">
+              <WorkoutForm date={date} recent={routines} />
+            </div>
+          </details>
         </div>
       </Card>
 

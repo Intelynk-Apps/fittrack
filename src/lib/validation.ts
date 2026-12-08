@@ -80,3 +80,32 @@ export type ActionResult = { ok: true; message?: string } | { ok: false; error: 
 export function firstError(error: z.ZodError): string {
   return error.issues[0]?.message ?? "Datos inválidos";
 }
+
+const exerciseInput = z.object({
+  id: z.string().uuid().optional(),
+  name: z.string().trim().min(1, "Cada ejercicio necesita nombre").max(80),
+  sets: z.coerce.number().int().min(1, "Mínimo 1 serie").max(20),
+  reps: z.coerce.number().int().min(1, "Mínimo 1 repetición").max(100),
+  weightKg: z.coerce.number().min(0).max(1000),
+});
+
+export const routineSchema = z.object({
+  id: z.string().uuid().optional(),
+  name: z.string().trim().min(1, "Ponle nombre a la rutina").max(80),
+  exercises: z.array(exerciseInput).min(1, "Agrega al menos un ejercicio").max(30),
+});
+export type RoutineInput = z.input<typeof routineSchema>;
+
+export const routineWorkoutSchema = z.object({
+  date: isoDate,
+  routineId: z.string().uuid(),
+  durationMinutes: z.coerce.number().int().min(1, "Indica la duración").max(1440),
+  intensity: z.enum(INTENSITIES),
+  caloriesBurned: optionalInt(10000),
+  details: optionalText(1000),
+  exercises: z
+    .array(exerciseInput.extend({ routineExerciseId: z.string().uuid().nullable() }).omit({ id: true }))
+    .min(1)
+    .max(30),
+});
+export type RoutineWorkoutInput = z.input<typeof routineWorkoutSchema>;

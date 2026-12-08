@@ -3,14 +3,14 @@
 App personal para registrar dieta, calorías aproximadas y ejercicio, día a día y por semana.
 
 ## Stack
-Next.js 15 exportado como sitio estático (`output: "export"`) · TypeScript estricto · Tailwind CSS 4 · Supabase (Auth + Postgres con Row Level Security) · zod · vitest.
+Next.js 15 exportado como sitio estático (`output: "export"`) · TypeScript estricto · Tailwind CSS 4 · Supabase (Auth + Postgres con Row Level Security + Storage) · Open Food Facts · pdf.js · zod · vitest.
 Se publica en GitHub Pages en `https://intelynk-apps.github.io/fittrack/` con `.github/workflows/deploy.yml` al integrar en `main`.
 
 No hay servidor propio: el navegador habla directo con Supabase. El proyecto Supabase es `fittrack` (`gcnfzztoepgzlpjzgdzp`) en la organización **Intelynk-Apps**. **La seguridad depende de RLS**: toda tabla nueva lleva `user_id default auth.uid()`, RLS activado y políticas `user_id = (select auth.uid())`. La clave publicable de Supabase es pública por diseño; nunca uses ni subas la `service_role`.
 
 ## Cuentas
 - Se entra con **nombre de usuario y contraseña**, sin correo. Cada nombre se guarda en Supabase Auth como `<nombre>@usuarios.fittrack.app`, un correo interno que no existe.
-- Por eso en Supabase **"Confirm email" debe estar desactivado**, y no hay "olvidé mi contraseña": el usuario la cambia en Alimentos → Cuenta, o un administrador la restablece desde el panel de Supabase.
+- Por eso en Supabase **"Confirm email" debe estar desactivado**, y no hay "olvidé mi contraseña": el usuario la cambia en Perfil → Cuenta, o un administrador la restablece desde el panel de Supabase.
 - Nombres: 3 a 24 caracteres `a-z 0-9 . _ -`, en minúsculas (`usernameError`).
 
 ## Filosofía de producto
@@ -22,26 +22,41 @@ No hay servidor propio: el navegador habla directo con Supabase. El proyecto Sup
 2. El límite de rupturas es **una recomendación** (1 por semana por defecto, configurable). El sistema **NUNCA bloquea** registrar una 2.ª, 3.ª… ruptura; solo cambia el estado visual: OK → AT_LIMIT → EXCEEDED.
 3. Rupturas: cada comida o bebida con `isOffPlan` cuenta 1. Un día marcado como "Rota" sin entradas fuera de plan cuenta 1 (`rupturesForDay`).
 4. Agregar una entrada fuera de plan marca el día como `BROKEN`; si se borra la última y el día estaba `BROKEN`, vuelve a `ON_TRACK` (`statusAfterOffPlanChange`).
-5. Las fechas son `YYYY-MM-DD` en la zona horaria del dispositivo. Nunca uses `new Date()` para decidir el día: usa `today()` de `src/lib/clock.ts`.
+5. El límite diario de kcal se edita en **Perfil → Ajustes**; al guardarlo se aplica desde hoy en adelante (los días pasados conservan su límite).
+6. Rutinas de gimnasio: al registrar una sesión se precargan series, reps y kg de **la última vez** (`prefillFromLast`); el usuario solo sube reps o peso. Cada sesión guarda una copia por ejercicio en `workout_exercise_logs`, así el historial sobrevive aunque la rutina se edite o se borre.
+7. Las fechas son `YYYY-MM-DD` en la zona horaria del dispositivo. Nunca uses `new Date()` para decidir el día: usa `today()` de `src/lib/clock.ts`.
 
 ## Estructura
 ```
 supabase/migrations/        esquema SQL, RLS y trigger que crea ajustes + catálogo al registrarse
-src/lib/domain/             lógica pura y testeada: fechas, rupturas, calorías, resúmenes
+src/lib/domain/             lógica pura y testeada: fechas, rupturas, calorías, resúmenes,
+                            food-facts (parseo de Open Food Facts), progress (progreso y precarga)
 src/lib/validation.ts       esquemas zod para toda entrada de formularios
 src/lib/supabase.ts         cliente tipado (database.types.ts)
 src/lib/data/queries.ts     lecturas (día, semana, mes, catálogo)
 src/lib/data/mutations.ts   escrituras: validan con zod y devuelven ActionResult
+src/lib/data/openfoodfacts.ts  búsqueda por nombre y código de barras
+src/lib/data/routines.ts    rutinas de gimnasio, sesiones y progreso
+src/lib/data/documents.ts   PDFs de dieta y rutina en Storage (bucket privado `documents/<uid>/`)
 src/lib/data/live.ts        useLiveQuery: recarga las vistas tras cada mutación
 src/lib/username.ts         nombre de usuario ↔ correo interno (Supabase Auth exige correo)
 src/components/auth/        AuthGate, login/registro por nombre, cambio de contraseña
+src/components/food/        buscador de Open Food Facts
+src/components/gym/         editor de rutinas, registro rápido con steppers, gráfica de progreso
+src/components/documents/   subida y visor de PDF (pdf.js, sin abrir otra app)
 src/components/views/       pantallas (client components que leen ?fecha=)
-src/app/                    rutas: / (día), /semana, /resumen (mes), /alimentos
+src/app/                    rutas: / (día), /semana, /resumen (mes), /gym, /perfil, /documento
 ```
+
+## Open Food Facts
+- Búsqueda por nombre: `search.openfoodfacts.org` (Search-a-licious), filtrando primero por México (`countries:"en:mexico"`) y completando con resultados globales. El buscador clásico `mx.openfoodfacts.org/cgi-bin/search.pl` ya no responde a apps, y `/api/v2/search` ignora el texto.
+- Código de barras (8–14 dígitos): `mx.openfoodfacts.org/api/v2/product/{code}.json`.
+- Son llamadas desde el navegador (CORS abierto), sin clave. Las kcal vienen por 100 g o 100 ml; si solo hay kJ se convierte (÷ 4.184).
 
 ## Convenciones
 - La lógica de negocio va en `src/lib/domain` como funciones puras con prueba en `*.test.ts`. Las páginas y acciones solo orquestan.
 - Toda escritura pasa por `src/lib/data/mutations.ts`: valida con zod y devuelve `{ ok, message | error }`; no lances errores para fallas de validación.
+- Storage: cada archivo va bajo `<uid>/` y las políticas comparan `(storage.foldername(name))[1]` con el usuario.
 - Cambios de esquema: nueva migración en `supabase/migrations/`, aplicarla al proyecto y regenerar `src/lib/database.types.ts`.
 - Las rutas son estáticas: lee parámetros con `useSearchParams` dentro de `<Suspense>`; enlaces internos con barra final (`/semana/?fecha=`).
 - Textos de la interfaz en español (es-MX).

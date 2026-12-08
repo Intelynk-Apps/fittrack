@@ -1,10 +1,10 @@
 import { Suspense } from "react";
-import { FoodsView } from "@/components/views/foods-view";
+import { GymView } from "@/components/views/gym-view";
 
 export default function Page() {
   return (
     <Suspense>
-      <FoodsView />
+      <GymView />
     </Suspense>
   );
 }
