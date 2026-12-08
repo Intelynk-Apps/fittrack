@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import { loadPdfjs } from "@/lib/pdf-text";
 
 /**
  * Muestra un PDF página por página con pdf.js (funciona igual en celular y
@@ -16,8 +17,7 @@ export function PdfViewer({ blob }: { blob: Blob }) {
     let destroy: (() => void) | undefined;
     (async () => {
       try {
-        const pdfjs = await import("pdfjs-dist/legacy/build/pdf.mjs");
-        pdfjs.GlobalWorkerOptions.workerSrc = new URL("pdfjs-dist/legacy/build/pdf.worker.min.mjs", import.meta.url).toString();
+        const pdfjs = await loadPdfjs();
         const task = pdfjs.getDocument({ data: new Uint8Array(await blob.arrayBuffer()) });
         destroy = () => void task.destroy();
         const pdf = await task.promise;

@@ -2,6 +2,7 @@
 
 import { useAuth } from "@/components/auth/auth-provider";
 import { ChangePasswordForm } from "@/components/auth/change-password-form";
+import { DietPlanEditor } from "@/components/diet/diet-plan-editor";
 import { DocumentCard } from "@/components/documents/document-card";
 import { PresetForm, PresetList, SettingsForm } from "@/components/presets";
 import { Card } from "@/components/ui";
@@ -36,6 +37,11 @@ export function ProfileView() {
           <Card title="Mi dieta en PDF">
             <DocumentCard kind="dieta" />
           </Card>
+          <div id="plan" className="scroll-mt-4">
+            <Card title="Mi plan por día">
+              <DietPlanEditor />
+            </Card>
+          </div>
           <Card title={`Alimentos frecuentes (${query.data[1].length})`}>
             <PresetForm />
             <div className="mt-4 border-t border-slate-100 pt-2">

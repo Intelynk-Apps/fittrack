@@ -1,6 +1,8 @@
 // Generado desde Supabase (proyecto fittrack) y recortado a lo que usa la app.
 // Regenerar tras cambiar el esquema en supabase/migrations.
 
+export type Json = string | number | boolean | null | { [key: string]: Json | undefined } | Json[];
+
 export type Database = {
   __InternalSupabase: { PostgrestVersion: "17.1" };
   public: {
@@ -18,6 +20,12 @@ export type Database = {
           created_at?: string; date?: string; diet_status?: string; id?: string;
           notes?: string | null; target_kcal?: number; updated_at?: string; user_id?: string;
         };
+        Relationships: [];
+      };
+      diet_plans: {
+        Row: { plan: Json; source: string; updated_at: string; user_id: string };
+        Insert: { plan: Json; source?: string; updated_at?: string; user_id?: string };
+        Update: { plan?: Json; source?: string; updated_at?: string; user_id?: string };
         Relationships: [];
       };
       food_presets: {
