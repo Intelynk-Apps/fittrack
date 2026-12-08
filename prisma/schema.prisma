@@ -1,0 +1,51 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL") // ej. "file:./data/fittrack.db"
+}
+
+model DailyLog {
+  id            String         @id @default(cuid())
+  date          String         @unique // Formato YYYY-MM-DD para evitar conflictos de zona horaria
+  dietStatus    String         @default("ON_TRACK") // ON_TRACK | PARTIAL | BROKEN
+  targetKcal    Int            @default(2000)
+  notes         String?
+  meals         MealEntry[]
+  workouts      WorkoutEntry[]
+  createdAt     DateTime       @default(now())
+  updatedAt     DateTime       @updatedAt
+}
+
+model MealEntry {
+  id            String   @id @default(cuid())
+  dailyLogId    String
+  dailyLog      DailyLog @relation(fields: [dailyLogId], references: [id], onDelete: Cascade)
+  name          String   // Ej. "Famous Star con Queso (Carl's Jr.)"
+  category      String   // BREAKFAST | LUNCH | DINNER | SNACK | DRINK
+  calories      Int      // Estimación aproximada
+  isOffPlan     Boolean  @default(false) // true = cuenta como ruptura de dieta
+  createdAt     DateTime @default(now())
+}
+
+model WorkoutEntry {
+  id              String   @id @default(cuid())
+  dailyLogId      String
+  dailyLog        DailyLog @relation(fields: [dailyLogId], references: [id], onDelete: Cascade)
+  routineName     String   // Ej. "Push / Pecho y Tríceps" o "Cardio Zona 2"
+  durationMinutes Int
+  intensity       String   @default("MODERATE") // LOW | MODERATE | HIGH
+  details         String?  // Ej. "Press banca 4x8 70kg, fondos 3x12"
+  caloriesBurned  Int?     // Estimación opcional
+  createdAt       DateTime @default(now())
+}
+
+model FoodPreset {
+  id        String  @id @default(cuid())
+  name      String  @unique
+  calories  Int
+  isOffPlan Boolean @default(false)
+  icon      String  @default("🍽️")
+}
