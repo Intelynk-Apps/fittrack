@@ -71,41 +71,41 @@
 
 /*
  * Estilo rosa: paleta #541B3D · #962558 · #EA3788 · #F2629C · #F391BD.
- * Fondo de la paleta y letras blancas en los dos modos: «claro» usa el frambuesa
- * (#962558) y «oscuro» un ciruela más profundo. Los botones usan #D42A78, un
- * tono apenas más hondo de #EA3788, para que el texto blanco pase AA.
+ * Modo claro: rosa pastel con texto ciruela (#541B3D). Modo oscuro: fondo
+ * ciruela con letras blancas; ahí los botones usan #D42A78, un tono apenas más
+ * hondo de #EA3788, para que el texto blanco pase AA.
  */
 [data-accent="rosa"] {
-  color-scheme: dark;
-  --canvas: #962558;
-  --surface: #a32e64;
-  --sunken: #8a2051;
-  --line: #ad4178;
-  --line-strong: #c25a8d;
-  --ink: #ffffff;
-  --ink-soft: #fdeef5;
-  --muted: #f8d6e6;
-  --faint: #e7aac8;
-  --gold: #d42a78;
-  --gold-strong: #c0226b;
-  --gold-ink: #ffd3e6;
-  --gold-soft: #7f1d4b;
-  --mark: #f391bd;
-  --on-gold: #ffffff;
-  --good: #c4f2cf;
-  --good-soft: #6f2a52;
-  --warn: #ffd9a8;
-  --warn-soft: #7d2448;
-  --bad: #ffd0d0;
-  --bad-soft: #7a1c42;
-  --chrome: #541b3d;
-  --chrome-line: #6a2450;
-  --chrome-ink: #ffffff;
-  --chrome-muted: #f0bcd4;
-  --chrome-gold: #f391bd;
+  --canvas: #fdf0f5;
+  --surface: #ffffff;
+  --sunken: #fbe3ec;
+  --line: #f6d3e1;
+  --line-strong: #eab3c9;
+  --ink: #541b3d;
+  --ink-soft: #6b2750;
+  --muted: #86456a;
+  --faint: #a87591;
+  --gold: #f391bd;
+  --gold-strong: #f7a8ca;
+  --gold-ink: #962558;
+  --gold-soft: #fbe3ec;
+  --mark: #ea3788;
+  --on-gold: #541b3d;
+  --good: #3e6b45;
+  --good-soft: #e6efe7;
+  --warn: #9a4f1a;
+  --warn-soft: #f9e8df;
+  --bad: #a23a3a;
+  --bad-soft: #f9e1e3;
+  --chrome: #f9d6e5;
+  --chrome-line: #f1c0d5;
+  --chrome-ink: #541b3d;
+  --chrome-muted: #86456a;
+  --chrome-gold: #962558;
 }
 
 .dark[data-accent="rosa"] {
+  color-scheme: dark;
   --canvas: #3a1029;
   --surface: #541b3d;
   --sunken: #461534;

@@ -66,7 +66,7 @@ const OPTIONS: { value: ThemePreference; label: string; icon: typeof Sun }[] = [
 
 const ACCENTS: { value: Accent; label: string; chrome: string; accent: string }[] = [
   { value: "oro", label: "Grafito y oro", chrome: "#1b1f26", accent: "#c9a55a" },
-  { value: "rosa", label: "Rosa", chrome: "#962558", accent: "#f391bd" },
+  { value: "rosa", label: "Rosa", chrome: "#541b3d", accent: "#f391bd" },
 ];
 
 const optionClass = (active: boolean) =>
