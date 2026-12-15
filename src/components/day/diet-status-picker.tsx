@@ -6,8 +6,9 @@ import { DIET_STATUSES, DIET_STATUS_LABEL, type DietStatus } from "@/lib/domain/
 import { STATUS_STYLE } from "../status";
 import { toast } from "../toast";
 
-export function DietStatusPicker({ date, status }: { date: string; status: DietStatus }) {
-  const [optimistic, setOptimistic] = useOptimistic(status);
+/** Sin respuesta (`status` null) no hay ninguna opción marcada. */
+export function DietStatusPicker({ date, status }: { date: string; status: DietStatus | null }) {
+  const [optimistic, setOptimistic] = useOptimistic<DietStatus | null>(status);
   const [, startTransition] = useTransition();
 
   return (
@@ -31,7 +32,7 @@ export function DietStatusPicker({ date, status }: { date: string; status: DietS
                 if (!r.ok) toast(r.error, "error");
               })
             }
-            className={`flex items-center justify-center gap-2 rounded-xl border px-2 py-2.5 text-sm transition-colors ${
+            className={`flex items-center justify-center gap-2 rounded-xl border min-h-11 px-2 text-sm transition-colors ${
               active ? STATUS_STYLE[s].active : "border-line text-muted hover:text-ink"
             }`}
           >

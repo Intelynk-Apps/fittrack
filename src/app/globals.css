@@ -161,8 +161,8 @@
   --color-chrome-ink: var(--chrome-ink);
   --color-chrome-muted: var(--chrome-muted);
   --color-chrome-gold: var(--chrome-gold);
-  --font-sans: "Manrope Variable", ui-sans-serif, system-ui, sans-serif;
-  --font-display: "Big Shoulders Display Variable", "Arial Narrow", ui-sans-serif, sans-serif;
+  --font-sans: "Nunito Variable", ui-rounded, ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Nunito Variable", ui-rounded, ui-sans-serif, system-ui, sans-serif;
 }
 
 @layer base {
@@ -172,7 +172,7 @@
     touch-action: manipulation;
   }
   body {
-    font-feature-settings: "ss01", "cv11";
+    font-optical-sizing: auto;
   }
   :focus-visible {
     outline: 2px solid var(--mark);
@@ -191,11 +191,11 @@
   }
 }
 
-/* Números de marcador: condensados, como placa grabada */
+/* Cifras: redondeadas y de ancho fijo para que no bailen al cambiar */
 @utility numeral {
   font-family: var(--font-display);
   font-variant-numeric: tabular-nums lining-nums;
-  letter-spacing: 0.01em;
+  letter-spacing: -0.02em;
 }
 
 @media (prefers-reduced-motion: reduce) {

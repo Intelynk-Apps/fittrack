@@ -5,15 +5,16 @@ Seguimiento rápido de **dieta, calorías aproximadas y ejercicio**, día a día
 **App:** https://intelynk-apps.github.io/fittrack/
 
 - **Cuenta propia:** entras con tu nombre de usuario y contraseña; tus datos se guardan en la nube y los ves en cualquier dispositivo. Nadie más puede verlos.
-- **Dieta del día:** marca con un toque si la cumpliste, fue parcial o la rompiste.
+- **Hoy, en una pantalla:** tus calorías, «¿Cómo vas con la dieta?» (sin respuesta hasta que la elijas), tu plan como lista para palomear y un solo botón «Registrar comida o ejercicio» que busca a la vez en tus frecuentes, tu plan y Open Food Facts.
 - **Rupturas:** indicador semanal (lunes a domingo) con límite recomendado de 1. Puedes registrar una 2.ª o 3.ª ruptura: nunca se bloquea, solo cambia el aviso a *excedido*.
 - **Calorías reales de productos:** busca por nombre o código de barras en [Open Food Facts](https://mx.openfoodfacts.org) (prioriza productos de México) y la app calcula las kcal de tu porción.
 - **Calorías:** alimentos frecuentes con calorías aproximadas (p. ej. *Famous Star con Queso de Carl's Jr. ~670 kcal*), atajos de porción y totales por día, semana y mes.
 - **Gimnasio:** crea tus rutinas (ejercicios, series, reps y kg). Al registrar una sesión eliges la rutina con un toque y se llenan los valores de la última vez; solo subes reps o peso con − / +. La pestaña Gym muestra tu progreso por ejercicio.
 - **Otro ejercicio:** cardio, deporte o clases con duración, intensidad, detalles y calorías quemadas opcionales.
-- **Tu dieta, día por día:** sube el PDF de tu nutriólogo (Perfil) y la app lo lee: en Hoy ves lo que te toca ese día. Entiende tablas semanales, secciones por día y menús únicos; puedes corregir cualquier día a mano. La app calcula las kcal aproximadas de cada comida del plan (entiende cantidades caseras y equivalentes del SMAE) y la registras con un toque.
+- **Tu dieta, día por día:** sube el PDF de tu nutriólogo (Perfil) y la app lo lee: en Hoy ves lo que te toca ese día. Entiende tablas semanales, secciones por día y menús únicos; puedes corregir cualquier día a mano. La app calcula las kcal aproximadas de cada comida del plan (entiende cantidades caseras y equivalentes del SMAE) y la registras al palomearla.
 - **Tus PDFs:** el de tu dieta y el de tu rutina (Gym) se ven dentro de la app. Son privados.
-- **Perfil:** ajusta tu límite diario de kcal y rupturas por semana, tus alimentos frecuentes, tu contraseña y el tema.
+- **Progreso:** semana y mes en una sola pestaña.
+- **Perfil:** un índice corto (objetivo diario, rupturas por semana, mi dieta, alimentos frecuentes, apariencia, contraseña). Los ajustes se guardan solos.
 - **Estilo y tema:** elige entre grafito y oro o rosa (pastel en modo claro, ciruela con letras blancas en oscuro), en modo claro, oscuro o el del sistema (Perfil → Apariencia; el botón del encabezado alterna claro y oscuro).
 
 ## Cómo funciona

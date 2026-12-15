@@ -17,12 +17,15 @@ interface Routine {
 const empty = { routineName: "", durationMinutes: "", intensity: "MODERATE" as Intensity, caloriesBurned: "", details: "" };
 const DURATIONS = [20, 30, 45, 60, 90];
 
-export function WorkoutForm({ date, recent }: { date: string; recent: Routine[] }) {
+export function WorkoutForm({ date, recent, onSaved }: { date: string; recent: Routine[]; onSaved?: () => void }) {
   const [v, setV] = useState(empty);
   const set = (patch: Partial<typeof empty>) => setV((prev) => ({ ...prev, ...patch }));
 
   return (
-    <ActionForm action={addWorkout} onSuccess={() => setV(empty)} className="space-y-3">
+    <ActionForm action={addWorkout} onSuccess={() => {
+      setV(empty);
+      onSaved?.();
+    }} className="space-y-3">
       {(pending) => (
         <>
           <input type="hidden" name="date" value={date} />

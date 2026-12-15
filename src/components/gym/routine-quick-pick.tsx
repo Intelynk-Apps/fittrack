@@ -8,13 +8,13 @@ import { listRoutines } from "@/lib/data/routines";
 import { RoutineLogger } from "./routine-logger";
 
 /** En la pantalla Hoy: un toque para elegir la rutina que hiciste. */
-export function RoutineQuickPick({ date }: { date: string }) {
+export function RoutineQuickPick({ date, onSaved }: { date: string; onSaved?: () => void }) {
   const routines = useLiveQuery("routines", listRoutines);
   const [selected, setSelected] = useState<string | null>(null);
   const list = routines.data ?? [];
   const routine = list.find((r) => r.id === selected);
 
-  if (routine) return <RoutineLogger routine={routine} date={date} onDone={() => setSelected(null)} />;
+  if (routine) return <RoutineLogger routine={routine} date={date} onDone={() => setSelected(null)} onSaved={onSaved} />;
   if (!routines.data) return null;
   if (!list.length) {
     return (
@@ -29,7 +29,7 @@ export function RoutineQuickPick({ date }: { date: string }) {
       <div className="flex flex-wrap gap-2">
         {list.map((r) => (
           <button key={r.id} type="button" onClick={() => setSelected(r.id)} aria-label={r.name}
-            className="inline-flex items-center gap-2 rounded-xl border border-line px-3.5 py-2 text-sm font-medium text-ink transition-colors hover:border-line-strong hover:bg-sunken">
+            className="inline-flex min-h-11 items-center gap-2 rounded-xl border border-line px-3.5 text-sm font-semibold text-ink transition-colors hover:border-line-strong hover:bg-sunken">
             <Dumbbell size={16} strokeWidth={1.75} aria-hidden className="text-muted" />
             {r.name}
           </button>

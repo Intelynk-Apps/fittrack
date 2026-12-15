@@ -28,7 +28,7 @@ export function Stat({ label, value, hint, tone = "default" }: {
   return (
     <div>
       <div className="text-xs text-muted">{label}</div>
-      <div className={`numeral mt-0.5 text-[30px] leading-tight font-semibold ${color}`}>{value}</div>
+      <div className={`numeral mt-0.5 text-[26px] leading-tight font-extrabold ${color}`}>{value}</div>
       {hint && <div className="text-xs leading-snug text-faint">{hint}</div>}
     </div>
   );
@@ -36,22 +36,22 @@ export function Stat({ label, value, hint, tone = "default" }: {
 
 /** Píldora de acción secundaria en el encabezado de una sección. */
 export const chipLinkClass =
-  "inline-flex items-center gap-1.5 whitespace-nowrap text-xs font-medium text-muted transition-colors hover:text-gold-ink";
+  "-my-3 inline-flex min-h-11 items-center gap-1.5 whitespace-nowrap px-1 text-xs font-semibold text-muted transition-colors hover:text-gold-ink";
 
 export const inputClass =
-  "w-full rounded-xl border border-line bg-surface px-3 py-2 text-base text-ink placeholder:text-faint transition-colors outline-none focus-visible:border-gold focus-visible:outline-2 focus-visible:outline-offset-0 focus-visible:outline-gold/40";
+  "min-h-11 w-full rounded-xl border border-line bg-surface px-3 py-2 text-base text-ink placeholder:text-faint transition-colors outline-none focus-visible:border-gold focus-visible:outline-2 focus-visible:outline-offset-0 focus-visible:outline-gold/40";
 export const buttonClass =
-  "inline-flex items-center justify-center gap-2 rounded-xl bg-gold px-4 py-2 font-semibold text-on-gold transition-colors hover:bg-gold-strong disabled:opacity-50";
+  "inline-flex min-h-11 items-center justify-center gap-2 rounded-xl bg-gold px-4 py-2 font-bold text-on-gold transition-colors hover:bg-gold-strong disabled:opacity-50";
 export const ghostButtonClass =
-  "inline-flex items-center justify-center gap-2 rounded-xl px-3 py-2 text-sm font-medium text-ink-soft transition-colors hover:bg-sunken hover:text-ink disabled:opacity-50";
+  "inline-flex min-h-11 items-center justify-center gap-2 rounded-xl px-3 py-2 text-sm font-semibold text-ink-soft transition-colors hover:bg-sunken hover:text-ink disabled:opacity-50";
 /** Acción secundaria con contorno: la dorada se reserva para la acción principal. */
 export const secondaryButtonClass =
-  "inline-flex items-center justify-center gap-2 rounded-xl border border-line-strong px-4 py-2 text-sm font-medium text-ink transition-colors hover:bg-sunken disabled:opacity-50";
+  "inline-flex min-h-11 items-center justify-center gap-2 rounded-xl border border-line-strong px-4 py-2 text-sm font-semibold text-ink transition-colors hover:bg-sunken disabled:opacity-50";
 export const dangerTextClass = "text-sm font-medium text-bad hover:underline";
 
 /** Opción seleccionable en forma de píldora (duraciones, porciones, filtros). */
 export function choiceClass(active: boolean): string {
-  return `rounded-full border px-3 py-1 text-xs font-medium transition-colors ${
+  return `inline-flex min-h-11 items-center rounded-full border px-4 text-sm font-semibold transition-colors ${
     active ? "border-ink bg-ink text-canvas" : "border-line text-muted hover:border-line-strong hover:text-ink"
   }`;
 }

@@ -1,10 +1,10 @@
 import { Suspense } from "react";
-import { SummaryView } from "@/components/views/summary-view";
+import { Redirect } from "@/components/redirect";
 
 export default function Page() {
   return (
     <Suspense>
-      <SummaryView />
+      <Redirect to="/progreso/?vista=mes" />
     </Suspense>
   );
 }

@@ -23,7 +23,7 @@ export function WeekView() {
   return (
     <>
       <PeriodNav
-        basePath="/semana/"
+        basePath="/progreso/"
         prev={addDays(start, -7)}
         next={addDays(start, 7)}
         label={isCurrent ? "Esta semana" : `Semana del ${formatShort(start)}`}

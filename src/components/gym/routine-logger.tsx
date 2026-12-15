@@ -16,15 +16,15 @@ type Prefill = Awaited<ReturnType<typeof routineForLogging>>[number];
  * Registrar una sesión de una rutina: llega con los valores de la última vez;
  * solo se ajusta lo que cambió (más repeticiones, más peso).
  */
-export function RoutineLogger({ routine, date, onDone }: { routine: Routine; date: string; onDone: () => void }) {
+export function RoutineLogger({ routine, date, onDone, onSaved }: { routine: Routine; date: string; onDone: () => void; onSaved?: () => void }) {
   const query = useLiveQuery(`prefill:${routine.id}`, () => routineForLogging(routine));
   if (!query.data) {
     return <p role="status" className="py-4 text-center text-sm text-faint">{query.error ? "No se pudo cargar la rutina" : "Cargando rutina…"}</p>;
   }
-  return <LoggerForm key={routine.id} routine={routine} date={date} prefill={query.data} onDone={onDone} />;
+  return <LoggerForm key={routine.id} routine={routine} date={date} prefill={query.data} onDone={onDone} onSaved={onSaved} />;
 }
 
-function LoggerForm({ routine, date, prefill, onDone }: { routine: Routine; date: string; prefill: Prefill[]; onDone: () => void }) {
+function LoggerForm({ routine, date, prefill, onDone, onSaved }: { routine: Routine; date: string; prefill: Prefill[]; onDone: () => void; onSaved?: () => void }) {
   const [rows, setRows] = useState(prefill.map((p) => ({ ...p, done: true })));
   const [duration, setDuration] = useState(60);
   const [intensity, setIntensity] = useState<Intensity>("MODERATE");
@@ -45,13 +45,16 @@ function LoggerForm({ routine, date, prefill, onDone }: { routine: Routine; date
     });
     setPending(false);
     toast(res.ok ? (res.message ?? "Registrado") : res.error, res.ok ? "ok" : "error");
-    if (res.ok) onDone();
+    if (res.ok) {
+      onDone();
+      onSaved?.();
+    }
   }
 
   return (
     <div className="space-y-4 rounded-xl border border-line bg-surface p-4">
       <div className="flex items-baseline justify-between gap-2">
-        <h3 className="font-display text-2xl leading-none font-bold text-ink">{routine.name}</h3>
+        <h3 className="font-display text-xl leading-tight font-extrabold text-ink">{routine.name}</h3>
         <span className="text-xs text-muted">{lastDate ? `Valores de tu última vez, el ${formatShort(lastDate)}` : "Primera vez con esta rutina"}</span>
       </div>
       <ul className="space-y-3">

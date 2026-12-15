@@ -42,6 +42,7 @@ type LogRow = {
   id: string;
   date: string;
   diet_status: string;
+  diet_status_confirmed: boolean;
   target_kcal: number;
   notes: string | null;
   meal_entries: Array<{ id: string; name: string; category: string; calories: number; is_off_plan: boolean; created_at: string }>;
@@ -73,7 +74,7 @@ function toLog(row: LogRow): LogForSummary & { notes: string; meals: Meal[]; wor
   };
 }
 
-const LOG_SELECT = "id, date, diet_status, target_kcal, notes, meal_entries(*), workout_entries(*)";
+const LOG_SELECT = "id, date, diet_status, diet_status_confirmed, target_kcal, notes, meal_entries(*), workout_entries(*)";
 
 async function getLogs(start: ISODate, end: ISODate) {
   const { data, error } = await supabase
@@ -92,12 +93,15 @@ export async function getDay(date: ISODate) {
   ]);
   fail(error);
   const log = data ? toLog(data as LogRow) : null;
-  const meals = log?.meals ?? [];
+  const meals: Meal[] = log?.meals ?? [];
   const workouts = log?.workouts ?? [];
   const dietStatus: DietStatus = isDietStatus(log?.dietStatus) ? log.dietStatus : "ON_TRACK";
+  // Sin respuesta del usuario no se marca ninguna opción.
+  const answered = Boolean(data && (data as LogRow).diet_status_confirmed) || dietStatus !== "ON_TRACK";
   return {
     date,
     dietStatus,
+    dietStatusAnswered: answered,
     targetKcal: log?.targetKcal ?? settings.defaultTargetKcal,
     notes: log?.notes ?? "",
     meals,

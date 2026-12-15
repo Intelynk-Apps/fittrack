@@ -17,13 +17,13 @@ interface Workout {
 
 export function WorkoutList({ workouts }: { workouts: Workout[] }) {
   const [pending, startTransition] = useTransition();
-  if (!workouts.length) return <p className="text-sm text-muted">Sin ejercicio registrado este día.</p>;
+  if (!workouts.length) return null;
   return (
     <ul className="-my-1 divide-y divide-line">
       {workouts.map((w) => {
         const intensity = isIntensity(w.intensity) ? INTENSITY_LABEL[w.intensity].toLowerCase() : w.intensity;
         return (
-          <li key={w.id} className="flex items-start gap-3 py-2.5">
+          <li key={w.id} className="flex items-start gap-3 py-1.5">
             <div className="min-w-0 flex-1">
               <div className="font-medium text-ink">{w.routineName}</div>
               <div className="text-xs text-muted">
@@ -42,7 +42,7 @@ export function WorkoutList({ workouts }: { workouts: Workout[] }) {
                   if (r.ok && r.message) toast(r.message);
                 })
               }
-              className="-mr-1 flex h-8 w-8 items-center justify-center rounded-full text-faint transition-colors hover:bg-bad-soft hover:text-bad"
+              className="-mr-2 flex h-11 w-11 items-center justify-center rounded-full text-faint transition-colors hover:bg-bad-soft hover:text-bad"
             >
               <X size={16} strokeWidth={1.75} aria-hidden />
             </button>

@@ -7,7 +7,7 @@ import {
   type Accent, type ThemePreference,
 } from "@/lib/theme";
 
-function useThemePreference(): ThemePreference | null {
+export function useThemePreference(): ThemePreference | null {
   const [pref, setPref] = useState<ThemePreference | null>(null);
   useEffect(() => {
     const current = readThemePreference();
@@ -27,7 +27,7 @@ function useThemePreference(): ThemePreference | null {
   return pref;
 }
 
-function useAccent(): Accent | null {
+export function useAccent(): Accent | null {
   const [accent, setState] = useState<Accent | null>(null);
   useEffect(() => {
     const current = readAccent();
@@ -51,7 +51,7 @@ export function ThemeToggle() {
       onClick={() => setThemePreference(dark ? "light" : "dark")}
       aria-label={dark ? "Cambiar a tema claro" : "Cambiar a tema oscuro"}
       title={dark ? "Tema claro" : "Tema oscuro"}
-      className="flex h-9 w-9 items-center justify-center rounded-full text-chrome-muted transition-colors hover:bg-chrome-line hover:text-chrome-gold"
+      className="flex h-11 w-11 items-center justify-center rounded-full text-chrome-muted transition-colors hover:bg-chrome-line hover:text-chrome-gold"
     >
       {dark ? <Sun size={18} strokeWidth={1.75} aria-hidden /> : <Moon size={18} strokeWidth={1.75} aria-hidden />}
     </button>

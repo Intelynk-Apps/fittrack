@@ -24,7 +24,7 @@ export function SummaryView() {
   return (
     <>
       <PeriodNav
-        basePath="/resumen/"
+        basePath="/progreso/?vista=mes"
         prev={addMonths(start, -1)}
         next={addMonths(start, 1)}
         label={formatMonth(start)}
@@ -32,7 +32,10 @@ export function SummaryView() {
         isCurrent={isCurrent}
       />
       <QueryState query={{ ...query, data: m }} />
-      {m && (
+      {m && m.calories.daysLogged === 0 && m.workoutCount === 0 && (
+        <p className="border-t border-line pt-6 text-sm text-muted">Aún no hay registros en este mes. Cuando registres comidas o ejercicio, aquí verás tus totales.</p>
+      )}
+      {m && (m.calories.daysLogged > 0 || m.workoutCount > 0) && (
         <>
           <Card tone="plaque">
           <div className="grid grid-cols-2 gap-x-4 gap-y-5 sm:grid-cols-4">
@@ -92,7 +95,7 @@ export function SummaryView() {
                   {m.weeks.map((w) => (
                     <tr key={w.range.start}>
                       <td className="py-2">
-                        <Link href={`/semana/?fecha=${w.range.start}`} className="font-medium text-gold-ink underline-offset-2 hover:underline">
+                        <Link href={`/progreso/?fecha=${w.range.start}`} className="font-medium text-gold-ink underline-offset-2 hover:underline">
                           {formatShort(w.range.start)} al {formatShort(w.range.end)}
                         </Link>
                       </td>

@@ -34,7 +34,7 @@ export function DocumentView() {
             <ChevronLeft size={16} aria-hidden />
             {kind === "rutina" ? "Gym" : "Perfil"}
           </Link>
-          <h1 className="font-display text-[34px] leading-none font-bold text-ink">{DOCUMENT_LABEL[kind]}</h1>
+          <h1 className="font-display text-[28px] leading-tight font-extrabold tracking-tight text-ink">{DOCUMENT_LABEL[kind]}</h1>
         </div>
         {url && (
           <a href={url} target="_blank" rel="noreferrer" className="inline-flex items-center gap-1 pb-1 text-sm font-medium text-gold-ink hover:underline">

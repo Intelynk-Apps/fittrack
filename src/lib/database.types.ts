@@ -9,15 +9,15 @@ export type Database = {
     Tables: {
       daily_logs: {
         Row: {
-          created_at: string; date: string; diet_status: string; id: string;
+          created_at: string; date: string; diet_status: string; diet_status_confirmed: boolean; id: string;
           notes: string | null; target_kcal: number; updated_at: string; user_id: string;
         };
         Insert: {
-          created_at?: string; date: string; diet_status?: string; id?: string;
+          created_at?: string; date: string; diet_status?: string; diet_status_confirmed?: boolean; id?: string;
           notes?: string | null; target_kcal?: number; updated_at?: string; user_id?: string;
         };
         Update: {
-          created_at?: string; date?: string; diet_status?: string; id?: string;
+          created_at?: string; date?: string; diet_status?: string; diet_status_confirmed?: boolean; id?: string;
           notes?: string | null; target_kcal?: number; updated_at?: string; user_id?: string;
         };
         Relationships: [];

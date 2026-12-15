@@ -56,9 +56,9 @@ export function UserMenu() {
       href="/perfil/"
       title="Tu perfil"
       aria-label={`Tu perfil, ${name}`}
-      className="flex h-9 w-9 items-center justify-center rounded-full transition-colors hover:bg-chrome-line"
+      className="flex h-11 w-11 items-center justify-center rounded-full transition-colors hover:bg-chrome-line"
     >
-      <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full border border-chrome-gold/60 font-display text-[15px] font-bold text-chrome-gold" aria-hidden>
+      <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full border border-chrome-gold/60 font-display text-sm font-extrabold text-chrome-gold" aria-hidden>
         {name.slice(0, 1).toUpperCase()}
       </span>
     </Link>

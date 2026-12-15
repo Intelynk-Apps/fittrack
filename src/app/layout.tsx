@@ -1,5 +1,4 @@
-import "@fontsource-variable/big-shoulders-display";
-import "@fontsource-variable/manrope";
+import "@fontsource-variable/nunito";
 import type { Metadata, Viewport } from "next";
 import Link from "next/link";
 import { AuthGate, AuthProvider, SignedIn, UserMenu } from "@/components/auth/auth-provider";
@@ -56,7 +55,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
           <div className="mx-auto flex h-14 max-w-3xl items-center justify-between gap-3 px-4">
             {/* En la pantalla de entrada la marca grande ya está en la página. */}
             <SignedIn>
-              <Link href="/" className="font-display text-[26px] leading-none font-bold tracking-wide text-chrome-gold" translate="no">
+              <Link href="/" className="inline-flex min-h-11 items-center font-display text-[22px] leading-none font-extrabold tracking-tight text-chrome-gold" translate="no">
                 FitTrack
               </Link>
               <div className="hidden sm:block"><Nav /></div>
@@ -68,7 +67,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
           </div>
         </header>
         <AuthGate>
-          <main id="contenido" className="mx-auto max-w-2xl space-y-6 px-5 pt-6 pb-28 sm:pb-12">{children}</main>
+          <main id="contenido" className="mx-auto max-w-2xl space-y-6 px-5 pt-6 pb-44 sm:pb-12">{children}</main>
           <div className="sm:hidden"><Nav /></div>
         </AuthGate>
         </AuthProvider>

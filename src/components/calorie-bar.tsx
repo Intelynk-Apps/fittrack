@@ -12,8 +12,8 @@ export function CalorieBar({ consumed, target, burned }: { consumed: number; tar
     <div>
       <div className="flex items-end justify-between gap-4">
         <p className="leading-none">
-          <span className="numeral text-[64px] leading-[0.85] font-bold text-ink">{nf.format(consumed)}</span>
-          <span className="numeral ml-2 text-2xl font-medium text-muted">/ {nf.format(target)} kcal</span>
+          <span className="numeral text-[56px] leading-[0.9] font-extrabold text-ink">{nf.format(consumed)}</span>
+          <span className="numeral ml-1.5 text-xl font-semibold text-muted">/ {nf.format(target)} kcal</span>
         </p>
         <p className={`pb-1 text-right text-sm ${over ? "font-semibold text-bad" : "text-muted"}`}>
           {over ? `${formatKcal(-remaining)} de más` : `Quedan ${formatKcal(remaining)}`}
