@@ -7,10 +7,13 @@ import { ActionForm } from "../action-form";
 import { buttonClass, choiceClass, inputClass } from "../ui";
 
 /** Registro libre: nombre + calorías (con atajos de porción) + ¿fuera de plan? */
-export function MealForm({ date, defaultCategory }: { date: string; defaultCategory: MealCategory }) {
+export function MealForm({ date, defaultCategory, onSaved }: { date: string; defaultCategory: MealCategory; onSaved?: () => void }) {
   const [calories, setCalories] = useState("");
   return (
-    <ActionForm action={addMeal} onSuccess={() => setCalories("")} className="space-y-3">
+    <ActionForm action={addMeal} onSuccess={() => {
+      setCalories("");
+      onSaved?.();
+    }} className="space-y-3">
       {(pending) => (
         <>
           <input type="hidden" name="date" value={date} />

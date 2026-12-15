@@ -20,7 +20,7 @@ export function GymView() {
 
   return (
     <>
-      <h1 className="font-display text-[34px] leading-none font-bold text-ink">Gimnasio</h1>
+      <h1 className="font-display text-[28px] leading-tight font-extrabold tracking-tight text-ink">Gimnasio</h1>
 
       <Card
         title="Mis rutinas"

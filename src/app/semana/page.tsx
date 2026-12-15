@@ -1,10 +1,10 @@
 import { Suspense } from "react";
-import { WeekView } from "@/components/views/week-view";
+import { Redirect } from "@/components/redirect";
 
 export default function Page() {
   return (
     <Suspense>
-      <WeekView />
+      <Redirect to="/progreso/" />
     </Suspense>
   );
 }

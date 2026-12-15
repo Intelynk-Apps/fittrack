@@ -1,12 +1,12 @@
 "use client";
 
-import { useTransition } from "react";
+import { useRef, useState, useTransition } from "react";
 import { X } from "lucide-react";
 import { createPreset, deletePreset, updateSettings } from "@/lib/data/mutations";
 import { isMealCategory, MEAL_CATEGORIES, MEAL_CATEGORY_LABEL } from "@/lib/domain/constants";
 import { ActionForm } from "./action-form";
 import { toast } from "./toast";
-import { ghostButtonClass, inputClass, secondaryButtonClass } from "./ui";
+import { inputClass, secondaryButtonClass } from "./ui";
 
 export function PresetForm() {
   return (
@@ -65,7 +65,7 @@ export function PresetList({ presets }: { presets: Preset[] }) {
                 if (r.ok && r.message) toast(r.message);
               })
             }
-            className="rounded-lg p-2 text-faint transition-colors hover:bg-bad-soft hover:text-bad"
+            className="-mr-2 flex h-11 w-11 items-center justify-center rounded-full text-faint transition-colors hover:bg-bad-soft hover:text-bad"
           >
             <X className="h-4 w-4" aria-hidden />
           </button>
@@ -75,26 +75,79 @@ export function PresetList({ presets }: { presets: Preset[] }) {
   );
 }
 
-export function SettingsForm({ defaultTargetKcal, weeklyOffPlanLimit }: { defaultTargetKcal: number; weeklyOffPlanLimit: number }) {
+/**
+ * Un ajuste numérico que se guarda solo: al dejar de escribir o al salir del campo.
+ * `other` lleva el valor actual del otro ajuste, porque se guardan juntos.
+ */
+export function AutoSaveSetting({ field, label, hint, unit, min, max, initial, other }: {
+  field: "defaultTargetKcal" | "weeklyOffPlanLimit";
+  label: string;
+  hint: string;
+  unit?: string;
+  min: number;
+  max: number;
+  initial: number;
+  other: number;
+}) {
+  const [value, setValue] = useState(String(initial));
+  const [state, setState] = useState<"idle" | "saving" | "saved" | "error">("idle");
+  const [error, setError] = useState("");
+  const saved = useRef(initial);
+  const timer = useRef<ReturnType<typeof setTimeout> | null>(null);
+
+  async function save(raw: string) {
+    if (timer.current) clearTimeout(timer.current);
+    const n = Number(raw);
+    if (raw === "" || !Number.isInteger(n) || n === saved.current) return;
+    if (n < min || n > max) {
+      setState("error");
+      setError(`Escribe un número entre ${min} y ${max}`);
+      return;
+    }
+    setState("saving");
+    const fd = new FormData();
+    const isTarget = field === "defaultTargetKcal";
+    fd.set("defaultTargetKcal", String(isTarget ? n : other));
+    fd.set("weeklyOffPlanLimit", String(isTarget ? other : n));
+    const r = await updateSettings(fd);
+    if (r.ok) {
+      saved.current = n;
+      setState("saved");
+    } else {
+      setState("error");
+      setError(r.error);
+    }
+  }
+
   return (
-    <ActionForm action={updateSettings} resetOnSuccess={false} className="space-y-2">
-      {(pending) => (
-        <>
-          <label className="block text-sm">
-            <span className="font-medium text-ink-soft">Límite diario de calorías (kcal)</span>
-            <span className="block text-xs text-muted">Se aplica a hoy y a los días siguientes. Para cambiar solo un día, usa «Objetivo y notas del día» en Hoy.</span>
-            <input name="defaultTargetKcal" type="number" min={500} defaultValue={defaultTargetKcal} className={inputClass} />
-          </label>
-          <label className="block text-sm">
-            <span className="font-medium text-ink-soft">Rupturas recomendadas por semana</span>
-            <span className="block text-xs text-muted">Solo es un aviso: nunca bloquea registrar más.</span>
-            <input name="weeklyOffPlanLimit" type="number" min={0} max={14} defaultValue={weeklyOffPlanLimit} className={inputClass} />
-          </label>
-          <div className="flex justify-end">
-            <button type="submit" disabled={pending} className={ghostButtonClass}>Guardar ajustes</button>
-          </div>
-        </>
-      )}
-    </ActionForm>
+    <div>
+      <label className="block">
+        <span className="block font-bold text-ink">{label}</span>
+        <span className="mb-3 block text-sm text-muted">{hint}</span>
+        <span className="flex items-center gap-3">
+          <input
+            type="number"
+            inputMode="numeric"
+            min={min}
+            max={max}
+            value={value}
+            onChange={(e) => {
+              setValue(e.target.value);
+              setState("idle");
+              if (timer.current) clearTimeout(timer.current);
+              const next = e.target.value;
+              timer.current = setTimeout(() => void save(next), 900);
+            }}
+            onBlur={() => void save(value)}
+            className={`${inputClass} numeral max-w-40 text-2xl font-extrabold`}
+            aria-describedby={`${field}-estado`}
+          />
+          {unit && <span className="text-muted">{unit}</span>}
+        </span>
+      </label>
+      <p id={`${field}-estado`} role="status" className={`mt-2 min-h-5 text-sm ${state === "error" ? "text-bad" : "text-muted"}`}>
+        {state === "saving" ? "Guardando…" : state === "saved" ? "Guardado" : state === "error" ? error : "Se guarda solo"}
+      </p>
+    </div>
   );
 }

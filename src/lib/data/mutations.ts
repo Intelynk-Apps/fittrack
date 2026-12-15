@@ -72,7 +72,7 @@ async function syncDietStatus(dailyLogId: string) {
   if (!log.data) return;
   const current = isDietStatus(log.data.diet_status) ? log.data.diet_status : "ON_TRACK";
   const next = statusAfterOffPlanChange(current, count.count ?? 0);
-  if (next !== current) check((await supabase.from("daily_logs").update({ diet_status: next }).eq("id", dailyLogId)).error);
+  if (next !== current) check((await supabase.from("daily_logs").update({ diet_status: next, diet_status_confirmed: true }).eq("id", dailyLogId)).error);
 }
 
 const fields = (fd: FormData) => Object.fromEntries(fd);
@@ -159,7 +159,7 @@ export const setDietStatus = (fd: FormData) =>
     const parsed = dayStatusSchema.safeParse(fields(fd));
     if (!parsed.success) return { ok: false, error: firstError(parsed.error) };
     const log = await ensureDailyLog(parsed.data.date);
-    check((await supabase.from("daily_logs").update({ diet_status: parsed.data.dietStatus }).eq("id", log.id)).error);
+    check((await supabase.from("daily_logs").update({ diet_status: parsed.data.dietStatus, diet_status_confirmed: true }).eq("id", log.id)).error);
     return { ok: true };
   });
 

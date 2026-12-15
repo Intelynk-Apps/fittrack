@@ -22,10 +22,12 @@ No hay servidor propio: el navegador habla directo con Supabase. El proyecto Sup
 2. El límite de rupturas es **una recomendación** (1 por semana por defecto, configurable). El sistema **NUNCA bloquea** registrar una 2.ª, 3.ª… ruptura; solo cambia el estado visual: OK → AT_LIMIT → EXCEEDED.
 3. Rupturas: cada comida o bebida con `isOffPlan` cuenta 1. Un día marcado como "Rota" sin entradas fuera de plan cuenta 1 (`rupturesForDay`).
 4. Agregar una entrada fuera de plan marca el día como `BROKEN`; si se borra la última y el día estaba `BROKEN`, vuelve a `ON_TRACK` (`statusAfterOffPlanChange`).
-5. El límite diario de kcal se edita en **Perfil → Ajustes**; al guardarlo se aplica desde hoy en adelante (los días pasados conservan su límite).
+5. El límite diario de kcal se edita en **Perfil → Objetivo diario** (se guarda solo, sin botón); al guardarlo se aplica desde hoy en adelante (los días pasados conservan su límite).
 6. Rutinas de gimnasio: al registrar una sesión se precargan series, reps y kg de **la última vez** (`prefillFromLast`); el usuario solo sube reps o peso. Cada sesión guarda una copia por ejercicio en `workout_exercise_logs`, así el historial sobrevive aunque la rutina se edite o se borre.
-7. Plan de dieta por día: al subir el PDF de dieta se extrae su texto con posiciones (`extractPdfText`) y `parseDietPlan` lo convierte en 7 días con comidas. Reconoce tablas (días en columnas o en filas), secciones por día ("Lunes", "Día 1", "Lunes a viernes") y menú único (se repite toda la semana). Es heurístico: el usuario corrige cada día en Perfil → Mi plan por día (`source = 'manual'`). Un PDF escaneado no tiene texto y se avisa.
-8. Las fechas son `YYYY-MM-DD` en la zona horaria del dispositivo. Nunca uses `new Date()` para decidir el día: usa `today()` de `src/lib/clock.ts`.
+7. Plan de dieta por día: al subir el PDF de dieta se extrae su texto con posiciones (`extractPdfText`) y `parseDietPlan` lo convierte en 7 días con comidas. Reconoce tablas (días en columnas o en filas), secciones por día ("Lunes", "Día 1", "Lunes a viernes") y menú único (se repite toda la semana). Es heurístico: el usuario corrige cada día en Perfil → Mi dieta (`source = 'manual'`). Un PDF escaneado no tiene texto y se avisa.
+8. Estado de la dieta sin respuesta: un día sin `diet_status_confirmed` y en `ON_TRACK` se muestra sin opción marcada (`dietStatusAnswered` en `getDay`). Elegir el estado o que una comida fuera de plan lo cambie lo confirma. Los resúmenes no cambian.
+9. Plan como lista: palomear una comida del plan la registra con sus kcal estimadas, con nombre `"<Comida>: <alimentos>"` (`planEntryName`); está palomeada si hay una comida del día que empieza con `"<Comida>:"` (`findPlanEntry`). Despalomear borra esa entrada.
+10. Las fechas son `YYYY-MM-DD` en la zona horaria del dispositivo. Nunca uses `new Date()` para decidir el día: usa `today()` de `src/lib/clock.ts`.
 
 ## Estructura
 ```
@@ -50,7 +52,7 @@ src/components/diet/        "Hoy te toca" y editor del plan por día
 src/components/gym/         editor de rutinas, registro rápido con steppers, gráfica de progreso
 src/components/documents/   subida y visor de PDF (pdf.js, sin abrir otra app)
 src/components/views/       pantallas (client components que leen ?fecha=)
-src/app/                    rutas: / (día), /semana, /resumen (mes), /gym, /perfil, /documento
+src/app/                    rutas: / (Hoy), /progreso (semana; ?vista=mes), /gym, /perfil (?seccion=…), /documento; /semana y /resumen redirigen a /progreso
 ```
 
 ## Kcal del plan de dieta
@@ -68,7 +70,10 @@ src/app/                    rutas: / (día), /semana, /resumen (mes), /gym, /per
 - Tema claro/oscuro con la clase `.dark` en `<html>` (`src/lib/theme.ts`). Preferencia en `localStorage` (`fittrack-theme`): claro, oscuro o sistema.
 - Estilo de color: «Grafito y oro» (por defecto) o «Rosa» (paleta #541B3D–#F391BD, modo claro rosa pastel con texto ciruela; modo oscuro ciruela con letras blancas) con `data-accent="rosa"` en `<html>` (`fittrack-accent`). El rosa redefine los mismos tokens en `globals.css`, así que los componentes no cambian: usa siempre los tokens: `gold` es el acento de botones y `mark` el de indicadores (barras, gráficas, ícono activo, foco).
 - Un script en `<head>` aplica tema y estilo antes de pintar para evitar el parpadeo.
-- Tipografía: Manrope (texto) y Big Shoulders Display (`font-display` en títulos y la utilidad `numeral` en cifras), autoalojadas con fontsource.
+- Tipografía: Nunito (redondeada y amistosa) para todo, autoalojada con fontsource; títulos en `font-extrabold`, cifras con la utilidad `numeral`.
+- Navegación: 4 pestañas (Hoy, Progreso, Gym, Perfil). Hoy es corto: calorías, «¿Cómo vas con la dieta?», el plan como lista, lo de fuera del plan en una línea por comida y un solo botón «Registrar comida o ejercicio» que abre la hoja `RegisterSheet` (búsqueda única en frecuentes, plan y Open Food Facts; chips Comida | Ejercicio | A mano). Notas y objetivo de un solo día van en el menú «⋯». Perfil es un índice y cada fila abre `?seccion=`.
+- Hojas: `Sheet` (`src/components/sheet.tsx`) usa `<dialog>` modal; los avisos (`Toaster`) son un popover para verse encima.
+- Todo lo tocable mide al menos 44 × 44 px (`min-h-11`).
 - Íconos de `lucide-react`; nada de emojis en la interfaz (los de los alimentos frecuentes son del usuario). Etiquetas en tipo oración, sin mayúsculas sostenidas ni separadores «·».
 - Piezas compartidas en `src/components/ui.tsx` (`Card` con `tone="plaque"`, `Stat`, `buttonClass`, `choiceClass`…). Los textos `muted` pasan AA; `faint` solo para placeholders y decoración.
 
@@ -83,7 +88,7 @@ src/app/                    rutas: / (día), /semana, /resumen (mes), /gym, /per
 - Toda escritura pasa por `src/lib/data/mutations.ts`: valida con zod y devuelve `{ ok, message | error }`; no lances errores para fallas de validación.
 - Storage: cada archivo va bajo `<uid>/` y las políticas comparan `(storage.foldername(name))[1]` con el usuario.
 - Cambios de esquema: nueva migración en `supabase/migrations/`, aplicarla al proyecto y regenerar `src/lib/database.types.ts`.
-- Las rutas son estáticas: lee parámetros con `useSearchParams` dentro de `<Suspense>`; enlaces internos con barra final (`/semana/?fecha=`).
+- Las rutas son estáticas: lee parámetros con `useSearchParams` dentro de `<Suspense>`; enlaces internos con barra final (`/progreso/?fecha=`).
 - Textos de la interfaz en español (es-MX).
 
 ## Comandos

@@ -65,7 +65,7 @@ export function LoginScreen() {
   return (
     <div className="mx-auto max-w-sm pt-6 sm:pt-12">
       <div className="mb-8">
-        <p className="font-display text-5xl font-bold leading-none tracking-tight text-ink">
+        <p className="font-display text-4xl font-extrabold leading-none tracking-tight text-ink">
           Fit<span className="text-mark">Track</span>
         </p>
         <div className="mt-3 h-[3px] w-12 rounded-full bg-mark" aria-hidden />

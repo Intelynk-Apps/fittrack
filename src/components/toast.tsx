@@ -1,7 +1,7 @@
 "use client";
 
 import { CircleAlert, Check } from "lucide-react";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 
 type Toast = { id: number; text: string; tone: "ok" | "error" };
 const EVENT = "fittrack:toast";
@@ -12,6 +12,14 @@ export function toast(text: string, tone: Toast["tone"] = "ok") {
 
 export function Toaster() {
   const [items, setItems] = useState<Toast[]>([]);
+  const ref = useRef<HTMLDivElement>(null);
+  // Como popover vive en la capa superior: se ve encima de un <dialog> modal abierto.
+  useEffect(() => {
+    const el = ref.current;
+    if (!el || !items.length || typeof el.showPopover !== "function") return;
+    if (el.matches(":popover-open")) el.hidePopover();
+    el.showPopover();
+  }, [items]);
   useEffect(() => {
     let next = 0;
     const onToast = (e: Event) => {
@@ -24,7 +32,7 @@ export function Toaster() {
     return () => window.removeEventListener(EVENT, onToast);
   }, []);
   return (
-    <div aria-live="polite" className="pointer-events-none fixed inset-x-0 bottom-24 z-50 flex flex-col items-center gap-2 px-4 sm:bottom-6">
+    <div ref={ref} popover="manual" aria-live="polite" className="pointer-events-none fixed inset-x-0 top-auto bottom-40 z-50 m-0 flex w-auto flex-col items-center gap-2 overflow-visible border-0 bg-transparent p-0 px-4 sm:bottom-6">
       {items.map((t) => (
         <div
           key={t.id}
