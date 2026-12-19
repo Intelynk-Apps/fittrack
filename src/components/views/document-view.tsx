@@ -11,7 +11,7 @@ import { QueryState } from "./query-state";
 
 const PdfViewer = dynamic(() => import("@/components/documents/pdf-viewer").then((m) => m.PdfViewer), {
   ssr: false,
-  loading: () => <p role="status" className="py-10 text-center text-sm text-faint">Abriendo PDF…</p>,
+  loading: () => <p role="status" className="py-10 text-center text-sm text-muted">Abriendo PDF…</p>,
 });
 
 export function DocumentView() {

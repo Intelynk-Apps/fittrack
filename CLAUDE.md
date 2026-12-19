@@ -27,7 +27,8 @@ No hay servidor propio: el navegador habla directo con Supabase. El proyecto Sup
 7. Plan de dieta por día: al subir el PDF de dieta se extrae su texto con posiciones (`extractPdfText`) y `parseDietPlan` lo convierte en 7 días con comidas. Reconoce tablas (días en columnas o en filas), secciones por día ("Lunes", "Día 1", "Lunes a viernes") y menú único (se repite toda la semana). Es heurístico: el usuario corrige cada día en Perfil → Mi dieta (`source = 'manual'`). Un PDF escaneado no tiene texto y se avisa.
 8. Estado de la dieta sin respuesta: un día sin `diet_status_confirmed` y en `ON_TRACK` se muestra sin opción marcada (`dietStatusAnswered` en `getDay`). Elegir el estado o que una comida fuera de plan lo cambie lo confirma. Los resúmenes no cambian.
 9. Plan como lista: palomear una comida del plan la registra con sus kcal estimadas, con nombre `"<Comida>: <alimentos>"` (`planEntryName`); está palomeada si hay una comida del día que empieza con `"<Comida>:"` (`findPlanEntry`). Despalomear borra esa entrada.
-10. Las fechas son `YYYY-MM-DD` en la zona horaria del dispositivo. Nunca uses `new Date()` para decidir el día: usa `today()` de `src/lib/clock.ts`.
+10. Rutinas por día (opcional): `routines.weekdays` (0 = lunes … 6 = domingo, como `weekdayIndex`). En Hoy, `TodayRoutine` muestra la rutina que toca con sus ejercicios (valores de la última vez); «Hice otra rutina» permite elegir y registrar otra en su lugar. Una rutina está hecha ese día si hay un `workout_entries.routine_id` con su id.
+11. Las fechas son `YYYY-MM-DD` en la zona horaria del dispositivo. Nunca uses `new Date()` para decidir el día: usa `today()` de `src/lib/clock.ts`.
 
 ## Estructura
 ```

@@ -8,6 +8,7 @@ import { RoutineEditor } from "@/components/gym/routine-editor";
 import { buttonClass, Card, choiceClass, ghostButtonClass } from "@/components/ui";
 import { useLiveQuery } from "@/lib/data/live";
 import { getProgress, listRoutines } from "@/lib/data/routines";
+import { formatWeekdays } from "@/lib/domain/routine-days";
 import { QueryState } from "./query-state";
 
 export function GymView() {
@@ -31,7 +32,7 @@ export function GymView() {
           <RoutineEditor key={editing} routine={editingRoutine} onClose={() => setEditing(null)} />
         ) : list.length === 0 && routines.data ? (
           <div className="space-y-3 text-sm text-muted">
-            <p>Crea una rutina con sus ejercicios. Luego, en Hoy, la eliges con un toque y solo ajustas si subiste repeticiones o peso.</p>
+            <p>Crea una rutina con sus ejercicios. Puedes asignarle días. Luego, en Hoy, ves sus ejercicios y la registras con un toque y solo ajustas si subiste repeticiones o peso.</p>
             <button type="button" onClick={() => setEditing("new")} className={`${buttonClass} w-full`}>Crear mi primera rutina</button>
           </div>
         ) : (
@@ -42,6 +43,7 @@ export function GymView() {
                   <div className="flex items-center gap-2 font-semibold text-ink">
                     <Dumbbell size={16} strokeWidth={1.75} aria-hidden className="text-gold-ink" />
                     {r.name}
+                    {r.weekdays.length > 0 && <span className="text-xs font-semibold text-gold-ink">{formatWeekdays(r.weekdays)}</span>}
                   </div>
                   <div className="truncate text-xs text-muted">{r.exercises.map((e) => e.name).join(", ")}</div>
                 </div>

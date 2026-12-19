@@ -29,15 +29,12 @@ export function CalorieBar({ consumed, target, burned }: { consumed: number; tar
       >
         <div className={`h-full rounded-full transition-[width] duration-500 ${over ? "bg-bad" : "bg-mark"}`} style={{ width: `${Math.min(pct, 100)}%` }} />
       </div>
-      <div className="mt-2 flex justify-between gap-3 text-xs text-faint">
-        <span>{pct}%</span>
-        {burned > 0 && (
-          <span className="inline-flex items-center gap-1">
-            <Flame size={13} strokeWidth={1.75} aria-hidden className="text-warn" />
-            {formatKcal(burned)} quemadas
-          </span>
-        )}
-      </div>
+      {burned > 0 && (
+        <p className="mt-2 inline-flex items-center gap-1 text-xs text-muted">
+          <Flame size={13} strokeWidth={1.75} aria-hidden className="text-warn" />
+          {formatKcal(burned)} quemadas
+        </p>
+      )}
     </div>
   );
 }

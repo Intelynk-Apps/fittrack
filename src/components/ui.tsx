@@ -29,7 +29,7 @@ export function Stat({ label, value, hint, tone = "default" }: {
     <div>
       <div className="text-xs text-muted">{label}</div>
       <div className={`numeral mt-0.5 text-[26px] leading-tight font-extrabold ${color}`}>{value}</div>
-      {hint && <div className="text-xs leading-snug text-faint">{hint}</div>}
+      {hint && <div className="text-xs leading-snug text-muted">{hint}</div>}
     </div>
   );
 }

@@ -103,9 +103,9 @@ export type Database = {
         ];
       };
       routines: {
-        Row: { created_at: string; id: string; name: string; user_id: string };
-        Insert: { created_at?: string; id?: string; name: string; user_id?: string };
-        Update: { created_at?: string; id?: string; name?: string; user_id?: string };
+        Row: { created_at: string; id: string; name: string; user_id: string; weekdays: number[] };
+        Insert: { created_at?: string; id?: string; name: string; user_id?: string; weekdays?: number[] };
+        Update: { created_at?: string; id?: string; name?: string; user_id?: string; weekdays?: number[] };
         Relationships: [];
       };
       routine_exercises: {

@@ -8,6 +8,8 @@ import { ensureDailyLog } from "./mutations";
 export interface Routine {
   id: string;
   name: string;
+  /** Días en que toca (0 = lunes … 6 = domingo); vacío si no tiene día fijo. */
+  weekdays: number[];
   exercises: ExerciseTemplate[];
 }
 
@@ -20,12 +22,13 @@ const n = (v: number | string) => Number(v);
 export async function listRoutines(): Promise<Routine[]> {
   const { data, error } = await supabase
     .from("routines")
-    .select("id, name, routine_exercises(id, name, position, sets, reps, weight_kg)")
+    .select("id, name, weekdays, routine_exercises(id, name, position, sets, reps, weight_kg)")
     .order("name");
   check(error);
   return (data ?? []).map((r) => ({
     id: r.id,
     name: r.name,
+    weekdays: r.weekdays ?? [],
     exercises: [...r.routine_exercises]
       .sort((a, b) => a.position - b.position)
       .map((e) => ({ id: e.id, name: e.name, sets: e.sets, reps: e.reps, weightKg: n(e.weight_kg) })),
@@ -54,13 +57,13 @@ export const saveRoutine = (input: RoutineInput) =>
   run(async () => {
     const parsed = routineSchema.safeParse(input);
     if (!parsed.success) return { ok: false, error: firstError(parsed.error) };
-    const { id, name, exercises } = parsed.data;
+    const { id, name, exercises, weekdays } = parsed.data;
 
     let routineId = id;
     if (routineId) {
-      check((await supabase.from("routines").update({ name }).eq("id", routineId)).error);
+      check((await supabase.from("routines").update({ name, weekdays }).eq("id", routineId)).error);
     } else {
-      const created = await supabase.from("routines").insert({ name }).select("id").single();
+      const created = await supabase.from("routines").insert({ name, weekdays }).select("id").single();
       check(created.error);
       routineId = created.data!.id;
     }

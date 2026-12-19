@@ -66,7 +66,7 @@ export function DietPlanEditor() {
     toast("Plan borrado");
   }
 
-  if (query.loading && query.data === undefined) return <p className="text-sm text-faint">Cargando…</p>;
+  if (query.loading && query.data === undefined) return <p className="text-sm text-muted">Cargando…</p>;
 
   return (
     <div className="space-y-3">
@@ -92,8 +92,8 @@ export function DietPlanEditor() {
               aria-selected={i === day}
               aria-label={name}
               onClick={() => setDay(i)}
-              className={`relative rounded-lg py-2 text-sm font-semibold transition-colors ${
-                i === day ? "bg-ink text-canvas" : filled ? "text-ink hover:bg-sunken" : "text-faint hover:bg-sunken"
+              className={`relative min-h-11 rounded-lg text-sm font-semibold transition-colors ${
+                i === day ? "bg-ink text-canvas" : filled ? "text-ink hover:bg-sunken" : "text-muted hover:bg-sunken"
               }`}
             >
               {name.slice(0, 2)}
@@ -161,14 +161,14 @@ export function DietPlanEditor() {
 
       {stored && stored.plan.general.length > 0 && (
         <details className="text-sm">
-          <summary className="cursor-pointer font-medium text-ink-soft">Otras indicaciones del PDF</summary>
+          <summary className="flex min-h-11 cursor-pointer items-center font-semibold text-ink-soft">Otras indicaciones del PDF</summary>
           <ul className="mt-2 space-y-1 text-muted">
             {stored.plan.general.map((g, i) => <li key={i}>{g}</li>)}
           </ul>
         </details>
       )}
       {stored && (
-        <button type="button" onClick={onClear} className="text-xs text-muted underline underline-offset-2 hover:text-bad">Borrar el plan por día</button>
+        <button type="button" onClick={onClear} className="-ml-1 inline-flex min-h-11 items-center px-1 text-sm text-muted underline underline-offset-2 hover:text-bad">Borrar el plan por día</button>
       )}
     </div>
   );
