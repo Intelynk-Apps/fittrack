@@ -108,7 +108,7 @@ function ExerciseList({ routine }: { routine: Routine }) {
     <ol className="divide-y divide-line">
       {rows.map((e, i) => (
         <li key={e.id} className="flex items-baseline gap-3 py-2">
-          <span className="w-5 shrink-0 text-right text-xs font-bold text-faint tabular-nums">{i + 1}</span>
+          <span className="w-5 shrink-0 text-right text-xs font-bold text-muted tabular-nums">{i + 1}</span>
           <span className="min-w-0 flex-1 font-semibold text-ink">{e.name}</span>
           <span className="shrink-0 text-sm text-muted tabular-nums">
             {e.sets} × {e.reps}

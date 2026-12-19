@@ -100,15 +100,19 @@ function DayContent({ date, data: [day, week, presets, routines] }: { date: stri
 
       {/* Acción principal: siempre a la mano, encima de la barra inferior. */}
       <div className="pointer-events-none fixed inset-x-0 bottom-[calc(env(safe-area-inset-bottom)+4.5rem)] z-30 px-5 sm:sticky sm:bottom-6 sm:px-0">
-        <div className="mx-auto max-w-2xl">
+        <div className="@container mx-auto max-w-2xl">
           <button
             type="button"
             onClick={() => setRegistering(true)}
             aria-haspopup="dialog"
+            aria-label="Registrar comida o ejercicio"
             className="pointer-events-auto flex min-h-14 w-full items-center justify-center gap-2 rounded-2xl bg-gold px-5 text-base font-extrabold text-on-gold shadow-[0_10px_28px_-12px_rgb(0_0_0/0.55)] transition-colors hover:bg-gold-strong"
           >
-            <Plus size={20} strokeWidth={2.5} aria-hidden />
-            Registrar comida o ejercicio
+            <Plus size={20} strokeWidth={2.5} aria-hidden className="shrink-0" />
+            {/* Con letra grande no cabe completo: queda «Registrar» en una sola línea. */}
+            <span className="truncate whitespace-nowrap">
+              Registrar<span className="@max-[20rem]:hidden"> comida o ejercicio</span>
+            </span>
           </button>
         </div>
       </div>

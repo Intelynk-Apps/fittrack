@@ -46,7 +46,7 @@ export function SummaryView() {
               hint={m.calories.daysLogged === 1 ? "1 día con registro" : `${m.calories.daysLogged} días con registro`}
               tone={m.calories.daysLogged === 0 ? "default" : m.calories.balance > 0 ? "bad" : "good"}
             />
-            <Stat label="Ejercicio" value={`${Math.round((m.workoutMinutes / 60) * 10) / 10} h`} hint={`${m.workoutCount} ${m.workoutCount === 1 ? "sesión" : "sesiones"}, ${formatKcal(m.calories.burned)} quemadas`} />
+            <Stat label="Ejercicio" value={`${Math.round((m.workoutMinutes / 60) * 10) / 10} h`} hint={`${m.workoutCount} ${m.workoutCount === 1 ? "sesión" : "sesiones"}${m.calories.burned ? `, ${formatKcal(m.calories.burned)} quemadas` : ""}`} />
             <Stat
               label="Rupturas"
               value={m.ruptures}
@@ -92,21 +92,27 @@ export function SummaryView() {
                   </tr>
                 </thead>
                 <tbody className="divide-y divide-line">
-                  {m.weeks.map((w) => (
-                    <tr key={w.range.start}>
-                      <td className="py-2">
-                        <Link href={`/progreso/?fecha=${w.range.start}`} className="font-medium text-gold-ink underline-offset-2 hover:underline">
-                          {formatShort(w.range.start)} al {formatShort(w.range.end)}
-                        </Link>
-                      </td>
-                      <td className="py-2 text-right tabular-nums">{w.calories.consumed.toLocaleString("es-MX")}</td>
-                      <td className="py-2 text-right tabular-nums">{w.calories.avgConsumed.toLocaleString("es-MX")}</td>
-                      <td className="py-2 text-right tabular-nums">{w.workoutMinutes} min</td>
-                      <td className={`py-2 text-right font-semibold tabular-nums ${LEVEL_TEXT[w.level]}`}>
-                        {w.ruptures}/{w.limit}
-                      </td>
-                    </tr>
-                  ))}
+                  {m.weeks.map((w) => {
+                    // Semanas sin registros (futuras o vacías): guiones en vez de ceros.
+                    const empty = w.calories.daysLogged === 0 && w.workoutCount === 0 && w.ruptures === 0;
+                    const future = w.range.start > today();
+                    const dash = <span className="text-muted">–</span>;
+                    return (
+                      <tr key={w.range.start} className={future ? "text-muted" : ""}>
+                        <td>
+                          <Link href={`/progreso/?fecha=${w.range.start}`} className="-my-1 inline-flex min-h-11 items-center font-semibold text-gold-ink underline-offset-2 hover:underline">
+                            {formatShort(w.range.start)} al {formatShort(w.range.end)}
+                          </Link>
+                        </td>
+                        <td className="text-right tabular-nums">{empty ? dash : w.calories.consumed.toLocaleString("es-MX")}</td>
+                        <td className="text-right tabular-nums">{empty ? dash : w.calories.avgConsumed.toLocaleString("es-MX")}</td>
+                        <td className="text-right tabular-nums">{empty ? dash : `${w.workoutMinutes} min`}</td>
+                        <td className={`text-right font-semibold tabular-nums ${empty ? "" : LEVEL_TEXT[w.level]}`}>
+                          {empty ? dash : `${w.ruptures}/${w.limit}`}
+                        </td>
+                      </tr>
+                    );
+                  })}
                 </tbody>
               </table>
             </div>

@@ -66,7 +66,7 @@ export function LoginScreen() {
     <div className="mx-auto max-w-sm pt-6 sm:pt-12">
       <div className="mb-8">
         <p className="font-display text-4xl font-extrabold leading-none tracking-tight text-ink">
-          Fit<span className="text-mark">Track</span>
+          Fit<span className="text-gold-ink">Track</span>
         </p>
         <div className="mt-3 h-[3px] w-12 rounded-full bg-mark" aria-hidden />
         <p className="mt-3 text-[15px] text-muted">Tu dieta, tus calorías y tu entrenamiento, día a día.</p>
@@ -110,11 +110,11 @@ export function LoginScreen() {
         </button>
         <div className="border-t border-line pt-4 text-center text-sm">
           {mode === "login" ? (
-            <button type="button" onClick={() => switchTo("signup")} className="font-medium text-gold-ink underline-offset-2 hover:underline">
+            <button type="button" onClick={() => switchTo("signup")} className="inline-flex min-h-11 items-center px-2 font-semibold text-gold-ink underline-offset-2 hover:underline">
               ¿No tienes cuenta? Crear una
             </button>
           ) : (
-            <button type="button" onClick={() => switchTo("login")} className="font-medium text-gold-ink underline-offset-2 hover:underline">
+            <button type="button" onClick={() => switchTo("login")} className="inline-flex min-h-11 items-center px-2 font-semibold text-gold-ink underline-offset-2 hover:underline">
               Ya tengo cuenta: entrar
             </button>
           )}

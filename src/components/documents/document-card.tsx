@@ -12,7 +12,7 @@ import { chipLinkClass, ghostButtonClass, secondaryButtonClass } from "../ui";
 
 const HINT: Record<DocumentKind, string> = {
   dieta: "Sube el PDF de tu plan de alimentación: la app lo lee y te muestra en Hoy lo que te toca cada día.",
-  rutina: "Sube el PDF de tu rutina del gimnasio (además puedes crear rutinas abajo para medir tu progreso).",
+  rutina: "Sube el PDF de tu rutina del gimnasio (además puedes crear rutinas arriba para medir tu progreso).",
 };
 
 /** Subir, reemplazar, ver o borrar el PDF de dieta o rutina. */
@@ -70,7 +70,7 @@ export function DocumentCard({ kind }: { kind: DocumentKind }) {
         onChange={(e) => onFile(e.target.files?.[0])}
       />
       {info.loading && info.data === undefined ? (
-        <p className="text-sm text-faint">Cargando…</p>
+        <p className="text-sm text-muted">Cargando…</p>
       ) : doc ? (
         <>
           <div className="flex items-center gap-3">

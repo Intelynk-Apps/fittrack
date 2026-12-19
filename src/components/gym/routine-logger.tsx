@@ -19,7 +19,7 @@ type Prefill = Awaited<ReturnType<typeof routineForLogging>>[number];
 export function RoutineLogger({ routine, date, onDone, onSaved }: { routine: Routine; date: string; onDone: () => void; onSaved?: () => void }) {
   const query = useLiveQuery(`prefill:${routine.id}`, () => routineForLogging(routine));
   if (!query.data) {
-    return <p role="status" className="py-4 text-center text-sm text-faint">{query.error ? "No se pudo cargar la rutina" : "Cargando rutina…"}</p>;
+    return <p role="status" className="py-4 text-center text-sm text-muted">{query.error ? "No se pudo cargar la rutina" : "Cargando rutina…"}</p>;
   }
   return <LoggerForm key={routine.id} routine={routine} date={date} prefill={query.data} onDone={onDone} onSaved={onSaved} />;
 }

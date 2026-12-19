@@ -54,7 +54,7 @@ export function PdfViewer({ blob }: { blob: Blob }) {
 
   return (
     <div>
-      {status === "loading" && <p role="status" className="py-10 text-center text-sm text-faint">Abriendo PDF…</p>}
+      {status === "loading" && <p role="status" className="py-10 text-center text-sm text-muted">Abriendo PDF…</p>}
       {status === "error" && (
         <p role="alert" className="rounded-lg bg-warn-soft p-3 text-sm text-warn">
           No se pudo mostrar el PDF aquí. Usa «Abrir aparte».

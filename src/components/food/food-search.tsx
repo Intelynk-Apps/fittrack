@@ -75,7 +75,7 @@ export function FoodResults({ results, onPick }: { results: FoodFact[]; onPick: 
 
 export function OffCredit() {
   return (
-    <p className="text-xs text-faint">
+    <p className="text-xs text-muted">
       Datos de{" "}
       <a href="https://mx.openfoodfacts.org" target="_blank" rel="noreferrer" className="underline underline-offset-2 hover:text-gold-ink">Open Food Facts</a>, base abierta y colaborativa (ODbL).
     </p>

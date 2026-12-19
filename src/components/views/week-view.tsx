@@ -43,7 +43,7 @@ export function WeekView() {
               hint={w.calories.daysLogged === 1 ? "1 día con registro" : `${w.calories.daysLogged} días con registro`}
               tone={w.calories.daysLogged === 0 ? "default" : w.calories.balance > 0 ? "bad" : "good"}
             />
-            <Stat label="Ejercicio" value={`${w.workoutMinutes} min`} hint={`${w.workoutCount} ${w.workoutCount === 1 ? "sesión" : "sesiones"}, ${formatKcal(w.calories.burned)} quemadas`} />
+            <Stat label="Ejercicio" value={`${w.workoutMinutes} min`} hint={`${w.workoutCount} ${w.workoutCount === 1 ? "sesión" : "sesiones"}${w.calories.burned ? `, ${formatKcal(w.calories.burned)} quemadas` : ""}`} />
             <Stat
               label="Dieta"
               value={`${w.daysOnTrack}/7`}
@@ -75,7 +75,7 @@ export function WeekView() {
                           />
                         </span>
                       </span>
-                      <span className="numeral w-16 text-right text-lg font-semibold text-ink">{d.consumed ? d.consumed.toLocaleString("es-MX") : <span className="text-faint">–</span>}</span>
+                      <span className="numeral w-16 text-right text-lg font-semibold text-ink">{d.consumed ? d.consumed.toLocaleString("es-MX") : <span className="text-muted">–</span>}</span>
                       <span className="w-12 text-right text-xs text-ink-soft tabular-nums">{d.workoutMinutes ? `${d.workoutMinutes} min` : ""}</span>
                       <span className="w-6 text-right text-xs font-semibold text-warn">{d.ruptures ? `×${d.ruptures}` : ""}</span>
                     </Link>

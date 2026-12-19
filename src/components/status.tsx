@@ -11,7 +11,7 @@ export const STATUS_STYLE: Record<DietStatus, { dot: string; chip: string; activ
 };
 
 export function StatusChip({ status }: { status: DietStatus | null }) {
-  if (!status) return <span className="text-xs text-faint">Sin registro</span>;
+  if (!status) return <span className="text-xs text-muted">Sin registro</span>;
   const s = STATUS_STYLE[status];
   const Icon = s.icon;
   return (

@@ -27,7 +27,7 @@ export function PresetForm() {
             </select>
           </div>
           <div className="flex items-center justify-between">
-            <label className="flex items-center gap-2 text-sm">
+            <label className="flex min-h-11 cursor-pointer items-center gap-2 pr-2 text-sm">
               <input type="checkbox" name="isOffPlan" className="h-5 w-5 accent-warn" />
               Fuera del plan
             </label>
