@@ -10,6 +10,7 @@ import { MealList } from "@/components/day/meal-list";
 import { RegisterSheet } from "@/components/day/register-sheet";
 import { WorkoutList } from "@/components/day/workout-list";
 import { PlanChecklist, usePlanForDate } from "@/components/diet/plan-checklist";
+import { TodayRoutine } from "@/components/gym/today-routine";
 import { PeriodNav } from "@/components/period-nav";
 import { RuptureMeter } from "@/components/status";
 import { Card } from "@/components/ui";
@@ -82,6 +83,8 @@ function DayContent({ date, data: [day, week, presets, routines] }: { date: stri
           <MealList meals={others} />
         </Card>
       )}
+
+      <TodayRoutine key={date} date={date} workouts={day.workouts} />
 
       {day.workouts.length > 0 && (
         <Card title={`Ejercicio, ${day.workoutMinutes} min`}>

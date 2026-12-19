@@ -13,6 +13,7 @@ export interface Settings {
 export interface Meal { id: string; name: string; category: string; calories: number; isOffPlan: boolean }
 export interface Workout {
   id: string;
+  routineId: string | null;
   routineName: string;
   durationMinutes: number;
   intensity: string;
@@ -47,7 +48,7 @@ type LogRow = {
   notes: string | null;
   meal_entries: Array<{ id: string; name: string; category: string; calories: number; is_off_plan: boolean; created_at: string }>;
   workout_entries: Array<{
-    id: string; routine_name: string; duration_minutes: number; intensity: string;
+    id: string; routine_id: string | null; routine_name: string; duration_minutes: number; intensity: string;
     details: string | null; calories_burned: number | null; created_at: string;
   }>;
 };
@@ -65,6 +66,7 @@ function toLog(row: LogRow): LogForSummary & { notes: string; meals: Meal[]; wor
     })),
     workouts: [...row.workout_entries].sort(byCreated).map((w) => ({
       id: w.id,
+      routineId: w.routine_id,
       routineName: w.routine_name,
       durationMinutes: w.duration_minutes,
       intensity: w.intensity,
@@ -153,7 +155,7 @@ export async function recentRoutines(limit = 6) {
     .limit(100);
   fail(error);
   const seen = new Set<string>();
-  const out: Array<Omit<Workout, "id">> = [];
+  const out: Array<Omit<Workout, "id" | "routineId">> = [];
   for (const r of data) {
     const key = r.routine_name.toLowerCase();
     if (seen.has(key)) continue;

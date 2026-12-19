@@ -93,6 +93,12 @@ export const routineSchema = z.object({
   id: z.string().uuid().optional(),
   name: z.string().trim().min(1, "Ponle nombre a la rutina").max(80),
   exercises: z.array(exerciseInput).min(1, "Agrega al menos un ejercicio").max(30),
+  /** Días opcionales: 0 = lunes … 6 = domingo. */
+  weekdays: z
+    .array(z.number().int().min(0).max(6))
+    .max(7)
+    .default([])
+    .transform((days) => [...new Set(days)].sort((a, b) => a - b)),
 });
 export type RoutineInput = z.input<typeof routineSchema>;
 
